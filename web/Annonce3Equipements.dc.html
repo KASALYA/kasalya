@@ -98,7 +98,7 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
           <x-import component-from-global-scope="KASALYA.Chip" selected="{{ o.on }}" on-click="{{ o.pick }}" icon="{{ o.icon }}">{{ o.label }}</x-import>
         </sc-for>
         <sc-for list="{{ customEquip }}" as="c" hint-placeholder-count="0">
-          <x-import component-from-global-scope="KASALYA.Chip" selected="{{ yes }}" on-click="{{ c.remove }}" icon="close" aria-label="{{ c.removeLabel }}">{{ c.label }}</x-import>
+          <x-import component-from-global-scope="KASALYA.Chip" selected="{{ yes }}" on-click="{{ c.remove }}" icon="cancel-01" aria-label="{{ c.removeLabel }}">{{ c.label }}</x-import>
         </sc-for>
       </div>
       <div style="display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap">
