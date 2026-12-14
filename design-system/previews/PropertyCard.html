@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/bundle.css">
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../assets/bundle.js"></script>
+</head>
+<body style="margin:0;padding:var(--space-20);background:var(--bg-surface);color:var(--text-default)">
+<div id="root"></div>
+<script>
+(function(){
+var M=window.KASALYA, h=React.createElement;
+function Row(p){return h('div',{style:Object.assign({display:'flex',flexWrap:'wrap',gap:'var(--space-20)',alignItems:'flex-start'},p.style)},p.children);}
+function Col(p){return h('div',{style:Object.assign({display:'flex',flexDirection:'column',gap:'var(--space-15)'},p.style)},p.children);}
+function Lbl(p){return h('div',{className:'text-12',style:{color:'var(--text-muted-strong)',marginBottom:'var(--space-5)'}},p.children);}
+
+function App(){
+
+var fs=React.useState({a:false,b:true}),f=fs[0],setF=fs[1];
+return h(Row,null,
+ h('div',{style:{width:300}},h(M.PropertyCard,{title:'Studio meublé moderne, proche du Plateau',location:'Cocody, Abidjan',price:35000,rating:4.8,reviews:23,validated:true,facts:['1 chambre','2 voyageurs','Climatisé'],favorite:f.a,onFavorite:function(){setF({a:!f.a,b:f.b});},href:'#'})),
+ h('div',{style:{width:300}},h(M.PropertyCard,{title:'Villa 3 chambres avec piscine',location:'Assinie-Mafia',price:120000,priceLabel:'dès',rating:4.6,reviews:9,validated:true,facts:['3 chambres','6 voyageurs'],favorite:f.b,onFavorite:function(){setF({a:f.a,b:!f.b});},href:'#'})),
+ h(Col,{style:{width:340}},
+  h(M.PropertyCard,{layout:'horizontal',title:'Appartement 2 pièces, Marcory',location:'Marcory, Abidjan',price:45000,rating:4.2,reviews:5,facts:['2 chambres'],href:'#',status:'publiee'}),
+  h(M.PropertyCard,{layout:'horizontal',title:'Résidence Riviera, studio',location:'Riviera, Abidjan',price:30000,facts:['Studio'],href:'#',status:'attente'}),
+  h(M.PropertyCard,{layout:'horizontal',loading:true})),
+ h('div',{style:{width:300}},h(M.PropertyCard,{loading:true})));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+})();
+</script>
+<script>
+(function(){
+  function report(){
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    parent.postMessage({__dsx:true, height:h}, "*");
+  }
+  window.addEventListener("load", function(){ report(); setTimeout(report, 80); setTimeout(report, 400); });
+  if (window.ResizeObserver) { new ResizeObserver(report).observe(document.documentElement); }
+  else { setInterval(report, 500); }
+})();
+</script>
+</body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/bundle.css">
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../assets/bundle.js"></script>
+</head>
+<body style="margin:0;padding:var(--space-20);background:var(--bg-surface);color:var(--text-default)">
+<div id="root"></div>
+<script>
+(function(){
+var M=window.KASALYA, h=React.createElement;
+function Row(p){return h('div',{style:{display:'flex',flexWrap:'wrap',gap:'var(--space-10)',alignItems:'center'}},p.children);}
+function Lbl(p){return h('div',{className:'text-12',style:{color:'var(--text-muted-strong)',margin:'var(--space-10) 0 var(--space-5)'}},p.children);}
+function Group(p){return h('div',null,h(Lbl,null,p.title),h(Row,null,p.keys.map(function(k){return h(M.StatusBadge,{key:k,status:k});})));}
+function App(){
+return h('div',null,
+ h(Group,{title:'Annonce',keys:['brouillon','attente','publiee','suspendue','desactivee']}),
+ h(Group,{title:'Réservation',keys:['attente-paiement','confirme','en-cours','terminee','annule','rembourse']}),
+ h(Group,{title:'Document (hérité de MaGestion)',keys:['livre','facture','paye','partiel','impaye','envoye','commande']}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+})();
+</script>
+<script>
+(function(){
+  function report(){
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    parent.postMessage({__dsx:true, height:h}, "*");
+  }
+  window.addEventListener("load", function(){ report(); setTimeout(report, 80); setTimeout(report, 400); });
+  if (window.ResizeObserver) { new ResizeObserver(report).observe(document.documentElement); }
+  else { setInterval(report, 500); }
+})();
+</script>
+</body></html>

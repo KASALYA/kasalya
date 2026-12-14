@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/bundle.css">
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../assets/bundle.js"></script>
+</head>
+<body style="margin:0;padding:var(--space-20);background:var(--bg-surface);color:var(--text-default)">
+<div id="root"></div>
+<script>
+(function(){
+var M=window.KASALYA, h=React.createElement;
+function Row(p){return h('div',{style:Object.assign({display:'flex',flexWrap:'wrap',gap:'var(--space-20)',alignItems:'flex-start'},p.style)},p.children);}
+function Col(p){return h('div',{style:Object.assign({display:'flex',flexDirection:'column',gap:'var(--space-15)'},p.style)},p.children);}
+function Lbl(p){return h('div',{className:'text-12',style:{color:'var(--text-muted-strong)',marginBottom:'var(--space-5)'}},p.children);}
+
+function App(){
+
+var st=React.useState('explorer'),v=st[0],set=st[1];
+var items=[{value:'explorer',label:'Explorer',icon:'search-01'},{value:'favoris',label:'Favoris',icon:'favourite'},{value:'sejours',label:'Séjours',icon:'calendar-01'},{value:'messages',label:'Messages',icon:'message-01',badge:2},{value:'profil',label:'Profil',icon:'user'}];
+return h(Col,null,
+  h('div',{style:{width:375,maxWidth:'100%',border:'1px solid var(--border-default)',borderRadius:'var(--radius-20)',overflow:'hidden'}},h(M.TabBar,{items:items,value:v,onChange:set})),
+  h('div',{className:'text-12',style:{color:'var(--text-muted-strong)'}},'Onglet actif : '+v));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+})();
+</script>
+<script>
+(function(){
+  function report(){
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    parent.postMessage({__dsx:true, height:h}, "*");
+  }
+  window.addEventListener("load", function(){ report(); setTimeout(report, 80); setTimeout(report, 400); });
+  if (window.ResizeObserver) { new ResizeObserver(report).observe(document.documentElement); }
+  else { setInterval(report, 500); }
+})();
+</script>
+</body></html>

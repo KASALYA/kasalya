@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/bundle.css">
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../assets/bundle.js"></script>
+</head>
+<body style="margin:0;padding:var(--space-20);background:var(--bg-surface);color:var(--text-default)">
+<div id="root"></div>
+<script>
+(function(){
+var M=window.KASALYA, h=React.createElement;
+function Row(p){return h('div',{style:Object.assign({display:'flex',flexWrap:'wrap',gap:'var(--space-15)',alignItems:'center'},p.style)},p.children);}
+function Col(p){return h('div',{style:Object.assign({display:'flex',flexDirection:'column',gap:'var(--space-10)'},p.style)},p.children);}
+function Lbl(p){return h('div',{className:'text-12',style:{color:'var(--text-muted-strong)',marginBottom:'var(--space-5)'}},p.children);}
+function App(){
+var IMG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDF1F6"/><stop offset="1" stop-color="#FFDDD4"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/></svg>');
+return h(Col,{style:{gap:'var(--space-20)'}},
+ h(M.ArticleCard,{variant:'latest',image:IMG,title:'Mieux piloter son stock',date:'20 mai 2025',excerpt:'Cinq réflexes pour éviter les ruptures et les surplus dans une boutique.',cta:'Lire la suite',href:'#'}),
+ h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:'var(--space-20)'}},
+  h(M.ArticleCard,{image:IMG,title:'Factures conformes',date:'12 mai 2025',excerpt:'RCCM, NIF : ce que doit contenir une facture en zone UEMOA.',href:'#'}),
+  h(M.ArticleCard,{image:IMG,title:'Encaisser en mobile money',date:'3 mai 2025',excerpt:'Orange Money, MTN Money, Wave : relier vos ventes à vos paiements.',href:'#'})),
+ h(M.ArticleCard,{variant:'highlight',image:IMG,title:'La gestion, enfin simple',date:'20 mai',excerpt:'Pourquoi une plateforme modulaire change le quotidien des petites entreprises.',href:'#'}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+})();
+</script>
+<script>
+(function(){
+  function report(){
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    parent.postMessage({__dsx:true, height:h}, "*");
+  }
+  window.addEventListener("load", function(){ report(); setTimeout(report, 80); setTimeout(report, 400); });
+  if (window.ResizeObserver) { new ResizeObserver(report).observe(document.documentElement); }
+  else { setInterval(report, 500); }
+})();
+</script>
+</body></html>
