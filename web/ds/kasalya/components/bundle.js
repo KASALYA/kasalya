@@ -101,7 +101,8 @@
     livre: 'Livrée', devis: 'Brouillon', facture: 'Facturée', annule: 'Annulée', confirme: 'Confirmée',
     paye: 'Payé', partiel: 'Partiel', impaye: 'Impayé', envoye: 'Envoyé', commande: 'Commande client',
     brouillon: 'Brouillon', attente: 'En attente de validation', publiee: 'Publiée', suspendue: 'Suspendue', desactivee: 'Désactivée',
-    'attente-paiement': 'En attente de paiement', 'en-cours': 'En cours', terminee: 'Terminée', rembourse: 'Remboursée'
+    'attente-paiement': 'En attente de paiement', 'en-cours': 'En cours', terminee: 'Terminée', rembourse: 'Remboursée',
+    'attente-annulation': 'Annulation en attente'
   };
   function StatusBadge(p) {
     return h('span', { className: cx('ks-status', 'ks-status--' + p.status, 'text-12', p.className), style: p.style }, p.children != null ? p.children : STATUSES[p.status] || p.status);
