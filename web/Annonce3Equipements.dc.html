@@ -97,6 +97,13 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
         <sc-for list="{{ equip }}" as="o" hint-placeholder-count="12">
           <x-import component-from-global-scope="KASALYA.Chip" selected="{{ o.on }}" on-click="{{ o.pick }}" icon="{{ o.icon }}">{{ o.label }}</x-import>
         </sc-for>
+        <sc-for list="{{ customEquip }}" as="c" hint-placeholder-count="0">
+          <x-import component-from-global-scope="KASALYA.Chip" selected="{{ yes }}" on-click="{{ c.remove }}" icon="close" aria-label="{{ c.removeLabel }}">{{ c.label }}</x-import>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap">
+        <x-import component-from-global-scope="KASALYA.Field" label="Ajouter un équipement" hint="Par exemple : Terrasse, Jardin, Vue sur mer." style="flex: 1; min-width: 240px"><x-import component-from-global-scope="KASALYA.Input" id="equipIn" value="{{ customInput }}" on-input="{{ setCustomInput }}" placeholder="Nom de l’équipement" aria-label="Ajouter un équipement"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" disabled="{{ cantAddCustom }}" on-click="{{ addCustom }}">Ajouter l’équipement</x-import>
       </div>
     </section>
     <section style="display: flex; flex-direction: column; gap: 15px">
@@ -106,6 +113,16 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
         <x-import component-from-global-scope="KASALYA.Toggle" checked="{{ r.fumer }}" on-change="{{ r.fumerPick }}" label="Fumer autorisé à l’intérieur">Fumer autorisé à l’intérieur</x-import>
         <x-import component-from-global-scope="KASALYA.Toggle" checked="{{ r.animaux }}" on-change="{{ r.animauxPick }}" label="Animaux acceptés">Animaux acceptés</x-import>
         <x-import component-from-global-scope="KASALYA.Toggle" checked="{{ r.visiteurs }}" on-change="{{ r.visiteursPick }}" label="Visiteurs extérieurs acceptés">Visiteurs extérieurs acceptés</x-import>
+      </div>
+      <sc-for list="{{ r.autres }}" as="a" hint-placeholder-count="0">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 15px; border: 1px solid var(--border-subtle); border-radius: var(--radius-18)">
+          <span class="text-14-regular">{{ a.label }}</span>
+          <x-import component-from-global-scope="KASALYA.IconButton" icon="delete-01" label="Retirer cette règle" shape="round" on-click="{{ a.remove }}"></x-import>
+        </div>
+      </sc-for>
+      <div style="display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap">
+        <x-import component-from-global-scope="KASALYA.Field" label="Ajouter une autre règle" hint="Par exemple : pas de musique après 22 h." style="flex: 1; min-width: 240px"><x-import component-from-global-scope="KASALYA.Input" id="autreIn" value="{{ autreInput }}" on-input="{{ setAutreInput }}" placeholder="Nom de la règle" aria-label="Ajouter une autre règle"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" disabled="{{ cantAddAutre }}" on-click="{{ addAutre }}">Ajouter la règle</x-import>
       </div>
       <div class="ks-formgrid" style="--ks-cols: 2">
         <x-import component-from-global-scope="KASALYA.Field" label="Heure d’arrivée"><x-import component-from-global-scope="KASALYA.Select" id="arr" value="14" options="{{ hours }}" on-change="{{ noop }}"></x-import></x-import>
@@ -135,13 +152,25 @@ class Component extends DCLogic {
     const toggle = k => () => this.setState({ [k]: !flag(k, k === 'fete' || k === 'fumer' || k === 'animaux' ? false : true) });
     const eq = A.map(a => ({ label: a[1], icon: a[0], on: sel.includes(a[1]), pick: () => this.setState({ sel: sel.includes(a[1]) ? sel.filter(x => x !== a[1]) : sel.concat([a[1]]) }) }));
     const h = (a, b) => { const o = []; for (let i = a; i <= b; i++) o.push({ value: String(i), label: i + ' h' }); return o; };
+    const autresList = st.autres || [];
+    const autreInput = st.autreInput || '';
+    const customList = st.customEquip || [];
+    const customInput = st.customInput || '';
     return {
       yes: true, no: false, noop: () => {}, equip: eq, hours: h(12, 20), hoursDep: h(8, 13),
+      autreInput, setAutreInput: (e) => this.setState({ autreInput: e && e.target ? e.target.value : e }),
+      cantAddAutre: !autreInput.trim(),
+      addAutre: () => { const v = autreInput.trim(); if (!v) return; this.setState({ autres: autresList.concat([v]), autreInput: '' }); },
+      customInput, setCustomInput: (e) => this.setState({ customInput: e && e.target ? e.target.value : e }),
+      cantAddCustom: !customInput.trim(),
+      addCustom: () => { const v = customInput.trim(); if (!v) return; this.setState({ customEquip: customList.concat([v]), customInput: '' }); },
+      customEquip: customList.map((label, i) => ({ label, remove: () => this.setState({ customEquip: customList.filter((_, j) => j !== i) }), removeLabel: `Retirer ${label} des équipements` })),
       r: {
         fete: flag('fete', false), fetePick: toggle('fete'),
         fumer: flag('fumer', false), fumerPick: toggle('fumer'),
         animaux: flag('animaux', false), animauxPick: toggle('animaux'),
-        visiteurs: flag('visiteurs', true), visiteursPick: toggle('visiteurs')
+        visiteurs: flag('visiteurs', true), visiteursPick: toggle('visiteurs'),
+        autres: autresList.map((label, i) => ({ label, remove: () => this.setState({ autres: autresList.filter((_, j) => j !== i) }) }))
       }
     };
   }
