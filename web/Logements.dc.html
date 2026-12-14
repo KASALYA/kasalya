@@ -164,13 +164,14 @@ class Component extends DCLogic {
       { id: 2, title: 'Appartement 2 pièces climatisé', place: 'Marcory', status: 'publiee', label: 'Publiée', price: '45 000 FCFA', next: '12 déc. 2026', img: './assets/c4ed145f8edb1c72dab1da8a3d79aae5.jpg', href: 'Calendrier.dc.html', action: 'Calendrier', rowHref: 'LogementDetail.dc.html' },
       { id: 3, title: 'Villa 3 chambres avec piscine', place: 'Riviera', status: 'publiee', label: 'Publiée', price: '120 000 FCFA', next: '28 déc. 2026', img: './assets/351cbb67f41d75898969ae9e01fc036a.jpg', href: 'Calendrier.dc.html', action: 'Calendrier', rowHref: 'LogementDetail.dc.html' },
       { id: 4, title: 'Maison 2 chambres, Bingerville', place: 'Bingerville', status: 'attente', label: 'En attente de validation', price: '60 000 FCFA', next: '—', img: './assets/05797a288a34e68e8a28bffbf6a4314c.jpg', href: 'LogementAttente.dc.html', action: 'Voir', rowHref: 'LogementAttente.dc.html' },
-      { id: 5, title: 'Studio à Marcory Zone 4', place: 'Marcory', status: 'brouillon', label: 'Brouillon', price: '—', next: '—', img: '', href: 'Annonce1Infos.dc.html', action: 'Continuer', rowHref: 'Annonce1Infos.dc.html' }
+      { id: 5, title: 'Studio à Marcory Zone 4', place: 'Marcory', status: 'brouillon', label: 'Brouillon', price: '—', next: '—', img: '', href: 'Annonce1Infos.dc.html', action: 'Continuer', rowHref: 'Annonce1Infos.dc.html' },
+      { id: 6, title: 'Studio à Koumassi', place: 'Koumassi', status: 'annule', label: 'Refusée', price: '—', next: '—', img: '', href: 'LogementRefusee.dc.html', action: 'Voir le motif', rowHref: 'LogementRefusee.dc.html' }
     ];
     const ALL = ALL0.filter(r => !deleted.includes(r.id)).map(r => paused.includes(r.id) ? Object.assign({}, r, { status: 'terminee', label: 'En pause', isPaused: true }) : r);
     const kindOf = r => r.isPaused ? 'resume' : r.status === 'publiee' ? 'pause' : r.status === 'brouillon' ? 'delete' : '';
     const labels = { pause: 'Mettre en pause', resume: 'Remettre en ligne', delete: 'Supprimer' };
     const tab = (this.state && this.state.tab) || 'all';
-    const defs = [['all', 'Tous', () => true], ['publiee', 'Publiées', r => r.status === 'publiee'], ['attente', 'En attente', r => r.status === 'attente'], ['brouillon', 'Brouillons', r => r.status === 'brouillon'], ['pause', 'En pause', r => !!r.isPaused]];
+    const defs = [['all', 'Tous', () => true], ['publiee', 'Publiées', r => r.status === 'publiee'], ['attente', 'En attente', r => r.status === 'attente'], ['brouillon', 'Brouillons', r => r.status === 'brouillon'], ['pause', 'En pause', r => !!r.isPaused], ['refusee', 'Refusées', r => r.status === 'annule']];
     const openId = st.menu || null;
     const mk = (r, kind, label, href) => ({ label, href, isLink: !!href, isBtn: !href, isCal: kind === 'cal', isView: kind === 'view', isEdit: kind === 'edit', isPause: kind === 'pause', isResume: kind === 'resume', isDelete: kind === 'delete', cls: kind === 'delete' ? 'is-danger' : '', run: () => { this.setState({ menu: null }); if (!href) this.act(kind, r); } });
     const actionsOf = r => {
@@ -178,6 +179,7 @@ class Component extends DCLogic {
       const list = [];
       if (r.status === 'publiee' || r.isPaused) { list.push(mk(r, 'cal', 'Calendrier', 'Calendrier.dc.html')); list.push(mk(r, 'edit', 'Modifier', 'LogementEdition.dc.html')); list.push(mk(r, 'view', 'Voir le logement', 'LogementDetail.dc.html')); }
       else if (r.status === 'attente') { list.push(mk(r, 'view', 'Voir', 'LogementAttente.dc.html')); }
+      else if (r.status === 'annule') { list.push(mk(r, 'view', 'Voir le motif', 'LogementRefusee.dc.html')); }
       else { list.push(mk(r, 'edit', 'Continuer', 'Annonce1Infos.dc.html')); }
       if (k) list.push(mk(r, k, labels[k]));
       return list;

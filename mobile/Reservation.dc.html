@@ -36,6 +36,26 @@ a.sumbtn{text-decoration:none;color:inherit}
   <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 20px; padding: 0 20px 20px 20px">
 
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><x-import component-from-global-scope="KASALYA.StatusBadge" status="confirme"></x-import><span class="text-12" style="color: var(--text-muted-strong)">Réf. KS-2412-019</span></div>
+    <sc-if value="{{ notArrivalConfirmed }}" hint-placeholder-val="{{ true }}">
+    <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border: 1px solid var(--border-control); border-radius: var(--radius-30)">
+      <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--pattens-50); color: var(--primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="KASALYA.Icon" name="door-01" size="18"></x-import></span><span class="heading-16">Vous arrivez aujourd’hui</span></div>
+      <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Dites-nous si tout s’est bien passé, prolongez votre séjour ou signalez un souci.</p>
+      <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{yes}}" icon="tick-02" on-click="{{ confirmArrival }}">Confirmer mon arrivée</x-import>
+      <div style="display: flex; gap: 10px">
+        <x-import component-from-global-scope="KASALYA.Button" as="a" href="ProlongationDates.dc.html" variant="outline" size="md" icon="calendar-01">Prolonger</x-import>
+        <x-import component-from-global-scope="KASALYA.Button" as="a" href="Signalement.dc.html" variant="outline" size="md" icon="alert-circle">Signaler un problème</x-import>
+      </div>
+    </section>
+    </sc-if>
+    <sc-if value="{{ arrivalConfirmed }}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 10px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 15px; background: var(--success-soft); border-radius: var(--radius-15)"><span style="color: var(--success); display: flex"><x-import component-from-global-scope="KASALYA.Icon" name="checkmark-circle-03" size="20"></x-import></span><span class="text-14" style="color: var(--success)">Arrivée confirmée</span></div>
+      <div style="display: flex; gap: 10px">
+        <x-import component-from-global-scope="KASALYA.Button" as="a" href="ProlongationDates.dc.html" variant="outline" size="md" icon="calendar-01">Prolonger le séjour</x-import>
+        <x-import component-from-global-scope="KASALYA.Button" as="a" href="Signalement.dc.html" variant="outline" size="md" icon="alert-circle">Signaler un problème</x-import>
+      </div>
+    </section>
+    </sc-if>
     <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)">
     <div style="display: flex; gap: 15px"><img src="./assets/b84ba21aaa510e05cd2a7d517cf4aa32.jpg" alt="Salon du studio" style="flex: none; width: 72px; height: 72px; border-radius: var(--radius-18); object-fit: cover; display: block"><div style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><span class="heading-16">Studio meublé moderne, proche du Plateau</span><span class="text-12" style="color: var(--text-muted-strong)">Cocody, Abidjan</span></div></div>
     <div style="display: flex; justify-content: space-between; gap: 15px; padding-top: 15px; border-top: 1px solid var(--border-default)">
@@ -45,7 +65,7 @@ a.sumbtn{text-decoration:none;color:inherit}
     <span class="text-12" style="color: var(--text-muted-strong)">3 nuits · 2 voyageurs</span></section>
     <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)"><h2 class="heading-18" style="margin: 0">Votre hôte</h2><div style="display: flex; align-items: center; gap: 15px"><x-import component-from-global-scope="KASALYA.Avatar" name="Awa Traoré"></x-import><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-14">Awa Traoré</span><span class="text-12" style="color: var(--text-muted-strong)">+225 07 01 02 03 04</span></div></div><x-import component-from-global-scope="KASALYA.Button" as="a" href="https://wa.me/2250701020304" variant="outline" size="lg" block="{{yes}}" icon="message-01">Écrire à l’hôte sur WhatsApp</x-import><p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Les échanges avec l’hôte se font sur WhatsApp, en dehors de l’application.</p></section>
     <section style="display: flex; flex-direction: column; gap: 10px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)"><h2 class="heading-18" style="margin: 0">Adresse</h2><span class="text-14">Rue des Jardins, Cocody, Abidjan</span><span class="text-12" style="color: var(--text-muted-strong)">Résidence sécurisée, 3<sup>e</sup> étage, porte 12</span></section>
-    <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)"><h2 class="heading-18" style="margin: 0">Paiement</h2><x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="3" price-per-night="35000" cleaning-fee="10000" tourist-tax-per-night="1000" title="{{no}}"></x-import><span class="text-12" style="color: var(--text-muted-strong)">Payé avec Orange Money · 07 07 00 00 00</span></section>
+    <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)"><h2 class="heading-18" style="margin: 0">Paiement</h2><x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="3" price-per-night="35000" cleaning-fee="10000" tourist-tax-per-night="1000" total="118000" title="{{no}}"></x-import><span class="text-12" style="color: var(--text-muted-strong)">Payé avec Orange Money · 07 07 00 00 00</span></section>
   </div>
   <div style="display: flex; flex-direction: column; gap: 10px; padding: 15px 20px 25px 20px; background: var(--bg-page)">
     <x-import component-from-global-scope="KASALYA.Button" as="a" href="Annulation.dc.html" variant="outline" size="lg" block="{{yes}}">Annuler la réservation</x-import>
@@ -56,9 +76,13 @@ a.sumbtn{text-decoration:none;color:inherit}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>
 class Component extends DCLogic {
   renderVals() {
+    const confirmed = !!(this.state && this.state.arrivalConfirmed);
     return {
       yes: true,
-      no: false
+      no: false,
+      arrivalConfirmed: confirmed,
+      notArrivalConfirmed: !confirmed,
+      confirmArrival: () => this.setState({ arrivalConfirmed: true })
     };
   }
 }
