@@ -36,10 +36,10 @@ body:has(.ks-sbtoggle-in:checked) .ks-sidebar{width:85px!important;padding:20px!
 body:has(.ks-sbtoggle-in:checked) .ks-sidebar > div, body:has(.ks-sbtoggle-in:checked) .ks-sidebar__list{align-items:center}
 body:has(.ks-sbtoggle-in:checked) .ks-navitem{width:45px;padding:0!important;justify-content:center}
 body:has(.ks-sbtoggle-in:checked) .ks-navitem > :not(:first-child){display:none}
-.ks-cal__day.is-reserved{background:var(--pattens-100);color:var(--sky-800)}
+.ks-cal__day.is-reserved{background:var(--danger-100);color:var(--danger-700)}
 .ks-btn--outline:disabled,.ks-btn--outline[disabled]{opacity:.5;border-style:dashed}
 .ks-cal__day.is-reserved .ks-cal__num{text-decoration:none}
-.ks-cal__day.is-blocked{background:repeating-linear-gradient(135deg,var(--mist-300),var(--mist-300) 4px,var(--bg-page) 4px,var(--bg-page) 8px);color:var(--text-muted-strong)}
+.ks-cal__day.is-blocked{background:var(--warning-100);color:var(--warning-700)}
 
 /* ===== Mise en page type back-office (menu pleine hauteur + barre du haut), habillage propriétaire ===== */
 .ow-root{display:grid!important;grid-template-columns:264px minmax(0,1fr);grid-template-rows:72px minmax(0,1fr)}
@@ -126,8 +126,8 @@ button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-s
     <ul class="ks-cal__legend text-12">
       <li><span class="ks-cal__key">12</span>Libre</li>
       <li><span class="ks-cal__key is-selected">12</span>Sélection</li>
-      <li><span class="ks-cal__key" style="background: var(--pattens-100); color: var(--sky-800); border-color: var(--pattens-200)">12</span>Réservé par un voyageur</li>
-      <li><span class="ks-cal__key" style="background: repeating-linear-gradient(135deg, var(--mist-300), var(--mist-300) 3px, var(--bg-page) 3px, var(--bg-page) 6px); color: var(--text-muted-strong)">12</span>Bloqué par vous</li>
+      <li><span class="ks-cal__key" style="background: var(--danger-100); color: var(--danger-700); border-color: var(--danger-100)">12</span>Réservé par un voyageur</li>
+      <li><span class="ks-cal__key" style="background: var(--warning-100); color: var(--warning-700); border-color: var(--warning-100)">12</span>Bloqué par vous</li>
     </ul>
   </div>
   <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px">
