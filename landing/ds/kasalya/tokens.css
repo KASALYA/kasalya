@@ -110,7 +110,7 @@
   --size-button-sm: 40px;
   --size-field: 54px;
   --size-chip: 39px;
-  --size-table-row: 40px;
+  --size-table-row: 48px;
   --size-nav-item: 45px;
   --size-avatar: 44px;
   --size-icon: 24px;
@@ -119,8 +119,8 @@
   --size-header: 72px;
   --size-modal: 484px;
   --size-tabbar: 64px;
-  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .display-60 { font-family: var(--font-display); font-size: 60px; line-height: 66px; font-weight: 700; }
 .display-40 { font-family: var(--font-display); font-size: 40px; line-height: 48px; font-weight: 700; }
@@ -141,5 +141,5 @@
 .text-12 { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
 .text-12-bold { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; }
 .text-11 { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 500; }
-@font-face { font-family: "Playfair Display"; src: url("fonts/PlayfairDisplay-Variable.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope-Variable.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
