@@ -329,6 +329,8 @@ body:has(.ks-sbtoggle-in:checked) .ks-logo--collapsible .ks-logo__mark { display
 .ks-lheader__flyout { position: absolute; top: calc(100% + var(--space-20)); left: 50%; transform: translateX(-30%); z-index: 30; }
 .ks-lheader__actions { display: flex; align-items: center; gap: var(--space-10); }
 .ks-lheader__burger { display: none; }
+.ks-lheader--float { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); width: calc(100% - 48px); max-width: 1180px; background: rgba(255, 255, 255, .78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, .6); border-radius: var(--radius-full); box-shadow: var(--shadow-overlay); z-index: 25; }
+.ks-lheader--float .ks-lheader__bar { min-height: 64px; padding: var(--space-10) clamp(16px, 3cqw, 36px); }
 @container kslh (max-width: 1024px) {
   .ks-lheader__bar { flex-wrap: wrap; }
   .ks-lheader__logo { order: 1; }
