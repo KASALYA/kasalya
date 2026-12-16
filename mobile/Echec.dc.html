@@ -31,11 +31,11 @@ body{margin:0}
     <span class="text-14">Studio meublé moderne, proche du Plateau</span>
     <span class="text-12" style="color: var(--text-muted-strong)">15 – 18 déc. · 3 nuits · 2 voyageurs</span>
   </div>
-  <x-import component-from-global-scope="KASALYA.PaymentStatus" status="failed" amount="118000" method="orange" phone="07 07 00 00 00" title="Le paiement n’a pas abouti" message="Aucun montant n’a été débité. Vérifiez votre solde et votre numéro, puis réessayez.">
+  <x-import component-from-global-scope="KASALYA.PaymentStatus" status="failed" amount="118000" method="orange" phone="07 07 00 00 00" title="Le paiement n’a pas abouti" message="Échec confirmé par CinetPay : aucun montant n’a été débité. Vérifiez votre solde et votre numéro, puis réessayez.">
     <x-import component-from-global-scope="KASALYA.Button" as="a" href="Paiement.dc.html" variant="accent" size="lg" block="{{yes}}">Réessayer</x-import>
     <x-import component-from-global-scope="KASALYA.Button" as="a" href="Paiement.dc.html" variant="outline" size="lg" block="{{yes}}">Changer de moyen de paiement</x-import>
   </x-import>
-  <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Vos dates restent réservées pendant les 30 minutes après l’acceptation. Vous ne pouvez réessayer qu’après un échec confirmé. [DÉLAI : PROPOSITION, À CONFIRMER AVEC KASALYA]</p>
+  <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Le blocage de 15 minutes a été libéré après cet échec confirmé. Si vous réessayez, la disponibilité est recontrôlée et un nouveau blocage de 15 minutes est posé au moment du paiement. [DÉLAI DE PAIEMENT DE 15 MIN : AJUSTABLE APRÈS TESTS CINETPAY]</p>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>

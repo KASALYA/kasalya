@@ -110,6 +110,14 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
       </sc-if>
     </section>
     <section style="display: flex; flex-direction: column; gap: 15px">
+      <h2 class="heading-18" style="margin: 0">Mode de réservation</h2>
+      <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Choisissez comment les voyageurs réservent ce logement. Vous pourrez changer d’avis plus tard ; le changement ne s’appliquera qu’aux nouvelles demandes, jamais à celles déjà en cours.</p>
+      <div class="ks-formgrid" style="--ks-cols: 2">
+        <x-import component-from-global-scope="KASALYA.ModuleOption" icon="tick-02" title="Réservation instantanée" description="Le voyageur paie directement et la réservation est confirmée dès que le paiement est vérifié." selected="{{ mode.instant }}" on-change="{{ mode.pickInstant }}"></x-import>
+        <x-import component-from-global-scope="KASALYA.ModuleOption" icon="clock-01" title="Réservation sur demande" description="Vous avez jusqu’à 12 h pour accepter ou refuser avant que le voyageur puisse payer. Recommandé pour démarrer." selected="{{ mode.demande }}" on-change="{{ mode.pickDemande }}"></x-import>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 15px">
       <h2 class="heading-18" style="margin: 0">Règles de la maison</h2>
       <div style="display: flex; flex-direction: column; gap: 15px">
         <x-import component-from-global-scope="KASALYA.Toggle" checked="{{ r.fete }}" on-change="{{ r.fetePick }}" label="Fêtes autorisées">Fêtes autorisées</x-import>
@@ -166,8 +174,13 @@ class Component extends DCLogic {
     const customList = st.customEquip || [];
     const customInput = st.customInput || '';
     const showCustomEquip = !!st.showCustomEquip;
+    const resMode = st.resMode || 'demande';
     return {
       yes: true, no: false, noop: () => {}, equip: eq, hours: h(12, 20), hoursDep: h(8, 13),
+      mode: {
+        instant: resMode === 'instant', pickInstant: () => this.setState({ resMode: 'instant' }),
+        demande: resMode === 'demande', pickDemande: () => this.setState({ resMode: 'demande' })
+      },
       showAutre, toggleAutre: () => this.setState({ showAutre: !showAutre }),
       autreInput, setAutreInput: (e) => this.setState({ autreInput: e && e.target ? e.target.value : e }),
       cantAddAutre: !autreInput.trim(),

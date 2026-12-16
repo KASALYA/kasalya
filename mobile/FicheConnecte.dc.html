@@ -86,6 +86,7 @@ body{margin:0}
       <x-import component-from-global-scope="KASALYA.TrustBadge" kind="validated"></x-import>
       <x-import component-from-global-scope="KASALYA.TrustBadge" kind="verified"></x-import>
     </div>
+    <x-import component-from-global-scope="KASALYA.Banner" icon="clock-01" tone="page">Réservation sur demande : le propriétaire doit accepter avant paiement ; les dates ne sont garanties qu’après paiement confirmé.</x-import>
   </div>
   <section style="padding: 32px 20px 0 20px">
     <h2 class="heading-20" style="margin: 0 0 15px 0">Ce que propose ce logement</h2>
@@ -117,7 +118,7 @@ body{margin:0}
     </div>
   </section>
   <section style="padding: 32px 20px 0 20px">
-    <x-import component-from-global-scope="KASALYA.HouseRules" check-in="14 h" check-out="12 h" max-guests="2" rules="{{ rules }}"></x-import>
+    <x-import component-from-global-scope="KASALYA.HouseRules" check-in="14 h" check-out="12 h" max-guests="2" rules="{{ rules }}" note="Caution de 50 000 FCFA demandée à l’arrivée, collectée directement par le propriétaire, hors paiement KASALYA. Restituée sous 48 h après l’état des lieux de départ, hors dommage justifié."></x-import>
   </section>
   <section style="padding: 32px 20px 0 20px; display: flex; align-items: center; gap: 15px">
     <x-import component-from-global-scope="KASALYA.Avatar" name="Awa Traoré"></x-import>

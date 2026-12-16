@@ -102,7 +102,7 @@
     paye: 'Payé', partiel: 'Partiel', impaye: 'Impayé', envoye: 'Envoyé', commande: 'Commande client',
     brouillon: 'Brouillon', attente: 'En attente de validation', publiee: 'Publiée', suspendue: 'Suspendue', desactivee: 'Désactivée',
     'attente-paiement': 'En attente de paiement', 'en-cours': 'En cours', terminee: 'Terminée', rembourse: 'Remboursée',
-    'attente-annulation': 'Annulation en attente'
+    'attente-annulation': 'Annulation en attente', rapprochement: 'Rapprochement PSP', 'rembourse-partiel': 'Partiellement remboursée', retiree: 'Retirée'
   };
   function StatusBadge(p) {
     return h('span', { className: cx('ks-status', 'ks-status--' + p.status, 'text-12', p.className), style: p.style }, p.children != null ? p.children : STATUSES[p.status] || p.status);
@@ -1294,7 +1294,8 @@
     pending: { icon: 'smart-phone-01', title: 'Confirmez sur votre téléphone', tone: 'pending' },
     success: { icon: 'tick-02', title: 'Paiement reçu', tone: 'success' },
     failed: { icon: 'alert-circle', title: 'Le paiement a échoué', tone: 'danger' },
-    expired: { icon: 'clock-04', title: 'Délai dépassé', tone: 'warning' }
+    expired: { icon: 'clock-04', title: 'Délai dépassé', tone: 'warning' },
+    verifying: { icon: 'search-01', title: 'Paiement en vérification', tone: 'warning' }
   };
   function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + pad2(s % 60); }
   function PaymentStatus(p) {

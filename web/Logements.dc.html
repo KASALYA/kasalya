@@ -167,11 +167,11 @@ class Component extends DCLogic {
       { id: 5, title: 'Studio à Marcory Zone 4', place: 'Marcory', status: 'brouillon', label: 'Brouillon', price: '—', next: '—', img: '', href: 'Annonce1Infos.dc.html', action: 'Continuer', rowHref: 'Annonce1Infos.dc.html' },
       { id: 6, title: 'Studio à Koumassi', place: 'Koumassi', status: 'annule', label: 'Refusée', price: '—', next: '—', img: '', href: 'LogementRefusee.dc.html', action: 'Voir le motif', rowHref: 'LogementRefusee.dc.html' }
     ];
-    const ALL = ALL0.filter(r => !deleted.includes(r.id)).map(r => paused.includes(r.id) ? Object.assign({}, r, { status: 'terminee', label: 'En pause', isPaused: true }) : r);
+    const ALL = ALL0.filter(r => !deleted.includes(r.id)).map(r => paused.includes(r.id) ? Object.assign({}, r, { status: 'retiree', label: 'Retirée', isPaused: true }) : r);
     const kindOf = r => r.isPaused ? 'resume' : r.status === 'publiee' ? 'pause' : r.status === 'brouillon' ? 'delete' : '';
-    const labels = { pause: 'Mettre en pause', resume: 'Remettre en ligne', delete: 'Supprimer' };
+    const labels = { pause: 'Retirer l’annonce', resume: 'Remettre en ligne', delete: 'Supprimer' };
     const tab = (this.state && this.state.tab) || 'all';
-    const defs = [['all', 'Tous', () => true], ['publiee', 'Publiées', r => r.status === 'publiee'], ['attente', 'En attente', r => r.status === 'attente'], ['brouillon', 'Brouillons', r => r.status === 'brouillon'], ['pause', 'En pause', r => !!r.isPaused], ['refusee', 'Refusées', r => r.status === 'annule']];
+    const defs = [['all', 'Tous', () => true], ['publiee', 'Publiées', r => r.status === 'publiee'], ['attente', 'En attente', r => r.status === 'attente'], ['brouillon', 'Brouillons', r => r.status === 'brouillon'], ['pause', 'Retirées', r => !!r.isPaused], ['refusee', 'Refusées', r => r.status === 'annule']];
     const openId = st.menu || null;
     const mk = (r, kind, label, href) => ({ label, href, isLink: !!href, isBtn: !href, isCal: kind === 'cal', isView: kind === 'view', isEdit: kind === 'edit', isPause: kind === 'pause', isResume: kind === 'resume', isDelete: kind === 'delete', cls: kind === 'delete' ? 'is-danger' : '', run: () => { this.setState({ menu: null }); if (!href) this.act(kind, r); } });
     const actionsOf = r => {
@@ -195,9 +195,9 @@ class Component extends DCLogic {
     const isDel = c && c.kind === 'delete';
     const btn = 'height: 44px; padding: 0 20px; border-radius: 9999px; border: 0; font: 500 14px/20px var(--font-sans); cursor: pointer; ';
     const confirm = target ? {
-      text: isDel ? 'Supprimer le brouillon « ' + target.title + ' » ? Cette action est définitive.' : 'Mettre « ' + target.title + ' » en pause ? Elle n’apparaîtra plus dans la recherche des voyageurs. Les réservations déjà confirmées sont conservées.',
-      title: isDel ? 'Supprimer ce brouillon ?' : 'Mettre cette annonce en pause ?',
-      okLabel: isDel ? 'Supprimer' : 'Mettre en pause',
+      text: isDel ? 'Supprimer le brouillon « ' + target.title + ' » ? Cette action est définitive.' : 'Retirer « ' + target.title + ' » ? Elle n’apparaîtra plus dans la recherche des voyageurs et ne pourra plus recevoir de nouvelles demandes. Les réservations déjà confirmées sont conservées.',
+      title: isDel ? 'Supprimer ce brouillon ?' : 'Retirer cette annonce ?',
+      okLabel: isDel ? 'Supprimer' : 'Retirer l’annonce',
       okStyle: btn + (isDel ? 'background: var(--danger); color: var(--white)' : 'background: var(--primary); color: var(--on-primary)'),
       cancel: () => this.setState({ confirm: null }),
       ok: () => this.setState(isDel ? { deleted: deleted.concat([c.id]), confirm: null } : { paused: paused.concat([c.id]), confirm: null })

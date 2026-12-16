@@ -31,11 +31,11 @@ body{margin:0}
     <span class="text-14">Studio meublé moderne, proche du Plateau</span>
     <span class="text-12" style="color: var(--text-muted-strong)">15 – 18 déc. · 3 nuits · 2 voyageurs</span>
   </div>
-  <x-import component-from-global-scope="KASALYA.PaymentStatus" status="expired" amount="118000" method="orange" phone="07 07 00 00 00" title="Délai dépassé" message="Nous n’avons pas reçu le paiement dans les 30 minutes après l’acceptation de l’hôte. Les dates sont de nouveau disponibles. Si vous avez déjà validé sur votre téléphone, vérifiez Mes séjours : nous vérifions votre paiement avant toute nouvelle tentative.">
+  <x-import component-from-global-scope="KASALYA.PaymentStatus" status="expired" amount="118000" method="orange" phone="07 07 00 00 00" title="Délai dépassé" message="Le blocage de 15 minutes posé au moment du paiement a expiré. Si aucune transaction n’a été détectée, les dates sont de nouveau disponibles. Si vous avez déjà validé sur votre téléphone, ne relancez pas de second paiement : le blocage reste protégé et vérifiez Mes séjours pendant que nous confirmons le résultat auprès de CinetPay.">
     <x-import component-from-global-scope="KASALYA.Button" as="a" href="Sejours.dc.html" variant="accent" size="lg" block="{{yes}}">Vérifier mes séjours</x-import>
     <x-import component-from-global-scope="KASALYA.Button" as="a" href="Fiche.dc.html" variant="outline" size="lg" block="{{yes}}">Refaire une demande</x-import>
   </x-import>
-  <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Sans paiement dans les 30 minutes, la demande expire et les dates sont libérées. [DÉLAI : PROPOSITION, À CONFIRMER AVEC KASALYA]</p>
+  <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Sans paiement avant la fin de votre jour d’arrivée, la demande expire. Un paiement lancé puis non abouti dans les 15 minutes libère le blocage, sans faire expirer la demande si elle reste valide. [DÉLAI DE PAIEMENT DE 15 MIN : AJUSTABLE APRÈS TESTS CINETPAY]</p>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>

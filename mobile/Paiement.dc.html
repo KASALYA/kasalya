@@ -39,7 +39,7 @@ body{margin:0}
     <a class="ks-iconbtn ks-iconbtn--round is-plain" href="DemandeEnvoyee.dc.html" aria-label="Retour"><x-import component-from-global-scope="KASALYA.Icon" name="arrow-left-01" size="24"></x-import></a>
     <h1 class="heading-22" style="margin: 0; color: var(--text-default)">Payer mon séjour</h1>
   </div>
-  <div style="margin: 15px 20px 0 20px"><x-import component-from-global-scope="KASALYA.Banner" icon="clock-01" tone="accent">Awa Traoré a accepté votre demande. Payez dans les 30 minutes (avant 15 h 12) : les dates restent bloquées pour vous, puis elles sont libérées. [DÉLAI : PROPOSITION, À CONFIRMER AVEC KASALYA]</x-import></div>
+  <div style="margin: 15px 20px 0 20px"><x-import component-from-global-scope="KASALYA.Banner" icon="clock-01" tone="accent">Awa Traoré a accepté votre demande. Les dates ne vous sont pas encore garanties : vous pouvez payer jusqu’à la fin de votre jour d’arrivée, sous réserve de disponibilité. Dès que vous lancez le paiement, elles vous sont bloquées pendant 15 minutes. [DÉLAI DE PAIEMENT DE 15 MIN : AJUSTABLE APRÈS TESTS CINETPAY]</x-import></div>
   <div style="margin: 15px 20px 0 20px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30); display: flex; flex-direction: column; gap: 15px">
     <div style="display: flex; gap: 15px; align-items: center">
       <img src="./assets/b84ba21aaa510e05cd2a7d517cf4aa32.jpg" alt="Salon du studio" style="flex: none; width: 72px; height: 72px; border-radius: var(--radius-18); object-fit: cover; display: block">
@@ -57,15 +57,17 @@ body{margin:0}
     </div>
   </div>
   <div style="padding: 24px 20px 0 20px">
-    <x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="3" price-per-night="35000" cleaning-fee="10000" tourist-tax-per-night="1000" total="118000" note="Montants en francs CFA, taxe de nuitée comprise."></x-import>
+    <x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="3" price-per-night="35000" cleaning-fee="10000" tourist-tax-per-night="1000" total="118000" note="Montants en francs CFA, taxe de nuitée comprise. Caution de 50 000 FCFA à payer séparément, à l’arrivée, directement au propriétaire."></x-import>
   </div>
   <section style="padding: 15px 20px 0 20px">
     <div style="padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30); display: flex; flex-direction: column; gap: 10px">
       <h2 class="heading-16" style="margin: 0">Conditions d’annulation</h2>
-      <div style="display: flex; justify-content: space-between; gap: 10px" class="text-14"><span>72 h ou plus avant l’arrivée</span><strong>100 %</strong></div>
+      <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Annulation gratuite pendant 24 h après la confirmation du paiement (30 min si l’arrivée est proche). Passé ce délai, le remboursement est calculé nuit par nuit :</p>
+      <div style="display: flex; justify-content: space-between; gap: 10px" class="text-14"><span>168 h ou plus avant chaque nuit</span><strong>100 %</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border-subtle); padding-top: 10px" class="text-14"><span>De 72 h à moins de 168 h avant</span><strong>75 %</strong></div>
       <div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border-subtle); padding-top: 10px" class="text-14"><span>De 24 h à moins de 72 h avant</span><strong>50 %</strong></div>
       <div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border-subtle); padding-top: 10px" class="text-14"><span>Moins de 24 h avant</span><strong>0 %</strong></div>
-      <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Remboursement sur le moyen de paiement utilisé. Si l’hôte annule, vous êtes remboursé à 100 %. [BARÈME : PROPOSITION, À CONFIRMER AVEC KASALYA]</p>
+      <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Remboursement sur le moyen de paiement utilisé, après vérification de KASALYA. Si l’hôte annule, vous êtes remboursé à 100 %. [BARÈME ET FENÊTRE GRATUITE : CONFORMES AU RÉFÉRENTIEL V1.6, PARAMÈTRES À CONFIRMER AVEC KASALYA]</p>
     </div>
   </section>
   <section style="padding: 28px 20px 0 20px; display: flex; flex-direction: column; gap: 15px">

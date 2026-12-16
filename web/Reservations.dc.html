@@ -94,7 +94,7 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
   <div style="display: flex; align-items: center; gap: 10px"></div>
 </header>
 <sc-if value="{{ hasDemande }}" hint-placeholder-val="{{ true }}"> <x-import component-from-global-scope="KASALYA.Banner" icon="clock-01" tone="accent" action="Répondre" on-action="{{ openDemande }}">1 demande attend votre réponse. Il vous reste 9 h 20 pour accepter ou refuser, sinon elle expire.</x-import> </sc-if> <sc-if value="{{ hasPending }}" hint-placeholder-val="{{ true }}">
-  <x-import component-from-global-scope="KASALYA.Banner" icon="clock-01" tone="page" action="Voir" on-action="{{ openPending }}">1 réservation attend le paiement du voyageur, qui a 30 minutes après votre acceptation. Elle sera confirmée dès réception du paiement.</x-import>
+  <x-import component-from-global-scope="KASALYA.Banner" icon="clock-01" tone="page" action="Voir" on-action="{{ openPending }}">1 réservation attend le paiement du voyageur, qui peut payer jusqu’à la fin de son jour d’arrivée, sous réserve de disponibilité. Elle sera confirmée dès réception du paiement.</x-import>
 </sc-if>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
   <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">

@@ -572,6 +572,9 @@ body:has(.ks-sbtoggle-in:checked) .ks-logo--collapsible .ks-logo__mark { display
 .ks-status--terminee { --status-bg: var(--status-order); }
 .ks-status--rembourse { --status-bg: var(--status-sent); }
 .ks-status--attente-annulation { --status-bg: var(--status-invoiced); }
+.ks-status--rapprochement { --status-bg: var(--status-partial); }
+.ks-status--rembourse-partiel { --status-bg: var(--status-sent); }
+.ks-status--retiree { --status-bg: var(--status-order); }
 
 /* TabBar */
 .ks-tabbar { display: flex; align-items: stretch; justify-content: space-around; gap: 0; min-height: var(--size-tabbar, 64px); padding: var(--space-10) var(--space-5) calc(var(--space-10) + env(safe-area-inset-bottom, 0px)); background: var(--bg-surface); border-top: 1px solid var(--border-subtle); border-radius: var(--radius-30) var(--radius-30) 0 0; box-shadow: none; }
