@@ -50,9 +50,9 @@ a.sumbtn{text-decoration:none;color:inherit}
     <sc-if value="{{ arrivalConfirmed }}" hint-placeholder-val="{{ false }}">
     <section style="display: flex; flex-direction: column; gap: 10px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)">
       <div style="display: flex; align-items: center; gap: 10px; padding: 10px 15px; background: var(--success-soft); border-radius: var(--radius-15)"><span style="color: var(--success); display: flex"><x-import component-from-global-scope="KASALYA.Icon" name="checkmark-circle-03" size="20"></x-import></span><span class="text-14" style="color: var(--success)">Arrivée confirmée</span></div>
-      <div style="display: flex; gap: 10px">
-        <x-import component-from-global-scope="KASALYA.Button" as="a" href="ProlongationDates.dc.html" variant="outline" size="md" icon="calendar-01">Prolonger le séjour</x-import>
-        <x-import component-from-global-scope="KASALYA.Button" as="a" href="Signalement.dc.html" variant="outline" size="md" icon="alert-circle">Signaler un problème</x-import>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <div style="flex: 1; min-width: 0"><x-import component-from-global-scope="KASALYA.Button" as="a" href="ProlongationDates.dc.html" variant="outline" size="md" icon="calendar-01" block="{{yes}}">Prolonger le séjour</x-import></div>
+        <div style="flex: 1; min-width: 0"><x-import component-from-global-scope="KASALYA.Button" as="a" href="Signalement.dc.html" variant="outline" size="md" icon="alert-circle" block="{{yes}}">Signaler un problème</x-import></div>
       </div>
     </section>
     </sc-if>

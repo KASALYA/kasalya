@@ -487,9 +487,9 @@
       className: cx('ks-modopt', on && 'is-selected', p.className), style: p.style
     },
       h('span', { className: 'ks-modopt__head' },
-        h('span', { className: 'ks-modopt__icon' }, resolveIcon(p.icon, 30)),
+        h('span', { className: 'ks-modopt__icon' }, resolveIcon(p.icon, 20)),
         h('span', { className: 'heading-16' }, p.title)),
-      p.description ? h('span', { className: 'ks-modopt__desc body-18' }, p.description) : null);
+      p.description ? h('span', { className: 'ks-modopt__desc text-14-regular' }, p.description) : null);
   }
 
   /* ---------- OrderSummary ---------- */

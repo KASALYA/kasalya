@@ -266,12 +266,12 @@ body:has(.ks-sbtoggle-in:checked) .ks-logo--collapsible .ks-logo__mark { display
 .ks-steps__track { height: 5px; border-radius: var(--radius-full); background: var(--pattens-100); overflow: hidden; }
 .ks-steps__fill { height: 100%; border-radius: var(--radius-full); background: var(--selected); transition: width .25s; }
 
-.ks-modopt { display: flex; flex-direction: column; gap: var(--space-10); width: 100%; padding: var(--space-20); text-align: left; background: var(--bg-page); border: 1px solid var(--bg-page); border-radius: var(--radius-30); color: var(--text-default); cursor: pointer; font-family: var(--font-sans); transition: background-color .15s, border-color .15s; }
+.ks-modopt { display: flex; flex-direction: column; gap: var(--space-8); width: 100%; padding: var(--space-15); text-align: left; background: var(--bg-page); border: 1px solid var(--bg-page); border-radius: var(--radius-20); color: var(--text-default); cursor: pointer; font-family: var(--font-sans); transition: background-color .15s, border-color .15s; }
 .ks-modopt:hover:not(:disabled) { border-color: var(--border-default); }
 .ks-modopt.is-selected { background: var(--bg-hover); border-color: var(--action); }
 .ks-modopt:disabled { opacity: .5; cursor: not-allowed; }
 .ks-modopt__head { display: flex; align-items: center; gap: 6px; }
-.ks-modopt__icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 55px; height: 55px; border: 1px solid var(--border-default); border-radius: var(--radius-full); background: var(--bg-muted); color: var(--text-default); }
+.ks-modopt__icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border: 1px solid var(--border-default); border-radius: var(--radius-full); background: var(--bg-muted); color: var(--text-default); }
 .ks-modopt.is-selected .ks-modopt__icon { background: var(--action); border-color: var(--action); color: var(--on-action); }
 .ks-modopt__desc { color: var(--text-muted); }
 
@@ -329,7 +329,7 @@ body:has(.ks-sbtoggle-in:checked) .ks-logo--collapsible .ks-logo__mark { display
 .ks-lheader__flyout { position: absolute; top: calc(100% + var(--space-20)); left: 50%; transform: translateX(-30%); z-index: 30; }
 .ks-lheader__actions { display: flex; align-items: center; gap: var(--space-10); }
 .ks-lheader__burger { display: none; }
-.ks-lheader--float { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); width: calc(100% - 48px); max-width: 1180px; background: rgba(255, 255, 255, .78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, .6); border-radius: var(--radius-full); box-shadow: var(--shadow-overlay); z-index: 25; }
+.ks-lheader--float { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); width: calc(100% - 48px); max-width: 1180px; background: rgba(255, 255, 255, .78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, .6); border-radius: var(--radius-full); box-shadow: var(--shadow-raised); z-index: 25; }
 .ks-lheader--float .ks-lheader__bar { min-height: 64px; padding: var(--space-10) clamp(16px, 3cqw, 36px); }
 @container kslh (max-width: 1024px) {
   .ks-lheader__bar { flex-wrap: wrap; }
