@@ -26,6 +26,11 @@ body{margin:0}
 .ks-btn.ks-btn--block{flex:none}
 .opt{display:flex;align-items:center;gap:15px;min-height:56px;padding:0 15px;box-sizing:border-box;background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-15);cursor:pointer}
 .opt input{width:20px;height:20px;flex:none;accent-color:var(--primary)}
+.paymethod{display:flex;flex-direction:column;gap:10px;padding:12px 15px 15px 15px;box-sizing:border-box;background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-15)}
+.paymethod .opt{border:0;background:none;padding:0;min-height:auto;cursor:pointer}
+.paymethod .opt:focus-within{outline:none}
+.paymethod:focus-within{outline:2px solid var(--focus-ring);outline-offset:2px}
+.paymethod__num{padding-left:35px}
 .photo .ks-btn{background:var(--bg-surface);border:1px solid var(--border-control);color:var(--text-default);white-space:nowrap;opacity:1}
 .avatarbox{flex:none;width:72px;height:72px;aspect-ratio:1/1;border-radius:50%;overflow:hidden;display:flex}.avatarbox img{width:100%;height:100%;object-fit:cover;border-radius:50%}.avatarbox>*{flex:none;width:72px;height:72px;min-width:72px;aspect-ratio:1/1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;overflow:hidden}.avatarbox>*>*{font-size:inherit;line-height:1}
 .avatarbox .avinit{background:var(--pattens-200);color:var(--text-default);font-family:var(--font-sans);font-weight:600;letter-spacing:.02em}
@@ -67,10 +72,11 @@ body{margin:0}
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px" role="radiogroup" aria-labelledby="pay-h">
       <h2 id="pay-h" class="heading-18" style="margin: 0">Moyen de paiement préféré</h2>
-      <label class="opt"><input type="radio" name="pay" checked=""><span class="text-14" style="flex: 1">Orange Money</span><span class="text-12" style="color: var(--text-muted-strong)">07 07 00 00 00</span></label>
-      <label class="opt"><input type="radio" name="pay"><span class="text-14">MTN Mobile Money</span></label>
-      <label class="opt"><input type="radio" name="pay"><span class="text-14">Moov Money</span></label>
-      <label class="opt"><input type="radio" name="pay"><span class="text-14">Wave</span></label>
+      <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Le numéro d’un moyen de paiement peut être différent de votre numéro WhatsApp.</p>
+      <div class="paymethod"><label class="opt"><input type="radio" name="pay" checked=""><span class="text-14" style="flex: 1">Orange Money</span></label><div class="paymethod__num"><x-import component-from-global-scope="KASALYA.Input" id="num-om" type="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro Orange Money"></x-import></div></div>
+      <div class="paymethod"><label class="opt"><input type="radio" name="pay"><span class="text-14" style="flex: 1">MTN Mobile Money</span></label><div class="paymethod__num"><x-import component-from-global-scope="KASALYA.Input" id="num-mtn" type="tel" icon="smart-phone-01" placeholder="Numéro MTN Mobile Money" aria-label="Numéro MTN Mobile Money"></x-import></div></div>
+      <div class="paymethod"><label class="opt"><input type="radio" name="pay"><span class="text-14" style="flex: 1">Moov Money</span></label><div class="paymethod__num"><x-import component-from-global-scope="KASALYA.Input" id="num-moov" type="tel" icon="smart-phone-01" placeholder="Numéro Moov Money" aria-label="Numéro Moov Money"></x-import></div></div>
+      <div class="paymethod"><label class="opt"><input type="radio" name="pay"><span class="text-14" style="flex: 1">Wave</span></label><div class="paymethod__num"><x-import component-from-global-scope="KASALYA.Input" id="num-wave" type="tel" icon="smart-phone-01" placeholder="Numéro Wave" aria-label="Numéro Wave"></x-import></div></div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px">
       <h2 class="heading-18" style="margin: 0">Notifications WhatsApp</h2>
