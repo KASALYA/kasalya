@@ -63,7 +63,8 @@ body{margin:0}
       </sc-if>
       <sc-if value="{{ inDetails }}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 20px">
-          <x-import component-from-global-scope="KASALYA.Field" label="Nom complet"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user" value="Aya Konan" aria-label="Nom complet"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Nom"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user" value="Konan" aria-label="Nom"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Prénoms"><x-import component-from-global-scope="KASALYA.Input" id="prenoms" icon="user" value="Aya" aria-label="Prénoms"></x-import></x-import>
           <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Facultatif. Partagé avec votre hôte après le paiement."><x-import component-from-global-scope="KASALYA.Input" id="tel2" type="tel" inputmode="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
           <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="8 caractères minimum."><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
           <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="motdepasse1" aria-label="Confirmer le mot de passe"></x-import></x-import>
@@ -97,7 +98,8 @@ body{margin:0}
       </sc-if>
       <sc-if value="{{ inDetails }}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 20px">
-          <x-import component-from-global-scope="KASALYA.Field" label="Nom complet"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user" value="Aya Konan" aria-label="Nom complet"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Nom"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user" value="Konan" aria-label="Nom"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Prénoms"><x-import component-from-global-scope="KASALYA.Input" id="prenoms" icon="user" value="Aya" aria-label="Prénoms"></x-import></x-import>
           <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" hint="Facultatif. Pour recevoir vos notifications par e-mail."><x-import component-from-global-scope="KASALYA.Input" id="mail2" type="email" inputmode="email" icon="mail-01" value="" placeholder="aya.konan@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
           <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="8 caractères minimum."><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
           <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="motdepasse1" aria-label="Confirmer le mot de passe"></x-import></x-import>

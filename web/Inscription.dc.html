@@ -60,15 +60,16 @@ a{color:inherit}
           </sc-if>
           <sc-if value="{{ inDetails }}" hint-placeholder-val="{{ false }}">
             <div class="ks-formgrid" style="--ks-cols: 2">
-              <x-import component-from-global-scope="KASALYA.Field" label="Nom affiché" hint="Votre nom ou celui de votre agence." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user-02" value="Mariam Coulibaly" aria-label="Nom affiché"></x-import></x-import>
+              <x-import component-from-global-scope="KASALYA.Field" label="Nom" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user-02" value="Coulibaly" aria-label="Nom"></x-import></x-import>
+              <x-import component-from-global-scope="KASALYA.Field" label="Prénoms" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="prenoms" icon="user-02" value="Mariam" aria-label="Prénoms"></x-import></x-import>
+              <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="8 caractères minimum." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
+              <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="motdepasse1" aria-label="Confirmer le mot de passe"></x-import></x-import>
               <sc-if value="{{ isMail }}" hint-placeholder-val="{{ true }}">
                 <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Facultatif. Les voyageurs vous écrivent sur WhatsApp, hors de l’application."><x-import component-from-global-scope="KASALYA.Input" id="tel2" type="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
               </sc-if>
               <sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">
                 <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" hint="Facultatif. Pour recevoir vos notifications par e-mail."><x-import component-from-global-scope="KASALYA.Input" id="mail2" type="email" icon="mail-01" value="" placeholder="mariam.coulibaly@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
               </sc-if>
-              <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="8 caractères minimum." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
-              <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="motdepasse1" aria-label="Confirmer le mot de passe"></x-import></x-import>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <div class="text-14-regular"><x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ consent }}" on-change="{{ toggleConsent }}">J’accepte les <a class="ks-link" href="Confidentialite.dc.html">conditions d’utilisation et la politique de confidentialité</a>.</x-import></div>
