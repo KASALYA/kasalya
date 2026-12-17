@@ -109,7 +109,8 @@ button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-s
   </div>
   <div style="flex: 1; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
     <div class="ks-formgrid" style="--ks-cols: 2">
-      <x-import component-from-global-scope="KASALYA.Field" label="Nom affiché" hint="Votre nom ou celui de votre agence."><x-import component-from-global-scope="KASALYA.Input" id="n" value="Mariam Coulibaly" aria-label="Nom affiché"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Nom"><x-import component-from-global-scope="KASALYA.Input" id="n" value="Coulibaly" aria-label="Nom"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Prénoms"><x-import component-from-global-scope="KASALYA.Input" id="p" value="Mariam" aria-label="Prénoms"></x-import></x-import>
       <x-import component-from-global-scope="KASALYA.Field" label="Type de propriétaire"><x-import component-from-global-scope="KASALYA.Select" id="t" value="{{ typ }}" options="{{ types }}" on-change="{{ setTyp }}"></x-import></x-import>
       <sc-if value="{{ isAgence }}" hint-placeholder-val="{{ false }}">
         <x-import component-from-global-scope="KASALYA.Field" label="Nom commercial" hint="Facultatif."><x-import component-from-global-scope="KASALYA.Input" id="nc" value="" placeholder="Résidences Mariam" aria-label="Nom commercial"></x-import></x-import>
