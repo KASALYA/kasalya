@@ -82,7 +82,7 @@ class Component extends DCLogic {
     return {
       yes: true, inNumero, inCode, inDone,
       oldNumber,
-      newNumber, setNewNumber: (v) => this.setState({ newNumber: v }),
+      newNumber, setNewNumber: (e) => this.setState({ newNumber: e && e.target ? e.target.value : e }),
       newNumberOrPlaceholder: newNumber || '+225 05 05 00 00 00',
       noNewNumber: !newNumber,
       sendCode: () => this.setState({ stage: 'code' }),

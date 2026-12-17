@@ -80,8 +80,8 @@ class Component extends DCLogic {
     const prenoms = (this.state && this.state.prenoms) || 'Mariam';
     const typ = (this.state && this.state.typ) || 'part';
     return { yes: true, no: false, noop: () => {},
-      nom, setNom: (v) => this.setState({ nom: v }),
-      prenoms, setPrenoms: (v) => this.setState({ prenoms: v }),
+      nom, setNom: (e) => this.setState({ nom: e && e.target ? e.target.value : e }),
+      prenoms, setPrenoms: (e) => this.setState({ prenoms: e && e.target ? e.target.value : e }),
       nomComplet: `${prenoms} ${nom}`.trim(),
       typ, setTyp: (v) => this.setState({ typ: v }), isAgence: typ === 'agence',
       types: [{ value: 'part', label: 'Particulier' }, { value: 'agence', label: 'Agence ou société' }],

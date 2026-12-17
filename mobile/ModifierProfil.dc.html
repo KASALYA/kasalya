@@ -113,7 +113,7 @@ class Component extends DCLogic {
       tog2: (v) => this.setState({ n2: !!v }),
       tog3: (v) => this.setState({ n3: !!v }),
       ville,
-      setVille: (v) => this.setState({ ville: v }),
+      setVille: (e) => this.setState({ ville: e && e.target ? e.target.value : e }),
       villes: [{ value: 'abj', label: 'Abidjan' }, { value: 'bs', label: 'Grand-Bassam' }, { value: 'yam', label: 'Yamoussoukro' }, { value: 'bke', label: 'Bouaké' }],
       photoOpen: !!st.photo,
       openPhoto: () => this.setState({ photo: true }),
