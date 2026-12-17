@@ -81,8 +81,8 @@ body{margin:0}
   </section>
   <section style="padding: 24px 20px 0 20px; display: flex; flex-direction: column; gap: 8px">
     <label for="tel" class="text-14">{{ phoneLabel }}</label>
-    <x-import component-from-global-scope="KASALYA.Input" id="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="{{ phoneLabel }}"></x-import>
-    <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Vous recevrez une demande de confirmation sur ce numéro.</p>
+    <x-import component-from-global-scope="KASALYA.Input" id="tel" icon="smart-phone-01" value="{{ phoneValue }}" on-change="{{ setPhone }}" aria-label="{{ phoneLabel }}"></x-import>
+    <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Vous recevrez une demande de confirmation sur ce numéro. Il peut être différent de votre numéro WhatsApp.</p>
   </section>
   </div>
   <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 15px 20px 25px 20px; background: var(--bg-surface); border-top: 1px solid var(--border-default); box-shadow: var(--shadow-popup)">
@@ -107,6 +107,7 @@ class Component extends DCLogic {
     const method = st.method || 'orange';
     const rules = !!st.rules;
     const labels = { orange: 'Numéro Orange Money', mtn: 'Numéro MTN MoMo', moov: 'Numéro Moov Money', wave: 'Numéro Wave' };
+    const nums = Object.assign({ orange: '+225 07 07 00 00 00' }, st.nums || {});
     const pick = (k) => () => this.setState({ method: k });
     return {
       yes: true,
@@ -115,7 +116,9 @@ class Component extends DCLogic {
       toggleRules: () => this.setState({ rules: !rules }),
       m: { orange: method === 'orange', mtn: method === 'mtn', moov: method === 'moov', wave: method === 'wave' },
       pickOrange: pick('orange'), pickMtn: pick('mtn'), pickMoov: pick('moov'), pickWave: pick('wave'),
-      phoneLabel: labels[method]
+      phoneLabel: labels[method],
+      phoneValue: nums[method] || '',
+      setPhone: (e) => this.setState({ nums: Object.assign({}, nums, { [method]: e && e.target ? e.target.value : e }) })
     };
   }
 }
