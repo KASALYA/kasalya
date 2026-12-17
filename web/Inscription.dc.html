@@ -45,6 +45,7 @@ a{color:inherit}
               <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" icon="mail-01" value="mariam.coulibaly@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
               <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Les voyageurs vous écrivent sur WhatsApp, hors de l’application."><x-import component-from-global-scope="KASALYA.Input" id="tel" type="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
               <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="8 caractères minimum." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
+              <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="motdepasse1" aria-label="Confirmer le mot de passe"></x-import></x-import>
             </div>
           </sc-if>
           <sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">

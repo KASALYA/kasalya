@@ -50,6 +50,9 @@ body{margin:0}
         <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Partagé avec votre hôte après le paiement."><x-import component-from-global-scope="KASALYA.Input" id="tel2" type="tel" inputmode="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
       </sc-if>
       <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="{{ pwdHint }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
+      <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+        <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="motdepasse1" aria-label="Confirmer le mot de passe"></x-import></x-import>
+      </sc-if>
       <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
         <a class="ks-link text-14 tap" href="MotDePasseOublieCompte.dc.html" style="align-self: flex-start">Mot de passe oublié ?</a>
       </sc-if>
