@@ -1076,10 +1076,11 @@
     }
     var facts = p.facts || [];
     var hasRating = p.rating != null;
-    return h('article', { className: cx('ks-prop', horizontal && 'ks-prop--row', p.className), style: p.style },
+    var unavailable = !!p.unavailable;
+    return h('article', { className: cx('ks-prop', horizontal && 'ks-prop--row', unavailable && 'is-unavailable', p.className), style: p.style },
       h('div', { className: 'ks-prop__media' },
         p.image ? h('img', { src: p.image, alt: p.imageAlt || '', loading: 'lazy' }) : h(Placeholder, null),
-        p.validated ? h(TrustBadge, { size: 'sm', onPhoto: true, className: 'ks-prop__trust' }, p.validatedLabel) : null,
+        p.validated && !unavailable ? h(TrustBadge, { size: 'sm', onPhoto: true, className: 'ks-prop__trust' }, p.validatedLabel) : null,
         p.status && !horizontal ? h('span', { className: 'ks-prop__status' }, h(StatusBadge, { status: p.status })) : null,
         p.onFavorite ? h(IconButton, {
           icon: 'favourite', label: p.favorite ? 'Retirer des favoris' : 'Ajouter aux favoris', shape: 'round',
@@ -1087,10 +1088,11 @@
         }) : null),
       h('div', { className: 'ks-prop__body' },
         h('h3', { className: 'ks-prop__title heading-16' },
-          h(p.href ? 'a' : 'span', { className: 'ks-prop__link', href: p.href, onClick: p.onOpen }, p.title)),
+          h((p.href && !unavailable) ? 'a' : 'span', { className: 'ks-prop__link', href: unavailable ? undefined : p.href, onClick: unavailable ? undefined : p.onOpen }, p.title)),
         p.location ? h('p', { className: 'ks-prop__loc text-12' }, h(Icon, { name: 'location-10', size: 16 }), p.location) : null,
         p.status && horizontal ? h('span', { className: 'ks-prop__status-row' }, h(StatusBadge, { status: p.status })) : null,
         facts.length ? h('ul', { className: 'ks-prop__facts text-12' }, facts.map(function (f, i) { return h('li', { key: i }, typeof f === 'string' ? f : f.label); })) : null,
+        unavailable ? h('p', { className: 'ks-prop__unavailable text-12' }, p.unavailableLabel || 'Ce logement n’est plus disponible à la réservation.') :
         h('div', { className: 'ks-prop__foot' },
           h('p', { className: 'ks-prop__price' },
             p.priceLabel ? h('span', { className: 'text-12' }, p.priceLabel + ' ') : null,

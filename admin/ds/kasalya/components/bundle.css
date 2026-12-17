@@ -648,7 +648,7 @@ body:has(.ks-sbtoggle-in:checked) .ks-logo--collapsible .ks-logo__mark { display
 .ks-skel--line { display: block; height: 14px; width: 90%; }
 .ks-skel--short { width: 55%; }
 .ks-skel--price { width: 40%; height: 18px; margin-top: var(--space-5); }
-.ks-prop.is-loading .ks-prop__media { border-radius: var(--radius-20); }
+.ks-prop.is-loading .ks-prop__media { border-radius: var(--radius-20); } .ks-prop.is-unavailable .ks-prop__media img { filter: grayscale(1); opacity: .55; } .ks-prop.is-unavailable .ks-prop__link { cursor: default; } .ks-prop.is-unavailable .ks-prop__link::after { display: none; } .ks-prop__unavailable { margin: var(--space-3) 0 0 0; color: var(--text-muted-strong); }
 @keyframes ks-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 
 /* PhotoGallery */

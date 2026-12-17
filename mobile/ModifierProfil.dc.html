@@ -57,12 +57,13 @@ body{margin:0}
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px">
       <label for="ville" class="text-14">Ville de résidence</label>
-      <x-import component-from-global-scope="KASALYA.Input" id="ville" icon="location-10" value="Abidjan, Cocody" aria-label="Ville de résidence"></x-import>
+      <x-import component-from-global-scope="KASALYA.Select" id="ville" value="{{ ville }}" options="{{ villes }}" on-change="{{ setVille }}" aria-label="Ville de résidence"></x-import>
+      <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Sélectionnée dans une liste, pour des statistiques fiables.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px">
-      <span class="text-14">Numéro WhatsApp</span>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span class="text-14">Numéro WhatsApp</span><a class="ks-link text-14" href="ModifierNumeroWhatsApp.dc.html">Modifier</a></div>
       <div style="display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 15px; box-sizing: border-box; background: var(--bg-muted); border-radius: var(--radius-15); color: var(--text-muted-strong)"><x-import component-from-global-scope="KASALYA.Icon" name="smart-phone-01" size="20"></x-import><span class="text-14-regular" style="flex: 1">+225 07 07 00 00 00</span><span class="text-12" style="display: flex; align-items: center; gap: 4px; color: var(--success)"><x-import component-from-global-scope="KASALYA.Icon" name="checkmark-circle-03" size="16"></x-import>Vérifié</span></div>
-      <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Ce numéro sert à vous connecter par WhatsApp, à recevoir vos codes et à échanger avec votre hôte. Il ne peut pas être modifié ici.</p>
+      <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Ce numéro sert à vous connecter par WhatsApp, à recevoir vos codes et à échanger avec votre hôte. Pour le changer, utilisez le lien ci-dessus : une confirmation par code est nécessaire.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px" role="radiogroup" aria-labelledby="pay-h">
       <h2 id="pay-h" class="heading-18" style="margin: 0">Moyen de paiement préféré</h2>
@@ -105,11 +106,15 @@ class Component extends DCLogic {
     const n1 = st.n1 === undefined ? true : st.n1;
     const n2 = st.n2 === undefined ? true : st.n2;
     const n3 = !!st.n3;
+    const ville = st.ville === undefined ? 'abj' : st.ville;
     return {
       yes: true, n1, n2, n3,
       tog1: (v) => this.setState({ n1: !!v }),
       tog2: (v) => this.setState({ n2: !!v }),
       tog3: (v) => this.setState({ n3: !!v }),
+      ville,
+      setVille: (v) => this.setState({ ville: v }),
+      villes: [{ value: 'abj', label: 'Abidjan' }, { value: 'bs', label: 'Grand-Bassam' }, { value: 'yam', label: 'Yamoussoukro' }, { value: 'bke', label: 'Bouaké' }],
       photoOpen: !!st.photo,
       openPhoto: () => this.setState({ photo: true }),
       closePhoto: () => this.setState({ photo: false })
