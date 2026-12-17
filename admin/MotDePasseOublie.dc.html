@@ -73,7 +73,7 @@ body:has(.ks-sbtoggle-in:checked) .ks-navitem > :not(:first-child){display:none}
       <header class="ks-authcard__head"><h2 class="ks-authcard__title display-32" style="margin: 0">{{ title }}</h2><p class="ks-authcard__sub body-20" style="margin: 0">{{ sub }}</p></header>
       <sc-if value="{{ stepAsk }}" hint-placeholder-val="{{ true }}">
         <div class="ks-authcard__form">
-          <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" icon="mail-01" value="admin@kasalya.ci" aria-label="Adresse e-mail"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" icon="mail-01" value="admin@kasalya.ci" aria-label="Adresse e-mail"></x-import></x-import>
         </div>
         <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{ yes }}" on-click="{{ goSent }}">Envoyer le lien</x-import>
       </sc-if>
@@ -87,8 +87,8 @@ body:has(.ks-sbtoggle-in:checked) .ks-navitem > :not(:first-child){display:none}
       </sc-if>
       <sc-if value="{{ stepReset }}" hint-placeholder-val="{{ false }}">
         <div class="ks-authcard__form">
-          <x-import component-from-global-scope="KASALYA.Field" label="Nouveau mot de passe" hint="8 caractères minimum."><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp1" icon="lock-password" value="nouveaumdp1" aria-label="Nouveau mot de passe"></x-import></x-import>
-          <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="nouveaumdp1" aria-label="Confirmer le mot de passe"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Nouveau mot de passe" hint="8 caractères minimum." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp1" icon="lock-password" value="nouveaumdp1" aria-label="Nouveau mot de passe"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="nouveaumdp1" aria-label="Confirmer le mot de passe"></x-import></x-import>
         </div>
         <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="Connexion.dc.html" block="{{ yes }}">Enregistrer le mot de passe</x-import>
       </sc-if>

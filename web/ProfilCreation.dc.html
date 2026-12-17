@@ -46,11 +46,11 @@ a{color:inherit}
         </div>
       </div>
       <div class="ks-formgrid" style="--ks-cols: 2">
-        <x-import component-from-global-scope="KASALYA.Field" label="Nom"><x-import component-from-global-scope="KASALYA.Input" id="aff" value="{{ nom }}" on-change="{{ setNom }}" aria-label="Nom"></x-import></x-import>
-        <x-import component-from-global-scope="KASALYA.Field" label="Prénoms"><x-import component-from-global-scope="KASALYA.Input" id="affp" value="{{ prenoms }}" on-change="{{ setPrenoms }}" aria-label="Prénoms"></x-import></x-import>
-        <x-import component-from-global-scope="KASALYA.Field" label="Type de propriétaire"><x-import component-from-global-scope="KASALYA.Select" id="typ" value="{{ typ }}" options="{{ types }}" on-change="{{ setTyp }}"></x-import></x-import>
-        <x-import component-from-global-scope="KASALYA.Field" label="Ville"><x-import component-from-global-scope="KASALYA.Select" id="ville" value="abj" options="{{ villes }}" on-change="{{ noop }}"></x-import></x-import>
-        <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp"><x-import component-from-global-scope="KASALYA.Input" id="wa" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Nom" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="aff" value="{{ nom }}" on-change="{{ setNom }}" aria-label="Nom"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Prénoms" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="affp" value="{{ prenoms }}" on-change="{{ setPrenoms }}" aria-label="Prénoms"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Type de propriétaire" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="typ" value="{{ typ }}" options="{{ types }}" on-change="{{ setTyp }}"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Ville" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="ville" value="abj" options="{{ villes }}" on-change="{{ noop }}"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="wa" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
         <sc-if value="{{ isAgence }}" hint-placeholder-val="{{ false }}">
           <x-import component-from-global-scope="KASALYA.Field" label="Nom commercial" hint="Facultatif."><x-import component-from-global-scope="KASALYA.Input" id="com" placeholder="Résidences Mariam" aria-label="Nom commercial"></x-import></x-import>
         </sc-if>

@@ -99,11 +99,11 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
       <x-import component-from-global-scope="KASALYA.Field" label="Repère pour trouver le logement"><x-import component-from-global-scope="KASALYA.Input" id="rep" value="Près de la pharmacie du Canal" aria-label="Repère"></x-import></x-import>
     </div>
     <div class="ks-formgrid" style="--ks-cols: 3">
-      <x-import component-from-global-scope="KASALYA.Field" label="Chambres"><x-import component-from-global-scope="KASALYA.Select" id="ch" value="{{ rooms }}" options="{{ roomOpts }}" on-change="{{ setRooms }}"></x-import></x-import>
-      <x-import component-from-global-scope="KASALYA.Field" label="Salles de bain"><x-import component-from-global-scope="KASALYA.Select" id="sdb" value="{{ baths }}" options="{{ bathOpts }}" on-change="{{ setBaths }}"></x-import></x-import>
-      <x-import component-from-global-scope="KASALYA.Field" label="Voyageurs maximum"><x-import component-from-global-scope="KASALYA.Select" id="vo" value="{{ guests }}" options="{{ guestOpts }}" on-change="{{ setGuests }}"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Chambres" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="ch" value="{{ rooms }}" options="{{ roomOpts }}" on-change="{{ setRooms }}"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Salles de bain" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="sdb" value="{{ baths }}" options="{{ bathOpts }}" on-change="{{ setBaths }}"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Voyageurs maximum" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="vo" value="{{ guests }}" options="{{ guestOpts }}" on-change="{{ setGuests }}"></x-import></x-import>
     </div>
-    <x-import component-from-global-scope="KASALYA.Field" label="Description" hint="Décrivez le logement, l’ambiance et ce qui se trouve à proximité."><x-import component-from-global-scope="KASALYA.Textarea" id="desc" rows="4" aria-label="Description">Studio lumineux, entièrement meublé, au calme. Climatisation, cuisine équipée et connexion Wi-Fi. À dix minutes à pied des commerces.</x-import></x-import>
+    <x-import component-from-global-scope="KASALYA.Field" label="Description" hint="Décrivez le logement, l’ambiance et ce qui se trouve à proximité." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Textarea" id="desc" rows="4" aria-label="Description">Studio lumineux, entièrement meublé, au calme. Climatisation, cuisine équipée et connexion Wi-Fi. À dix minutes à pied des commerces.</x-import></x-import>
     
   </div>
   <footer style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 5px">

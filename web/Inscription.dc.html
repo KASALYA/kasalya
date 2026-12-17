@@ -53,7 +53,7 @@ a{color:inherit}
           <sc-if value="{{ inCode }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; flex-direction: column; gap: 10px">
               <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">{{ codeIntro }}</p>
-              <x-import component-from-global-scope="KASALYA.Field" label="Code reçu" hint="Code à 6 chiffres."><x-import component-from-global-scope="KASALYA.Input" id="code" icon="lock-password" value="" placeholder="000000" aria-label="Code reçu"></x-import></x-import>
+              <x-import component-from-global-scope="KASALYA.Field" label="Code reçu" hint="Code à 6 chiffres." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="code" icon="lock-password" value="" placeholder="000000" aria-label="Code reçu"></x-import></x-import>
               <div style="display: flex; gap: 20px"><button type="button" class="ks-link text-14" onClick="{{ backToContact }}" style="background: none; border: 0; padding: 0; cursor: pointer">{{ editContactLabel }}</button><button type="button" class="ks-link text-14" onClick="{{ resend }}" style="background: none; border: 0; padding: 0; cursor: pointer">Renvoyer le code</button></div>
             </div>
             <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{ yes }}" on-click="{{ confirmCode }}">Confirmer le code</x-import>

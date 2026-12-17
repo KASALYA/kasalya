@@ -47,13 +47,13 @@ body{margin:0}
   <sc-if value="{{ isMail }}" hint-placeholder-val="{{ true }}">
     <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 20px">
       <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
-        <x-import component-from-global-scope="KASALYA.Field" label="Nom complet"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user" value="Aya Konan" aria-label="Nom complet"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Nom complet" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user" value="Aya Konan" aria-label="Nom complet"></x-import></x-import>
       </sc-if>
-      <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" inputmode="email" icon="mail-01" value="aya.konan@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" inputmode="email" icon="mail-01" value="aya.konan@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
       <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
-        <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Partagé avec votre hôte après le paiement."><x-import component-from-global-scope="KASALYA.Input" id="tel2" type="tel" inputmode="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Partagé avec votre hôte après le paiement." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="tel2" type="tel" inputmode="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
       </sc-if>
-      <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="{{ pwdHint }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="{{ pwdHint }}" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
       <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
         <a class="ks-link text-14 tap" href="MotDePasseOublie.dc.html" style="align-self: flex-start">Mot de passe oublié ?</a>
       </sc-if>

@@ -48,17 +48,17 @@ a{color:inherit}
 <div style="display: flex; gap: 10px; flex-wrap: wrap"><sc-for list="{{ methods }}" as="m" hint-placeholder-count="2"><x-import component-from-global-scope="KASALYA.Chip" selected="{{ m.on }}" on-click="{{ m.pick }}">{{ m.label }}</x-import></sc-for></div>
           <sc-if value="{{ isMail }}" hint-placeholder-val="{{ true }}">
             <div class="ks-authcard__form">
-              <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" icon="mail-01" value="mariam.coulibaly@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
-              <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
+              <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" icon="mail-01" value="mariam.coulibaly@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
+              <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
               <a class="ks-link text-14" href="MotDePasseOublie.dc.html" style="align-self: flex-start">Mot de passe oublié ?</a>
             </div>
             <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="Dashboard.dc.html" block="{{ yes }}">Se connecter</x-import>
           </sc-if>
           <sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">
             <div class="ks-authcard__form">
-              <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Nous vous envoyons un code de confirmation sur WhatsApp. Aucun mot de passe à retenir."><x-import component-from-global-scope="KASALYA.Input" id="tel" type="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
+              <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Nous vous envoyons un code de confirmation sur WhatsApp. Aucun mot de passe à retenir." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="tel" type="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
               <sc-if value="{{ codeSent }}" hint-placeholder-val="{{ false }}">
-                <x-import component-from-global-scope="KASALYA.Field" label="Code reçu sur WhatsApp" hint="Code à 6 chiffres envoyé au +225 07 07 00 00 00."><x-import component-from-global-scope="KASALYA.Input" id="code" icon="lock-password" value="" placeholder="000000" aria-label="Code reçu sur WhatsApp"></x-import></x-import>
+                <x-import component-from-global-scope="KASALYA.Field" label="Code reçu sur WhatsApp" hint="Code à 6 chiffres envoyé au +225 07 07 00 00 00." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="code" icon="lock-password" value="" placeholder="000000" aria-label="Code reçu sur WhatsApp"></x-import></x-import>
                 <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><button type="button" class="ks-link text-14" onClick="{{ backToPhone }}" style="align-self: flex-start; background: none; border: 0; padding: 0; cursor: pointer">Modifier le numéro</button><button type="button" class="ks-link text-14" onClick="{{ resend }}" style="align-self: flex-start; background: none; border: 0; padding: 0; cursor: pointer">Renvoyer le code</button></div>
               </sc-if>
             </div>

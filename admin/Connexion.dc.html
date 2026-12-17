@@ -71,8 +71,8 @@ body:has(.ks-sbtoggle-in:checked) .ks-navitem > :not(:first-child){display:none}
 <main class="ks-authpage__panel"><section class="ks-authcard" style="max-width: 520px"><div class="ks-authcard__body">
 <header class="ks-authcard__head"><h2 class="ks-authcard__title display-32" style="margin: 0">Connexion</h2><p class="ks-authcard__sub body-20" style="margin: 0">Accès réservé à l’équipe KASALYA.</p></header>
 <div class="ks-authcard__form">
-<x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" icon="mail-01" value="admin@kasalya.ci" aria-label="Adresse e-mail"></x-import></x-import>
-<x-import component-from-global-scope="KASALYA.Field" label="Mot de passe"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
+<x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" icon="mail-01" value="admin@kasalya.ci" aria-label="Adresse e-mail"></x-import></x-import>
+<x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
 <a class="ks-link text-14" href="MotDePasseOublie.dc.html" style="align-self: flex-start">Mot de passe oublié ?</a>
 </div>
 <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="Dashboard.dc.html" block="{{ yes }}">Se connecter</x-import>

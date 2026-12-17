@@ -141,8 +141,8 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
         </div>
       </sc-if>
       <div class="ks-formgrid" style="--ks-cols: 2">
-        <x-import component-from-global-scope="KASALYA.Field" label="Heure d’arrivée"><x-import component-from-global-scope="KASALYA.Select" id="arr" value="14" options="{{ hours }}" on-change="{{ noop }}"></x-import></x-import>
-        <x-import component-from-global-scope="KASALYA.Field" label="Heure de départ"><x-import component-from-global-scope="KASALYA.Select" id="dep" value="11" options="{{ hoursDep }}" on-change="{{ noop }}"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Heure d’arrivée" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="arr" value="14" options="{{ hours }}" on-change="{{ noop }}"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Heure de départ" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="dep" value="11" options="{{ hoursDep }}" on-change="{{ noop }}"></x-import></x-import>
       </div>
     </section>
   </div>
