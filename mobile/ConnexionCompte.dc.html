@@ -41,47 +41,91 @@ body{margin:0}
   <div style="display: flex; gap: 14px; margin-top: 20px"><sc-for list="{{ methods }}" as="m" hint-placeholder-count="2"><x-import component-from-global-scope="KASALYA.Chip" selected="{{ m.on }}" on-click="{{ m.pick }}">{{ m.label }}</x-import></sc-for></div>
 
   <sc-if value="{{ isMail }}" hint-placeholder-val="{{ true }}">
-    <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 20px">
-      <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
-        <x-import component-from-global-scope="KASALYA.Field" label="Nom complet"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user" value="Aya Konan" aria-label="Nom complet"></x-import></x-import>
-      </sc-if>
-      <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" inputmode="email" icon="mail-01" value="aya.konan@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
-      <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
-        <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Partagé avec votre hôte après le paiement."><x-import component-from-global-scope="KASALYA.Input" id="tel2" type="tel" inputmode="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
-      </sc-if>
-      <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="{{ pwdHint }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
-      <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
-        <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="motdepasse1" aria-label="Confirmer le mot de passe"></x-import></x-import>
-      </sc-if>
-      <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 20px">
+        <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" inputmode="email" icon="mail-01" value="aya.konan@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
+        <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="{{ pwdHint }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
         <a class="ks-link text-14 tap" href="MotDePasseOublieCompte.dc.html" style="align-self: flex-start">Mot de passe oublié ?</a>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ inContact }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 20px">
+          <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" hint="Nous vous enverrons un code de confirmation."><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" inputmode="email" icon="mail-01" value="aya.konan@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
+        </div>
       </sc-if>
-    </div>
-    <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 15px"><x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ consent }}" on-change="{{ toggleConsent }}">J’accepte les <a class="ks-link" href="Confidentialite.dc.html">conditions d’utilisation</a> et la <a class="ks-link" href="Confidentialite.dc.html">politique de confidentialité</a> de KASALYA.</x-import></div></sc-if>
+      <sc-if value="{{ inCode }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 20px">
+          <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">{{ codeIntro }}</p>
+          <x-import component-from-global-scope="KASALYA.Field" label="Code reçu" hint="Code à 6 chiffres."><x-import component-from-global-scope="KASALYA.Input" id="code" icon="lock-password" value="" placeholder="000000" aria-label="Code reçu"></x-import></x-import>
+          <div style="display: flex; gap: 20px"><button type="button" class="ks-link text-14 tap" onClick="{{ backToContact }}" style="background: none; border: 0; padding: 0; cursor: pointer">{{ editContactLabel }}</button><button type="button" class="ks-link text-14 tap" onClick="{{ resend }}" style="background: none; border: 0; padding: 0; cursor: pointer">Renvoyer le code</button></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ inDetails }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 20px">
+          <x-import component-from-global-scope="KASALYA.Field" label="Nom complet"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user" value="Aya Konan" aria-label="Nom complet"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Facultatif. Partagé avec votre hôte après le paiement."><x-import component-from-global-scope="KASALYA.Input" id="tel2" type="tel" inputmode="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="8 caractères minimum."><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="motdepasse1" aria-label="Confirmer le mot de passe"></x-import></x-import>
+        </div>
+        <div style="margin-top: 15px"><x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ consent }}" on-change="{{ toggleConsent }}">J’accepte les <a class="ks-link" href="Confidentialite.dc.html">conditions d’utilisation</a> et la <a class="ks-link" href="Confidentialite.dc.html">politique de confidentialité</a> de KASALYA.</x-import></div>
+      </sc-if>
+    </sc-if>
   </sc-if>
   <sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">
-    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 20px">
-      <label for="tel" class="text-14">Numéro WhatsApp</label>
-      <x-import component-from-global-scope="KASALYA.Input" id="tel" icon="smart-phone-01" type="tel" inputmode="tel" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import>
-      <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Ce numéro doit être actif sur WhatsApp. Nous y envoyons un code, sans mot de passe à retenir.</p>
-    </div>
-    <div style="margin-top: 20px"><x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ consent }}" on-change="{{ toggleConsent }}">J’accepte les <a class="ks-link" href="Confidentialite.dc.html">conditions d’utilisation</a> et la <a class="ks-link" href="Confidentialite.dc.html">politique de confidentialité</a> de KASALYA.</x-import></div>
+    <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 20px">
+        <label for="tel" class="text-14">Numéro WhatsApp</label>
+        <x-import component-from-global-scope="KASALYA.Input" id="tel" icon="smart-phone-01" type="tel" inputmode="tel" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import>
+        <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Ce numéro doit être actif sur WhatsApp. Nous y envoyons un code, sans mot de passe à retenir.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ inContact }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 20px">
+          <label for="tel" class="text-14">Numéro WhatsApp</label>
+          <x-import component-from-global-scope="KASALYA.Input" id="tel" icon="smart-phone-01" type="tel" inputmode="tel" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import>
+          <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Ce numéro doit être actif sur WhatsApp. Nous y envoyons un code de confirmation, sans mot de passe à retenir.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ inCode }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 20px">
+          <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">{{ codeIntro }}</p>
+          <x-import component-from-global-scope="KASALYA.Field" label="Code reçu" hint="Code à 6 chiffres."><x-import component-from-global-scope="KASALYA.Input" id="code" icon="lock-password" value="" placeholder="000000" aria-label="Code reçu"></x-import></x-import>
+          <div style="display: flex; gap: 20px"><button type="button" class="ks-link text-14 tap" onClick="{{ backToContact }}" style="background: none; border: 0; padding: 0; cursor: pointer">{{ editContactLabel }}</button><button type="button" class="ks-link text-14 tap" onClick="{{ resend }}" style="background: none; border: 0; padding: 0; cursor: pointer">Renvoyer le code</button></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ inDetails }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 20px">
+          <x-import component-from-global-scope="KASALYA.Field" label="Nom complet"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user" value="Aya Konan" aria-label="Nom complet"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" hint="Facultatif. Pour recevoir vos notifications par e-mail."><x-import component-from-global-scope="KASALYA.Input" id="mail2" type="email" inputmode="email" icon="mail-01" value="" placeholder="aya.konan@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="8 caractères minimum."><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
+          <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="motdepasse1" aria-label="Confirmer le mot de passe"></x-import></x-import>
+        </div>
+        <div style="margin-top: 15px"><x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ consent }}" on-change="{{ toggleConsent }}">J’accepte les <a class="ks-link" href="Confidentialite.dc.html">conditions d’utilisation</a> et la <a class="ks-link" href="Confidentialite.dc.html">politique de confidentialité</a> de KASALYA.</x-import></div>
+      </sc-if>
+    </sc-if>
   </sc-if>
 
   <div style="margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
-    <sc-if value="{{ showMailGo }}" hint-placeholder-val="{{ true }}">
-      <x-import component-from-global-scope="KASALYA.Button" as="a" href="MainConnecte.dc.html" variant="accent" size="lg" block="{{yes}}">{{ mailLabel }}</x-import>
+    <sc-if value="{{ showLoginMailGo }}" hint-placeholder-val="{{ true }}">
+      <x-import component-from-global-scope="KASALYA.Button" as="a" href="MainConnecte.dc.html" variant="accent" size="lg" block="{{yes}}">Se connecter</x-import>
     </sc-if>
-    <sc-if value="{{ showMailOff }}" hint-placeholder-val="{{ false }}">
-      <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{yes}}" disabled="{{yes}}">{{ mailLabel }}</x-import>
-      <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Acceptez les conditions pour créer votre compte.</p>
-    </sc-if>
-    <sc-if value="{{ showWaGo }}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ showLoginWaGo }}" hint-placeholder-val="{{ false }}">
       <x-import component-from-global-scope="KASALYA.Button" as="a" href="CodeCompte.dc.html" variant="accent" size="lg" block="{{yes}}" icon="message-01">Recevoir le code sur WhatsApp</x-import>
     </sc-if>
-    <sc-if value="{{ showWaOff }}" hint-placeholder-val="{{ false }}">
-      <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{yes}}" icon="message-01" disabled="{{yes}}">Recevoir le code sur WhatsApp</x-import>
-      <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Acceptez les conditions pour recevoir votre code.</p>
+    <sc-if value="{{ showSignupSend }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{yes}}" on-click="{{ sendCode }}" icon="{{ sendIcon }}">{{ sendLabel }}</x-import>
+    </sc-if>
+    <sc-if value="{{ showSignupCode }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{yes}}" on-click="{{ confirmCode }}">Confirmer le code</x-import>
+    </sc-if>
+    <sc-if value="{{ showSignupDetailsOn }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="KASALYA.Button" as="a" href="MainConnecte.dc.html" variant="accent" size="lg" block="{{yes}}">Créer mon compte</x-import>
+    </sc-if>
+    <sc-if value="{{ showSignupDetailsOff }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{yes}}" disabled="{{yes}}">Créer mon compte</x-import>
+      <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Acceptez les conditions pour créer votre compte.</p>
     </sc-if>
     <div style="display: flex; align-items: center; justify-content: center; gap: 6px"><span class="text-14-regular" style="color: var(--text-muted-strong)">{{ switchText }}</span><x-import component-from-global-scope="KASALYA.TextLink" class-name="tap" on-click="{{ goOther }}">{{ switchLabel }}</x-import></div>
   </div>
@@ -94,22 +138,32 @@ class Component extends DCLogic {
     const method = s.method || 'mail';
     const mode = (s.signup ? 'signup' : 'login');
     const consent = s.consent === undefined ? false : !!s.consent;
+    const stage = s.stage || 'contact';
     const isMail = method === 'mail', isWa = method === 'wa';
     const isLogin = mode === 'login', isSignup = !isLogin;
-    const needConsent = isWa || (isMail && isSignup);
+    const inContact = stage === 'contact', inCode = stage === 'code', inDetails = stage === 'details';
     return {
-      yes: true, isMail, isWa, isLogin, isSignup, consent,
+      yes: true, isMail, isWa, isLogin, isSignup, consent, inContact, inCode, inDetails,
       title: isLogin ? 'Connectez-vous à votre compte' : 'Créez votre compte',
       pwdHint: isSignup ? '8 caractères minimum.' : '',
-      methods: [['mail', 'E-mail'], ['wa', 'WhatsApp']].map(d => ({ label: d[1], on: method === d[0], pick: () => this.setState({ method: d[0] }) })),
-      showMailGo: isMail && (isLogin || consent),
-      showMailOff: isMail && isSignup && !consent,
-      showWaGo: isWa && consent,
-      showWaOff: isWa && !consent,
-      mailLabel: isLogin ? 'Se connecter' : 'Créer mon compte',
+      methods: [['mail', 'E-mail'], ['wa', 'WhatsApp']].map(d => ({ label: d[1], on: method === d[0], pick: () => this.setState({ method: d[0], stage: 'contact' }) })),
+      showLoginMailGo: isMail && isLogin,
+      showLoginWaGo: isWa && isLogin,
+      showSignupSend: isSignup && inContact,
+      showSignupCode: isSignup && inCode,
+      showSignupDetailsOn: isSignup && inDetails && consent,
+      showSignupDetailsOff: isSignup && inDetails && !consent,
+      sendLabel: isMail ? 'Recevoir le code de confirmation' : 'Recevoir le code sur WhatsApp',
+      sendIcon: isMail ? undefined : 'message-01',
+      codeIntro: isMail ? 'Code à 6 chiffres envoyé par e-mail à aya.konan@exemple.ci.' : 'Code à 6 chiffres envoyé au +225 07 07 00 00 00.',
+      editContactLabel: isMail ? 'Modifier l’adresse e-mail' : 'Modifier le numéro',
+      sendCode: () => this.setState({ stage: 'code' }),
+      confirmCode: () => this.setState({ stage: 'details' }),
+      backToContact: () => this.setState({ stage: 'contact' }),
+      resend: () => this.setState({ stage: 'code' }),
       switchText: isLogin ? 'Pas encore de compte ?' : 'Déjà un compte ?',
       switchLabel: isLogin ? 'Créer un compte' : 'Se connecter',
-      goOther: () => this.setState({ signup: isLogin }),
+      goOther: () => this.setState({ signup: isLogin, stage: 'contact', consent: false }),
       toggleConsent: () => this.setState({ consent: !consent }),
       telInvalid: false
     };

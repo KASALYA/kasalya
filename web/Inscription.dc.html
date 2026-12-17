@@ -39,39 +39,48 @@ a{color:inherit}
             <p class="ks-authcard__sub body-20" style="margin: 0">Choisissez comment vous connecter : par e-mail ou avec un code WhatsApp.</p>
           </header>
 <div style="display: flex; gap: 10px; flex-wrap: wrap"><sc-for list="{{ methods }}" as="m" hint-placeholder-count="2"><x-import component-from-global-scope="KASALYA.Chip" selected="{{ m.on }}" on-click="{{ m.pick }}">{{ m.label }}</x-import></sc-for></div>
-          <sc-if value="{{ isMail }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ inContact }}" hint-placeholder-val="{{ true }}">
+            <div class="ks-formgrid" style="--ks-cols: 1">
+              <sc-if value="{{ isMail }}" hint-placeholder-val="{{ true }}">
+                <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" hint="Nous vous enverrons un code de confirmation à cette adresse." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" icon="mail-01" value="mariam.coulibaly@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
+              </sc-if>
+              <sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Nous vous envoyons un code de confirmation sur WhatsApp. Pas de mot de passe." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="tel" type="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
+              </sc-if>
+            </div>
+            <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{ yes }}" on-click="{{ sendCode }}">{{ sendLabel }}</x-import>
+          </sc-if>
+          <sc-if value="{{ inCode }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">{{ codeIntro }}</p>
+              <x-import component-from-global-scope="KASALYA.Field" label="Code reçu" hint="Code à 6 chiffres."><x-import component-from-global-scope="KASALYA.Input" id="code" icon="lock-password" value="" placeholder="000000" aria-label="Code reçu"></x-import></x-import>
+              <div style="display: flex; gap: 20px"><button type="button" class="ks-link text-14" onClick="{{ backToContact }}" style="background: none; border: 0; padding: 0; cursor: pointer">{{ editContactLabel }}</button><button type="button" class="ks-link text-14" onClick="{{ resend }}" style="background: none; border: 0; padding: 0; cursor: pointer">Renvoyer le code</button></div>
+            </div>
+            <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{ yes }}" on-click="{{ confirmCode }}">Confirmer le code</x-import>
+          </sc-if>
+          <sc-if value="{{ inDetails }}" hint-placeholder-val="{{ false }}">
             <div class="ks-formgrid" style="--ks-cols: 2">
               <x-import component-from-global-scope="KASALYA.Field" label="Nom affiché" hint="Votre nom ou celui de votre agence." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user-02" value="Mariam Coulibaly" aria-label="Nom affiché"></x-import></x-import>
-              <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" icon="mail-01" value="mariam.coulibaly@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
-              <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Les voyageurs vous écrivent sur WhatsApp, hors de l’application."><x-import component-from-global-scope="KASALYA.Input" id="tel" type="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
+              <sc-if value="{{ isMail }}" hint-placeholder-val="{{ true }}">
+                <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Facultatif. Les voyageurs vous écrivent sur WhatsApp, hors de l’application."><x-import component-from-global-scope="KASALYA.Input" id="tel2" type="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
+              </sc-if>
+              <sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" hint="Facultatif. Pour recevoir vos notifications par e-mail."><x-import component-from-global-scope="KASALYA.Input" id="mail2" type="email" icon="mail-01" value="" placeholder="mariam.coulibaly@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
+              </sc-if>
               <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" hint="8 caractères minimum." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
               <x-import component-from-global-scope="KASALYA.Field" label="Confirmer le mot de passe" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp2" icon="lock-password" value="motdepasse1" aria-label="Confirmer le mot de passe"></x-import></x-import>
             </div>
-          </sc-if>
-          <sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">
-            <div class="ks-formgrid" style="--ks-cols: 2">
-              <x-import component-from-global-scope="KASALYA.Field" label="Nom affiché" hint="Votre nom ou celui de votre agence." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="nom" icon="user-02" value="Mariam Coulibaly" aria-label="Nom affiché"></x-import></x-import>
-              <x-import component-from-global-scope="KASALYA.Field" label="Numéro WhatsApp" hint="Nous vous envoyons un code de confirmation sur WhatsApp. Pas de mot de passe." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="tel2" type="tel" icon="smart-phone-01" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import></x-import>
-              <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" hint="Facultatif. Pour recevoir vos notifications par e-mail."><x-import component-from-global-scope="KASALYA.Input" id="mail2" type="email" icon="mail-01" value="" placeholder="mariam.coulibaly@exemple.ci" aria-label="Adresse e-mail"></x-import></x-import>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div class="text-14-regular"><x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ consent }}" on-change="{{ toggleConsent }}">J’accepte les <a class="ks-link" href="Confidentialite.dc.html">conditions d’utilisation et la politique de confidentialité</a>.</x-import></div>
+              <sc-if value="{{ showContinue }}" hint-placeholder-val="{{ true }}">
+                <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="ProfilCreation.dc.html" block="{{ yes }}">Continuer</x-import>
+              </sc-if>
+              <sc-if value="{{ noConsent }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{ yes }}" disabled="{{ yes }}">Continuer</x-import>
+                <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Acceptez les conditions pour créer votre compte.</p>
+              </sc-if>
             </div>
-            <sc-if value="{{ codeSent }}" hint-placeholder-val="{{ false }}">
-              <x-import component-from-global-scope="KASALYA.Field" label="Code reçu sur WhatsApp" hint="Code à 6 chiffres envoyé au +225 07 07 00 00 00."><x-import component-from-global-scope="KASALYA.Input" id="code" icon="lock-password" value="" placeholder="000000" aria-label="Code reçu sur WhatsApp"></x-import></x-import>
-              <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><button type="button" class="ks-link text-14" onClick="{{ backToPhone }}" style="align-self: flex-start; background: none; border: 0; padding: 0; cursor: pointer">Modifier le numéro</button><button type="button" class="ks-link text-14" onClick="{{ resend }}" style="align-self: flex-start; background: none; border: 0; padding: 0; cursor: pointer">Renvoyer le code</button></div>
-            </sc-if>
           </sc-if>
-          <div style="display: flex; flex-direction: column; gap: 10px">
-            <div class="text-14-regular"><x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ consent }}" on-change="{{ toggleConsent }}">J’accepte les <a class="ks-link" href="Confidentialite.dc.html">conditions d’utilisation et la politique de confidentialité</a>.</x-import></div>
-            <sc-if value="{{ showSend }}" hint-placeholder-val="{{ false }}">
-              <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{ yes }}" on-click="{{ sendCode }}">Recevoir le code sur WhatsApp</x-import>
-            </sc-if>
-            <sc-if value="{{ showContinue }}" hint-placeholder-val="{{ true }}">
-              <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="ProfilCreation.dc.html" block="{{ yes }}">Continuer</x-import>
-            </sc-if>
-            <sc-if value="{{ noConsent }}" hint-placeholder-val="{{ false }}">
-              <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{ yes }}" disabled="{{ yes }}">Continuer</x-import>
-              <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Acceptez les conditions pour créer votre compte.</p>
-            </sc-if>
-          </div>
         </div>
         <footer class="ks-authcard__foot"><p class="text-14-regular" style="margin: 0">Déjà inscrit ? <a class="ks-link" href="Connexion.dc.html">Se connecter</a></p></footer>
       </section>
@@ -84,15 +93,21 @@ class Component extends DCLogic {
   renderVals() {
     const consent = !!(this.state && this.state.consent);
     const method = (this.state && this.state.method) || 'mail';
-    const sent = !!(this.state && this.state.sent);
+    const stage = (this.state && this.state.stage) || 'contact';
     const isMail = method === 'mail', isWa = method === 'wa';
+    const inContact = stage === 'contact', inCode = stage === 'code', inDetails = stage === 'details';
     return {
       yes: true, no: false, consent, noConsent: !consent, toggleConsent: () => this.setState({ consent: !consent }),
-      isMail, isWa, codeSent: sent, codeNotSent: !sent,
-      showSend: consent && isWa && !sent, showContinue: consent && (isMail || (isWa && sent)),
-      sendCode: () => this.setState({ sent: true }),
-      backToPhone: () => this.setState({ sent: false }), resend: () => this.setState({ sent: true }),
-      methods: [['mail', 'Avec une adresse e-mail'], ['wa', 'Avec WhatsApp']].map(d => ({ label: d[1], on: method === d[0], pick: () => this.setState({ method: d[0], sent: false }) }))
+      isMail, isWa, inContact, inCode, inDetails,
+      sendLabel: isMail ? 'Recevoir le code de confirmation' : 'Recevoir le code sur WhatsApp',
+      codeIntro: isMail ? 'Code à 6 chiffres envoyé par e-mail à mariam.coulibaly@exemple.ci.' : 'Code à 6 chiffres envoyé au +225 07 07 00 00 00.',
+      editContactLabel: isMail ? 'Modifier l’adresse e-mail' : 'Modifier le numéro',
+      showContinue: consent,
+      sendCode: () => this.setState({ stage: 'code' }),
+      confirmCode: () => this.setState({ stage: 'details' }),
+      backToContact: () => this.setState({ stage: 'contact' }),
+      resend: () => this.setState({ stage: 'code' }),
+      methods: [['mail', 'Avec une adresse e-mail'], ['wa', 'Avec WhatsApp']].map(d => ({ label: d[1], on: method === d[0], pick: () => this.setState({ method: d[0], stage: 'contact' }) }))
     };
   }
 }
