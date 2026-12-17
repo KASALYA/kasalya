@@ -141,7 +141,7 @@ class Component extends DCLogic {
     const set = k => e => this.setState({ [k]: val(e) });
     return { yes: true, no: false, nom: st.nom, com: st.com, type: st.type, ville: st.ville, mail: st.mail, tel: st.tel, amount: st.amount, date: st.date, dur: st.dur, method: st.method,
       withSub: st.withSub, noSub: !st.withSub, toggleSub: () => this.setState({ withSub: !st.withSub }),
-      typeOpts: [{ value: 'particulier', label: 'Particulier' }, { value: 'agence', label: 'Agence' }], durOpts: [{ value: '3', label: '30 jours' }],
+      typeOpts: [{ value: 'particulier', label: 'Particulier' }, { value: 'agence', label: 'Agence ou société' }], durOpts: [{ value: '3', label: '30 jours' }],
       methodOpts: Object.keys(METHODS).map(k => ({ value: k, label: METHODS[k] })),
       setNom: set('nom'), setCom: set('com'), setType: v => this.setState({ type: String(v) }), setVille: set('ville'), setMail: set('mail'), setTel: set('tel'),
       setDur: v => this.setState({ dur: String(v) }), setAmount: set('amount'), setMethod: v => this.setState({ method: String(v) }), setDate: set('date'),

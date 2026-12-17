@@ -1079,10 +1079,10 @@
     var unavailable = !!p.unavailable;
     return h('article', { className: cx('ks-prop', horizontal && 'ks-prop--row', unavailable && 'is-unavailable', p.className), style: p.style },
       h('div', { className: 'ks-prop__media' },
-        p.image ? h('img', { src: p.image, alt: p.imageAlt || '', loading: 'lazy' }) : h(Placeholder, null),
+        unavailable ? h('span', { className: 'ks-prop__ph', 'aria-hidden': true }, h(Logo, { variant: 'icon', height: 40 })) : (p.image ? h('img', { src: p.image, alt: p.imageAlt || '', loading: 'lazy' }) : h(Placeholder, null)),
         p.validated && !unavailable ? h(TrustBadge, { size: 'sm', onPhoto: true, className: 'ks-prop__trust' }, p.validatedLabel) : null,
         p.status && !horizontal ? h('span', { className: 'ks-prop__status' }, h(StatusBadge, { status: p.status })) : null,
-        p.onFavorite ? h(IconButton, {
+        p.onFavorite && !unavailable ? h(IconButton, {
           icon: 'favourite', label: p.favorite ? 'Retirer des favoris' : 'Ajouter aux favoris', shape: 'round',
           active: !!p.favorite, className: 'ks-prop__fav', onClick: p.onFavorite
         }) : null),
@@ -1092,7 +1092,9 @@
         p.location ? h('p', { className: 'ks-prop__loc text-12' }, h(Icon, { name: 'location-10', size: 16 }), p.location) : null,
         p.status && horizontal ? h('span', { className: 'ks-prop__status-row' }, h(StatusBadge, { status: p.status })) : null,
         facts.length ? h('ul', { className: 'ks-prop__facts text-12' }, facts.map(function (f, i) { return h('li', { key: i }, typeof f === 'string' ? f : f.label); })) : null,
-        unavailable ? h('p', { className: 'ks-prop__unavailable text-12' }, p.unavailableLabel || 'Ce logement n’est plus disponible à la réservation.') :
+        unavailable ? h('div', { className: 'ks-prop__unavailable' },
+          h('p', { className: 'text-12' }, p.unavailableLabel || 'Ce logement n’est plus disponible à la réservation.'),
+          p.onFavorite ? h(Button, { variant: 'danger', size: 'sm', icon: 'delete-01', onClick: p.onFavorite, className: 'ks-prop__remove' }, p.removeLabel || 'Supprimer des favoris') : null) :
         h('div', { className: 'ks-prop__foot' },
           h('p', { className: 'ks-prop__price' },
             p.priceLabel ? h('span', { className: 'text-12' }, p.priceLabel + ' ') : null,

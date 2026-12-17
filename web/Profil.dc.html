@@ -105,7 +105,6 @@ button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-s
   <div style="width: 200px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 15px">
     <span class="ks-avatar heading-28" role="img" aria-label="Mariam Coulibaly" style="width: 120px; height: 120px; border-radius: 30px">MC</span>
     <button type="button" class="ks-tip ks-tip--c" aria-label="Changer la photo" data-tip="Changer la photo" onClick="{{ noop }}"><x-import component-from-global-scope="KASALYA.Icon" name="camera-01" size="20"></x-import></button>
-    <x-import component-from-global-scope="KASALYA.TrustBadge" kind="verified">Profil vérifié</x-import>
   </div>
   <div style="flex: 1; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
     <div class="ks-formgrid" style="--ks-cols: 2">
@@ -136,10 +135,10 @@ button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-s
 class Component extends DCLogic {
   renderVals() {
     const saved = !!(this.state && this.state.saved);
-    const typ = (this.state && this.state.typ) || 'part';
+    const typ = (this.state && this.state.typ) || 'particulier';
     return { yes: true, no: false, noop: () => {}, saved, notSaved: !saved, save: () => this.setState({ saved: true }),
       typ, setTyp: (v) => this.setState({ typ: v }), isAgence: typ === 'agence',
-      types: [{ value: 'part', label: 'Particulier' }, { value: 'agence', label: 'Agence ou société' }],
+      types: [{ value: 'particulier', label: 'Particulier' }, { value: 'agence', label: 'Agence ou société' }],
       villes: [{ value: 'abj', label: 'Abidjan' }, { value: 'bs', label: 'Grand-Bassam' }, { value: 'yam', label: 'Yamoussoukro' }, { value: 'bke', label: 'Bouaké' }] };
   }
 }

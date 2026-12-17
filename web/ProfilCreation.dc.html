@@ -78,13 +78,13 @@ class Component extends DCLogic {
   renderVals() {
     const nom = (this.state && this.state.nom) || 'Coulibaly';
     const prenoms = (this.state && this.state.prenoms) || 'Mariam';
-    const typ = (this.state && this.state.typ) || 'part';
+    const typ = (this.state && this.state.typ) || 'particulier';
     return { yes: true, no: false, noop: () => {},
       nom, setNom: (e) => this.setState({ nom: e && e.target ? e.target.value : e }),
       prenoms, setPrenoms: (e) => this.setState({ prenoms: e && e.target ? e.target.value : e }),
       nomComplet: `${prenoms} ${nom}`.trim(),
       typ, setTyp: (v) => this.setState({ typ: v }), isAgence: typ === 'agence',
-      types: [{ value: 'part', label: 'Particulier' }, { value: 'agence', label: 'Agence ou société' }],
+      types: [{ value: 'particulier', label: 'Particulier' }, { value: 'agence', label: 'Agence ou société' }],
       villes: [{ value: 'abj', label: 'Abidjan' }, { value: 'bs', label: 'Grand-Bassam' }, { value: 'yam', label: 'Yamoussoukro' }, { value: 'bke', label: 'Bouaké' }] };
   }
 }
