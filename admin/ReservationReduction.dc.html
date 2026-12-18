@@ -4,7 +4,7 @@
 <head>
 <script src="guard.js"></script>
 <meta charset="utf-8">
-<title>Réattributions et crédits complémentaires</title>
+<title>Réduction de séjour — KS-2412-019</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
@@ -24,8 +24,12 @@ a{color:inherit}
 .navlink:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
 .rowlink{color:var(--text-default);text-decoration:none}
 .rowlink:hover{text-decoration:underline}
-.kpi{padding:20px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
-.kpi__num{margin:0;display:flex;align-items:baseline;gap:6px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.dot{width:10px;height:10px;border-radius:9999px;background:var(--primary);margin-top:5px;flex:none}
+.dot.is-new{background:var(--accent)}
+.ks-sidebar__list{gap:5px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--border-subtle)}
+.ln:first-child{border-top:0}
 
 .ks-sbtoggle-in{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .ks-sbtoggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;order:1;margin:0 0 0 10px;border-radius:var(--radius-15);cursor:pointer;color:var(--text-default);flex:none}
@@ -59,10 +63,6 @@ body:has(.ks-sbtoggle-in:checked) .ks-navitem > :not(:first-child){display:none}
 .bo-brand .ks-logo__mark{background:#fff;color:var(--dianne-900)}
 .bo-env{margin-left:auto;font:700 10px/1 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--accent-strong);padding:5px 7px;border-radius:6px}
 .bo-sec{margin:16px 12px 6px;font:600 11px/16px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.42)}
-.bo-me{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px;border-radius:12px;background:rgba(255,255,255,.07);min-width:0}
-.bo-me__t{display:flex;flex-direction:column;min-width:0}
-.bo-me__n{font:600 13px/18px var(--font-sans);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bo-me__r{font:500 12px/16px var(--font-sans);color:rgba(255,255,255,.6);white-space:nowrap}
 .bo-crumb{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;font:500 14px/20px var(--font-sans);color:var(--text-muted-strong)}
 .bo-crumb a{color:inherit;text-decoration:none}
 .bo-crumb a:hover{text-decoration:underline}
@@ -72,31 +72,14 @@ body:has(.ks-sbtoggle-in:checked) .ks-navitem > :not(:first-child){display:none}
 .bo-search:focus-within{border-color:var(--primary)}
 .bo-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 14px/20px var(--font-sans);color:var(--text-default)}
 .bo-search kbd{font:600 11px/16px var(--font-sans);padding:1px 6px;border:1px solid var(--border-default);border-radius:5px;background:var(--bg-surface);color:var(--text-muted)}
-.bo-role{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;background:var(--pattens-50);color:var(--dianne-900);font:600 12px/16px var(--font-sans);white-space:nowrap}
 body:has(.ks-sbtoggle-in:checked) .bo-root{grid-template-columns:84px minmax(0,1fr)}
 body:has(.ks-sbtoggle-in:checked) .bo-side{padding:22px 12px!important}
-body:has(.ks-sbtoggle-in:checked) .bo-sec,body:has(.ks-sbtoggle-in:checked) .bo-env,body:has(.ks-sbtoggle-in:checked) .bo-me__t,body:has(.ks-sbtoggle-in:checked) .bo-brand .ks-logo__word{display:none}
+body:has(.ks-sbtoggle-in:checked) .bo-sec,body:has(.ks-sbtoggle-in:checked) .bo-env,body:has(.ks-sbtoggle-in:checked) .bo-brand .ks-logo__word{display:none}
 body:has(.ks-sbtoggle-in:checked) .bo-brand{justify-content:center;padding-left:0;padding-right:0}
-body:has(.ks-sbtoggle-in:checked) .bo-me{justify-content:center;padding:8px}
-.bo-notif{position:relative;z-index:20}
-.bo-notif summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--radius-15);cursor:pointer;color:var(--text-default);position:relative}
-.bo-notif summary::-webkit-details-marker{display:none}
-.bo-notif summary:hover,.bo-notif[open] summary{background:var(--bg-hover)}
-.bo-notif summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
-.bo-notif__dot{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9999px;background:var(--primary);color:var(--on-primary);font:700 11px/18px var(--font-sans);text-align:center}
-.bo-notif__panel{position:absolute;right:0;top:52px;width:380px;background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-20);box-shadow:var(--shadow-overlay);padding:8px;display:flex;flex-direction:column}
-.bo-notif__h{margin:0;padding:10px 12px 6px;font:600 14px/20px var(--font-sans);color:var(--text-default)}
-.bo-notif__i{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--radius-15);text-decoration:none;color:var(--text-default)}
-.bo-notif__i:hover{background:var(--bg-hover)}
-.bo-notif__i b{font:600 14px/20px var(--font-sans)}
-.bo-notif__i span{font:500 12px/16px var(--font-sans);color:var(--text-muted-strong)}
-.cr-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:15px;align-items:center;padding:15px;border-radius:var(--radius-15);background:var(--bg-page)}
-.cr-row + .cr-row{margin-top:10px}
-.cr-cell{display:flex;flex-direction:column;gap:3px;min-width:0}
 </style>
 </helmet>
-<div class="bo-root" style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-default); font-family: var(--font-sans); overflow: hidden">
-  <header class="ks-appheader bo-top"><input type="checkbox" id="ks-sb" class="ks-sbtoggle-in" aria-label="Réduire ou agrandir le menu"><label for="ks-sb" class="ks-sbtoggle" title="Réduire ou agrandir le menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg></label><nav class="bo-crumb" aria-label="Fil d’Ariane"><span>Administration</span><i>/</i><a href="Paiements.dc.html">Paiements</a><i>/</i><span aria-current="page">Réattributions</span></nav><div class="ks-appheader__spacer"></div><div class="bo-search" role="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" placeholder="Rechercher dans le back-office" aria-label="Rechercher"><kbd>/</kbd></div><details class="bo-notif"><summary aria-label="Notifications, 4 nouvelles"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"></path><path d="M10 19a2 2 0 0 0 4 0"></path></svg><span class="bo-notif__dot" aria-hidden="true">4</span></summary><div class="bo-notif__panel"><p class="bo-notif__h">Notifications</p><a class="bo-notif__i" href="Annonces.dc.html"><b>3 annonces à valider</b><span>La plus ancienne a été soumise le 6 déc.</span></a><a class="bo-notif__i" href="Proprietaires.dc.html"><b>2 propriétaires à vérifier</b><span>Kouassi Brou et Fatou Ouattara</span></a><a class="bo-notif__i" href="Versements.dc.html"><b>1 versement à effectuer</b><span>135 000 FCFA à Mariam Coulibaly</span></a><a class="bo-notif__i" href="Abonnements.dc.html"><b>1 paiement d’abonnement à vérifier</b><span>Fatou Ouattara, Premium 10 000 FCFA</span></a></div></details><a href="Profil.dc.html" aria-label="Compte administrateur" style="display: inline-flex"><x-import component-from-global-scope="KASALYA.Avatar" name="Admin KASALYA"></x-import></a></header>
+<div class="bo-root" style="position: relative; width: 1440px; height: 1040px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-default); font-family: var(--font-sans); overflow: hidden">
+  <header class="ks-appheader bo-top"><input type="checkbox" id="ks-sb" class="ks-sbtoggle-in" aria-label="Réduire ou agrandir le menu"><label for="ks-sb" class="ks-sbtoggle" title="Réduire ou agrandir le menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg></label><nav class="bo-crumb" aria-label="Fil d’Ariane"><span>Administration</span><i>/</i><a href="Reservations.dc.html">Réservations</a><i>/</i><span aria-current="page">Réduction de séjour</span></nav><div class="ks-appheader__spacer"></div><div class="bo-search" role="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" placeholder="Rechercher dans le back-office" aria-label="Rechercher"><kbd>/</kbd></div><a href="Profil.dc.html" aria-label="Compte administrateur" style="display: inline-flex"><x-import component-from-global-scope="KASALYA.Avatar" name="Admin KASALYA"></x-import></a></header>
 <div class="bo-body">
 <aside class="ks-sidebar bo-side" style="flex: none; box-sizing: border-box; border: 0; margin: 0 0 30px 0; padding: 20px 10px 20px 30px; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 15px">
@@ -105,8 +88,8 @@ body:has(.ks-sbtoggle-in:checked) .bo-me{justify-content:center;padding:8px}
 <div class="bo-sec">Plateforme</div><a class="ks-navitem text-14 navlink" href="Utilisateurs.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="user-02" size="20"></x-import><span class="ks-navitem__label">Utilisateurs</span></a>
 <a class="ks-navitem text-14 navlink" href="Proprietaires.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="key-01" size="20"></x-import><span class="ks-navitem__label">Propriétaires</span></a>
 <a class="ks-navitem text-14 navlink" href="Annonces.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="home-03" size="20"></x-import><span class="ks-navitem__label">Annonces</span><x-import component-from-global-scope="KASALYA.CountBadge" count="3"></x-import></a>
-<a class="ks-navitem text-14 navlink" href="Reservations.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="door-01" size="20"></x-import><span class="ks-navitem__label">Réservations</span></a>
-<a class="ks-navitem text-14 navlink is-active" href="Paiements.dc.html" aria-current="page"><x-import component-from-global-scope="KASALYA.Icon" name="wallet-01" size="20"></x-import><span class="ks-navitem__label">Paiements</span></a>
+<a class="ks-navitem text-14 navlink is-active" href="Reservations.dc.html" aria-current="page"><x-import component-from-global-scope="KASALYA.Icon" name="door-01" size="20"></x-import><span class="ks-navitem__label">Réservations</span></a>
+<div class="bo-sec">Finance</div><a class="ks-navitem text-14 navlink" href="Paiements.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="wallet-01" size="20"></x-import><span class="ks-navitem__label">Paiements</span></a>
 <a class="ks-navitem text-14 navlink" href="Versements.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="money-bag-02" size="20"></x-import><span class="ks-navitem__label">Versements</span></a>
 <a class="ks-navitem text-14 navlink" href="Abonnements.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="ticket-01" size="20"></x-import><span class="ks-navitem__label">Abonnements</span></a>
 <div class="bo-sec">Administration</div><a class="ks-navitem text-14 navlink" href="Equipe.dc.html"><x-import component-from-global-scope="KASALYA.Icon" name="user-multiple" size="20"></x-import><span class="ks-navitem__label">Équipe</span></a>
@@ -119,49 +102,31 @@ body:has(.ks-sbtoggle-in:checked) .bo-me{justify-content:center;padding:8px}
 <main style="flex: 1; min-width: 0; margin: 0 30px 30px 0; box-sizing: border-box; background: var(--bg-surface); border-radius: var(--radius-30); padding: 30px; display: flex; flex-direction: column; gap: 20px; overflow: hidden">
 <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
-<h1 class="heading-28" style="margin: 0">Réattributions et crédits complémentaires</h1>
-<p class="body-16" style="margin: 0; color: var(--text-muted-strong)">Nuits pénalisées (non-présentation, départ anticipé, annulation) puis réattribuées à un nouveau voyageur effectivement hébergé.</p>
+<sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><div style="align-self: flex-start"><x-import component-from-global-scope="KASALYA.StatusBadge" status="confirme">Réduction à traiter</x-import></div></sc-if><sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-start"><x-import component-from-global-scope="KASALYA.StatusBadge" status="confirme">Réduction traitée</x-import></div></sc-if><h1 class="heading-28" style="margin: 0">Réservation KS-2412-019</h1>
+<p class="body-16" style="margin: 0; color: var(--text-muted-strong)">Réduction de séjour signalée par Awa Koné le 12 déc. 2026, 20h00</p>
 </div>
-<div style="display: flex; align-items: center; gap: 10px; flex: none; white-space: nowrap"><x-import component-from-global-scope="KASALYA.Button" variant="subtle" size="md" as="a" href="Paiements.dc.html" icon="arrow-left-01">Retour aux paiements</x-import></div>
+<div style="display: flex; align-items: center; gap: 10px; flex: none; white-space: nowrap"><x-import component-from-global-scope="KASALYA.Button" variant="subtle" size="md" as="a" href="ReservationDetail.dc.html" icon="arrow-left-01">Retour à la réservation</x-import></div>
 </header>
-<x-import component-from-global-scope="KASALYA.Banner" icon="information-circle" tone="page">Rapprochement et remboursement complémentaire traités manuellement au MVP (art. 8.9). Pour chaque nuit, le crédit dû au voyageur initial est plafonné à la pénalité qu’il a supportée et au montant hébergement réellement encaissé pour cette même nuit, après déduction des remboursements accordés au nouveau voyageur. Seules les réattributions traçables dans KASALYA comptent de plein droit. <span style="font-weight: 600">[RAPPROCHEMENT ET REMBOURSEMENT COMPLÉMENTAIRE : TRAITEMENT MANUEL AU MVP, CONFORME À L’ARTICLE 8.9]</span></x-import>
-<div style="display: flex; flex-direction: column; gap: 10px; overflow: auto">
-<sc-for list="{{ rows }}" as="r" hint-placeholder-count="2">
-<div class="cr-row">
-<div class="cr-cell"><span class="text-12" style="color: var(--text-muted-strong)">Nuit pénalisée</span><span class="text-14">{{ r.night }}</span><span class="text-12" style="color: var(--text-muted-strong)">{{ r.initialRef }} · {{ r.initialTraveler }} · {{ r.cause }}</span></div>
-<div class="cr-cell"><span class="text-12" style="color: var(--text-muted-strong)">Pénalité initiale retenue</span><span class="text-14">{{ r.penaltyText }} FCFA</span></div>
-<div class="cr-cell"><span class="text-12" style="color: var(--text-muted-strong)">Nouvelle réservation (nuit réoccupée)</span><span class="text-14">{{ r.newRef }} · {{ r.newTraveler }}</span><span class="text-12" style="color: var(--text-muted-strong)">{{ r.newAmountText }} FCFA encaissés sur cette nuit, après ses propres remboursements</span></div>
-<div class="cr-cell"><span class="text-12" style="color: var(--text-muted-strong)">Crédit complémentaire</span><span class="text-14" style="font-weight: 600">{{ r.creditText }} FCFA</span></div>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px"><x-import component-from-global-scope="KASALYA.StatusBadge" status="{{ r.badgeStatus }}">{{ r.badgeLabel }}</x-import><sc-if value="{{ r.isPending }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="sm" on-click="{{ r.verser }}">Verser le crédit</x-import></sc-if></div>
-</div>
-</sc-for>
-</div>
-<p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Le calcul est effectué nuit par nuit ; le cumul des crédits complémentaires d’une même pénalité ne peut jamais dépasser le montant initialement retenu. <span style="font-weight: 600">[MONTANTS DE RÉFÉRENCE, À CONFIRMER AVEC KASALYA]</span></p>
+<div style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start"><div style="display: flex; flex-direction: column; gap: 20px"><section class="ks-card ks-card--page" style="display: flex; flex-direction: column; gap: 20px; padding: 20px"><h2 class="heading-16" style="margin: 0">Détails de la réservation</h2><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px"><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Voyageur</span><span class="text-14">Awa Koné</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Logement</span><span class="text-14"><a class="ks-link" href="AnnonceSuspension.dc.html">Studio meublé moderne, Cocody</a></span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Séjour initial</span><span class="text-14">15 – 18 déc. 2026, 3 nuits à 35 000 FCFA</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Nouveau séjour</span><span class="text-14">15 – 17 déc. 2026, 2 nuits</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Montant payé (nuitées)</span><span class="text-14">105 000 FCFA</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Signalé le</span><span class="text-14">12 déc. 2026, 20h00</span></div></div></section><section class="ks-card ks-card--page" style="display: flex; flex-direction: column; gap: 10px; padding: 20px"><h2 class="heading-16" style="margin: 0">Simulation ligne par ligne (art. 8.1, 8.6)</h2><div class="ln text-14"><span>Nuit du 15 déc., conservée</span><strong>35 000 FCFA dus (100 %)</strong></div><div class="ln text-14"><span>Nuit du 16 déc., conservée</span><strong>35 000 FCFA dus (100 %)</strong></div><div class="ln text-14"><span>Nuit du 17 déc., retirée à 114 h d’avance</span><strong>8 750 retenus, 26 250 remboursables</strong></div><p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Ménage et taxe de nuitée n’ont pas été payés en ligne : exclus de ce calcul. Seule la nuitée retirée est concernée par la restitution. Le reste du séjour (15 – 17 déc.) demeure confirmé au tarif initial et à la politique d’annulation initialement acceptée.<span style="display: block; margin-top: 6px; padding-left: 8px; border-left: 3px solid var(--border-default); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted-strong)">[MONTANTS DE RÉFÉRENCE, À CONFIRMER AVEC KASALYA]</span></p></section></div><div style="display: flex; flex-direction: column; gap: 20px"><section class="ks-card ks-card--page" style="display: flex; flex-direction: column; gap: 15px; padding: 20px"><h2 class="heading-16" style="margin: 0">Règlement</h2><sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 10px"><x-import component-from-global-scope="KASALYA.Field" label="Justificatif du règlement manuel" hint="Référence interne, pièce jointe ou note pour le dossier."><x-import component-from-global-scope="KASALYA.Textarea" id="justif" rows="3" aria-label="Justificatif du règlement manuel" on-input="{{ setJustif }}"></x-import></x-import><x-import component-from-global-scope="KASALYA.Button" variant="danger" size="md" disabled="{{ cannotConfirm }}" on-click="{{ sendValide }}"><span style="display: inline-flex; align-items: center; gap: 8px"><x-import component-from-global-scope="KASALYA.Icon" name="tick-02" size="20"></x-import>Enregistrer le remboursement de 26 250 FCFA</span></x-import></div></sc-if><sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}"><div><x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" as="a" href="ReservationDetail.dc.html" icon="arrow-left-01">Retour à la réservation</x-import></div></sc-if></section><section class="ks-card ks-card--page" style="display: flex; flex-direction: column; gap: 12px; padding: 20px"><h2 class="heading-16" style="margin: 0">Historique</h2><div class="step"><span class="dot"></span><span class="text-14">Réservation confirmée<br><span class="text-12" style="color: var(--text-muted-strong)">4 déc. 2026</span></span></div><div class="step"><span class="dot"></span><span class="text-14">Réduction de séjour signalée par Awa Koné (avant/après conservé)<br><span class="text-12" style="color: var(--text-muted-strong)">12 déc. 2026, 20h00</span></span></div><sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}"><div class="step"><span class="dot is-new"></span><span class="text-14">Remboursement de 26 250 FCFA enregistré<br><span class="text-12" style="color: var(--text-muted-strong)">13 déc. 2026, 09h00</span></span></div></sc-if></section></div></div>
 </main>
-</div>
+</div><sc-if value="{{ showDone }}" hint-placeholder-val="{{ false }}"><div class="ks-scrim" style="position: absolute; z-index: 50"><div class="ks-modal" role="dialog" aria-modal="true" aria-labelledby="done-titre" style="align-items: center; text-align: center; gap: 15px; padding: 30px"><div style="align-self: flex-end; margin: -10px -10px 0 0"><x-import component-from-global-scope="KASALYA.IconButton" shape="round" icon="close" label="Fermer" on-click="{{ closeDone }}"></x-import></div><x-import component-from-global-scope="KASALYA.Icon" name="checkmark-circle-03" size="48"></x-import><h2 id="done-titre" class="heading-22" style="margin: 0">Remboursement enregistré</h2><p class="text-14" style="margin: 0; color: var(--text-muted-strong)">26 250 FCFA sont remboursés à Awa Koné pour la nuit retirée. Le séjour du 15 au 17 déc. reste confirmé. Mariam Coulibaly a été prévenue par notification et e-mail.</p><div style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 5px"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" block="{{ yes }}" as="a" href="ReservationDetail.dc.html">Retour à la réservation</x-import><x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" block="{{ yes }}" on-click="{{ closeDone }}">Rester sur ce dossier</x-import></div></div></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
-    const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    const DEFS = [
-      { id: 'r1', night: 'Nuit du 5 déc. 2026', initialRef: 'KS-2411-032', initialTraveler: 'Aïcha Koné', cause: 'non-présentation', penalty: 28000, newRef: 'KS-2412-041', newTraveler: 'Moussa Diarra', newAmount: 28000 },
-      { id: 'r2', night: 'Nuit du 9 déc. 2026', initialRef: 'KS-2411-058', initialTraveler: 'Yves Kouamé', cause: 'annulation tardive', penalty: 45000, newRef: 'KS-2412-063', newTraveler: 'Grace Adjoua', newAmount: 30000 }
-    ];
-    const rows = DEFS.map(d => {
-      const credit = Math.min(d.penalty, d.newAmount);
-      const done = !!st[d.id + '_done'];
-      return {
-        night: d.night, initialRef: d.initialRef, initialTraveler: d.initialTraveler, cause: d.cause,
-        penaltyText: fmt(d.penalty), newRef: d.newRef, newTraveler: d.newTraveler, newAmountText: fmt(d.newAmount),
-        creditText: fmt(credit), isPending: !done,
-        badgeStatus: done ? 'rembourse' : 'attente', badgeLabel: done ? 'Crédit versé' : 'À rapprocher',
-        verser: () => this.setState({ [d.id + '_done']: true })
-      };
-    });
-    return { rows };
+    const done = st.done || '';
+    const justif = st.justif || '';
+    return {
+      yes: true, no: false,
+      canEdit: !done, isDone: !!done,
+      pending: !done,
+      setJustif: (e) => this.setState({ justif: e && e.target ? e.target.value : e }),
+      cannotConfirm: !justif.trim(),
+      showDone: !!done && !st.seen, closeDone: () => this.setState({ seen: true }),
+      sendValide: () => this.setState({ done: 'valide', seen: false })
+    };
   }
 }
 </script>

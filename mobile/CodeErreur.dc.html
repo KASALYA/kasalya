@@ -35,10 +35,14 @@ body{margin:0}
   <div style="display: flex; align-items: center; height: 44px">
     <a class="ks-iconbtn ks-iconbtn--round is-plain" href="Connexion.dc.html" aria-label="Retour"><x-import component-from-global-scope="KASALYA.Icon" name="arrow-left-01" size="24"></x-import></a>
   </div>
+  <!-- CANAL D'ENVOI DU CODE (WHATSAPP OU E-MAIL) : ARBITRAGE EN ATTENTE, RÉFÉRENTIEL V1.6 §§1.2-1.4 -->
   <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px">
-    <h1 class="heading-28" style="margin: 0; color: var(--text-default)">Entrez le code reçu sur WhatsApp</h1>
-    <p class="body-16" style="margin: 0; color: var(--text-muted-strong)">Nous avons envoyé un code à 6 chiffres sur WhatsApp au +225 07 07 00 00 00.</p>
-    <x-import component-from-global-scope="KASALYA.TextLink" class-name="tap" href="Connexion.dc.html">Modifier le numéro</x-import>
+    <h1 class="heading-28" style="margin: 0; color: var(--text-default)">{{ codeTitle }}</h1>
+    <p class="body-16" style="margin: 0; color: var(--text-muted-strong)">{{ codeSubtitle }}</p>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap">
+      <x-import component-from-global-scope="KASALYA.TextLink" class-name="tap" href="Connexion.dc.html">Modifier le numéro</x-import>
+      <x-import component-from-global-scope="KASALYA.TextLink" class-name="tap" href="#" on-click="{{ toggleChannel }}">{{ channelToggleLabel }}</x-import>
+    </div>
   </div>
   <div role="group" aria-label="Code à 6 chiffres" style="display: flex; justify-content: space-between; gap: 6px; margin-top: 30px">
     <input class="otp err" inputmode="numeric" maxlength="1" aria-label="Chiffre 1" value="4" aria-invalid="true">
@@ -49,7 +53,7 @@ body{margin:0}
     <input class="otp err" inputmode="numeric" maxlength="1" aria-label="Chiffre 6" value="9" aria-invalid="true">
   </div>
   <p role="alert" class="text-14" style="margin: 15px 0 0 0; display: flex; align-items: center; gap: 5px; color: var(--danger-text)"><x-import component-from-global-scope="KASALYA.Icon" name="alert-circle" size="18"></x-import>Ce code est incorrect ou a expiré.</p>
-  <p class="text-14-regular" style="margin: 5px 0 0 0; color: var(--text-muted-strong)">Vérifiez-le sur WhatsApp ou demandez-en un nouveau.</p>
+  <p class="text-14-regular" style="margin: 5px 0 0 0; color: var(--text-muted-strong)">{{ codeErrHint }}</p>
   <div style="margin-top: 15px">
     <x-import component-from-global-scope="KASALYA.Button" as="a" href="Code.dc.html" variant="outline" size="lg" icon="refresh-01">Renvoyer le code</x-import>
   </div>
@@ -61,7 +65,15 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { yes: true };
+    const emailChannel = !!(this.state && this.state.emailChannel);
+    return {
+      yes: true,
+      codeTitle: emailChannel ? 'Entrez le code reçu par e-mail' : 'Entrez le code reçu sur WhatsApp',
+      codeSubtitle: emailChannel ? 'Nous avons envoyé un code à 6 chiffres à a***@exemple.com.' : 'Nous avons envoyé un code à 6 chiffres sur WhatsApp au +225 07 07 00 00 00.',
+      codeErrHint: emailChannel ? 'Vérifiez-le dans votre e-mail ou demandez-en un nouveau.' : 'Vérifiez-le sur WhatsApp ou demandez-en un nouveau.',
+      channelToggleLabel: emailChannel ? 'Recevoir le code sur WhatsApp à la place' : 'Recevoir le code par e-mail à la place',
+      toggleChannel: () => this.setState({ emailChannel: !emailChannel })
+    };
   }
 }
 </script>

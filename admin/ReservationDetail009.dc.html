@@ -118,7 +118,7 @@ class Component extends DCLogic {
       ref: 'KS-2411-009', guest: 'Fatou Bamba', logement: 'Appartement 2 pièces, Marcory', sejour: '20 – 23 nov. 2026, 3 nuits',
       status: 'annule', statusLabel: 'Annulée',
       note: 'Cette réservation, déjà payée, a été annulée et remboursée.',
-      amountLabel: 'Montant remboursé', amount: 148000, tax: 3000, hasAmount: true,
+      amountLabel: 'Montant remboursé', amount: 135000, cleaning: 10000, tax: 3000, hasAmount: true,
       com: 0, hasCom: false, partNote: '—, montant remboursé au voyageur',
       links: { paiement: 'PaiementDetail009.dc.html' },
       hist: [
@@ -126,8 +126,11 @@ class Component extends DCLogic {
         { label: 'Réservation annulée, voyageur remboursé', date: '21 nov. 2026' }
       ]
     };
-    const amountValue = D.hasAmount ? (fmt(D.amount) + ' FCFA' + (D.tax ? (', dont taxe de nuitée ' + fmt(D.tax) + ' FCFA') : '')) : '—';
-    const partValue = D.hasCom ? (fmt(D.amount - D.tax - D.com) + ' FCFA, après commission KASALYA (' + fmt(D.com) + ' FCFA)') : (D.partNote || '—');
+    const amountExtras = [];
+    if (D.cleaning) amountExtras.push('ménage ' + fmt(D.cleaning) + ' FCFA');
+    if (D.tax) amountExtras.push('taxe de nuitée ' + fmt(D.tax) + ' FCFA');
+    const amountValue = D.hasAmount ? (fmt(D.amount) + ' FCFA' + (amountExtras.length ? (' (hors ' + amountExtras.join(' et ') + ', réglés séparément)') : '')) : '—';
+    const partValue = D.hasCom ? (fmt(D.amount - D.com) + ' FCFA, après commission KASALYA (' + fmt(D.com) + ' FCFA)') : (D.partNote || '—');
     const hist = D.hist.map((h, i) => Object.assign({}, h, { cls: i === D.hist.length - 1 ? 'is-new' : '' }));
     const links = D.links || {};
     return {

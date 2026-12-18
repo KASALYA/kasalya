@@ -27,6 +27,7 @@ body{margin:0}
   <div style="display: flex; align-items: center; height: 44px">
     <h1 class="heading-22" style="margin: 0; color: var(--text-default)">Demande envoyée</h1>
   </div>
+  <sc-if value="{{ notWithdrawn }}" hint-placeholder-val="{{ true }}">
   <div style="display: flex; flex-direction: column; gap: 5px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-20)">
     <span class="text-14">Studio meublé moderne, proche du Plateau</span>
     <span class="text-12" style="color: var(--text-muted-strong)">15 – 18 déc. · 3 nuits · 2 voyageurs</span>
@@ -34,9 +35,14 @@ body{margin:0}
   <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; text-align: center; padding: 25px 20px; background: var(--bg-surface); border-radius: var(--radius-30)">
     <x-import component-from-global-scope="KASALYA.StatusBadge" status="attente">En attente d’acceptation</x-import>
     <h2 class="heading-20" style="margin: 0">Votre demande est envoyée</h2>
-    <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Awa Traoré a 12 heures pour répondre, jusqu’à demain 14 h 20. Le logement reste réservable pendant ce temps : les dates ne sont pas bloquées pour vous et vous ne payez rien pour le moment.</p>
+    <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Awa Traoré a 12 heures pour répondre, jusqu’à demain 14 h 20 au plus tard, sans dépasser la fin de votre jour d’arrivée. Le logement reste réservable pendant ce temps : les dates ne sont pas bloquées pour vous et vous ne payez rien pour le moment.</p>
   </div>
-  <x-import component-from-global-scope="KASALYA.Banner" icon="information-circle" tone="page">Si elle accepte, vous recevez une notification et pourrez payer jusqu’à la fin de votre jour d’arrivée, sous réserve de disponibilité. Les dates ne vous sont bloquées que pendant les 15 minutes du paiement. Sans réponse après 12 heures, la demande expire et les dates restent ouvertes. [DÉLAI DE PAIEMENT DE 15 MIN : AJUSTABLE APRÈS TESTS CINETPAY]</x-import>
+  <!-- DÉLAI DE PAIEMENT DE 15 MIN : AJUSTABLE APRÈS TESTS CINETPAY -->
+  <x-import component-from-global-scope="KASALYA.Banner" icon="information-circle" tone="page">Si elle accepte, vous recevez une notification et pourrez payer jusqu’à la fin de votre jour d’arrivée, sous réserve de disponibilité. Les dates ne vous sont bloquées que pendant les 15 minutes du paiement. Sans réponse après 12 heures, la demande expire et les dates restent ouvertes.</x-import>
+  <div style="display: flex; gap: 10px">
+    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Dates.dc.html" variant="outline" size="md" block="{{yes}}">Modifier ma demande</x-import>
+    <x-import component-from-global-scope="KASALYA.Button" variant="subtle" size="md" block="{{yes}}" on-click="{{ openWithdraw }}">Retirer ma demande</x-import>
+  </div>
   <div style="text-align: center">
     <x-import component-from-global-scope="KASALYA.TextLink" href="Sejours.dc.html" tone="muted">Voir mes séjours</x-import>
   </div>
@@ -46,12 +52,34 @@ body{margin:0}
     <a class="ks-link text-14" href="DemandeRefusee.dc.html">Demande refusée</a>
     <a class="ks-link text-14" href="DemandeExpiree.dc.html">Aucune réponse en 12 heures</a>
   </div>
+  </sc-if>
+  <sc-if value="{{ withdrawn }}" hint-placeholder-val="{{ false }}">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; text-align: center; padding: 25px 20px; background: var(--bg-surface); border-radius: var(--radius-30); margin-top: auto">
+    <x-import component-from-global-scope="KASALYA.StatusBadge" status="annule">Demande retirée</x-import>
+    <h2 class="heading-20" style="margin: 0">Vous avez retiré votre demande</h2>
+    <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Aucun montant n’a été débité. Les dates sont de nouveau ouvertes pour tous.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto">
+    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Fiche.dc.html" variant="accent" size="lg" block="{{yes}}">Refaire une demande</x-import>
+    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Resultats.dc.html" variant="outline" size="lg" block="{{yes}}">Voir d’autres logements</x-import>
+  </div>
+  </sc-if>
+  <sc-if value="{{ dlg }}" hint-placeholder-val="{{ false }}"><div class="ks-scrim" style="position: absolute; z-index: 50"><div class="ks-modal" role="dialog" aria-modal="true" aria-labelledby="retrait-titre" style="align-items: center; text-align: center; gap: 15px; padding: 30px"><x-import component-from-global-scope="KASALYA.Icon" name="alert-circle" size="48"></x-import><h2 id="retrait-titre" class="heading-22" style="margin: 0">Retirer votre demande ?</h2><p class="text-14" style="margin: 0; color: var(--text-muted-strong)">Vous n’avez rien payé : le retrait est sans frais. Vous pourrez renvoyer une demande à tout moment, sous réserve de disponibilité.</p><div style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 5px"><x-import component-from-global-scope="KASALYA.Button" variant="danger" size="md" block="{{ yes }}" on-click="{{ confirmWithdraw }}">Retirer ma demande</x-import><x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" block="{{ yes }}" on-click="{{ closeWithdraw }}">Garder ma demande</x-import></div></div></div></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { yes: true };
+    const withdrawn = !!(this.state && this.state.withdrawn);
+    const dlg = !!(this.state && this.state.dlg);
+    return {
+      yes: true,
+      withdrawn, notWithdrawn: !withdrawn,
+      dlg,
+      openWithdraw: () => this.setState({ dlg: true }),
+      closeWithdraw: () => this.setState({ dlg: false }),
+      confirmWithdraw: () => this.setState({ dlg: false, withdrawn: true })
+    };
   }
 }
 </script>

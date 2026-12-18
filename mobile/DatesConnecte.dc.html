@@ -36,8 +36,11 @@ body{margin:0}
     <div style="border-top: 1px solid var(--border-default); padding-top: 4px">
       <x-import component-from-global-scope="KASALYA.GuestsStepper" label="Voyageurs" hint="Ce logement accueille 2 personnes au maximum" value="2" min="1" max="2" item-label="un voyageur"></x-import>
     </div>
-    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Demande.dc.html" variant="accent" size="lg" block="{{yes}}">Voir le récapitulatif · 118 000 FCFA</x-import>
-    <p class="text-12" style="margin: -6px 0 0 0; text-align: center; color: var(--text-muted-strong)">3 nuits, ménage et taxe de nuitée compris</p>
+    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Demande.dc.html" variant="accent" size="lg" block="{{yes}}">Envoyer une demande · 105 000 FCFA</x-import>
+    <p class="text-12" style="margin: -6px 0 0 0; text-align: center; color: var(--text-muted-strong)">3 nuits, ménage et taxe de nuitée compris. Aucun débit avant l’accord du propriétaire.</p>
+    <div data-proto="true" style="box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; border: 1px dashed var(--border-control); border-radius: var(--radius-15)">
+      <a class="ks-link text-12" href="DatesInstant.dc.html">Prototype : voir ces mêmes dates sur une annonce en réservation instantanée</a>
+    </div>
   </div>
 </div>
 </x-dc>

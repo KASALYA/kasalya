@@ -38,9 +38,9 @@ body{margin:0}
     <h1 class="heading-28" style="margin: 10px 0 0 0; color: var(--text-default)">{{ title }}</h1>
     <p class="body-16" style="margin: 0; color: var(--text-muted-strong)">Vos dates sont notées, il ne reste que cette étape.</p>
   </div>
-  <sc-if value="{{{{ isLogin }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="margin-top: 20px; box-sizing: border-box; padding: 15px; display: flex; flex-direction: column; gap: 2px; background: var(--bg-surface); border-radius: var(--radius-20)">
+  <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 20px; box-sizing: border-box; padding: 15px; display: flex; flex-direction: column; gap: 2px; background: var(--bg-surface); border-radius: var(--radius-20)">
     <span class="text-14" style="color: var(--text-default)">Studio meublé moderne, proche du Plateau</span>
-    <span class="text-12" style="color: var(--text-muted-strong)">15 – 18 déc. · 3 nuits · 2 voyageurs · 118 000 FCFA</span>
+    <span class="text-12" style="color: var(--text-muted-strong)">15 – 18 déc. · 3 nuits · 2 voyageurs · 105 000 FCFA</span>
   </div></sc-if>
   <div style="display: flex; gap: 14px; margin-top: 20px"><sc-for list="{{ methods }}" as="m" hint-placeholder-count="2"><x-import component-from-global-scope="KASALYA.Chip" selected="{{ m.on }}" on-click="{{ m.pick }}">{{ m.label }}</x-import></sc-for></div>
 
@@ -65,6 +65,7 @@ body{margin:0}
       <label for="tel" class="text-14">Numéro WhatsApp</label>
       <x-import component-from-global-scope="KASALYA.Input" id="tel" icon="smart-phone-01" type="tel" inputmode="tel" value="+225 07 07 00 00 00" aria-label="Numéro WhatsApp"></x-import>
       <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Ce numéro doit être actif sur WhatsApp. Nous y envoyons un code, sans mot de passe à retenir.</p>
+      <div data-proto="true" style="border: 1px dashed var(--border-control); border-radius: var(--radius-15); padding: 10px 15px"><a class="ks-link text-12" href="ConnexionErreur.dc.html">Prototype : voir l’erreur de numéro incomplet et sa correction</a></div>
     </div>
     <div style="margin-top: 20px"><x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ consent }}" on-change="{{ toggleConsent }}">J’accepte les <a class="ks-link" href="Confidentialite.dc.html">conditions d’utilisation</a> et la <a class="ks-link" href="Confidentialite.dc.html">politique de confidentialité</a> de KASALYA.</x-import></div>
   </sc-if>

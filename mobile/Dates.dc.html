@@ -32,12 +32,17 @@ body{margin:0}
       <h2 class="heading-22" style="margin: 0; color: var(--text-default)">Dates et voyageurs</h2>
       <a class="ks-iconbtn ks-iconbtn--round" href="Fiche.dc.html" aria-label="Fermer"><x-import component-from-global-scope="KASALYA.Icon" name="cancel-01" size="24"></x-import></a>
     </div>
+    <x-import component-from-global-scope="KASALYA.Banner" icon="clock-01" tone="page">Réservation sur demande : le propriétaire doit accepter avant paiement.</x-import>
     <x-import component-from-global-scope="KASALYA.DateRangePicker" today="2026-12-06" month="2026-12" value="{{ range }}" unavailable="{{ unavailable }}" prices="{{ prices }}" min-nights="2" legend="{{no}}"></x-import>
     <div style="border-top: 1px solid var(--border-default); padding-top: 4px">
       <x-import component-from-global-scope="KASALYA.GuestsStepper" label="Voyageurs" hint="Ce logement accueille 2 personnes au maximum" value="2" min="1" max="2" item-label="un voyageur"></x-import>
     </div>
-    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Connexion.dc.html" variant="accent" size="lg" block="{{yes}}">Voir le récapitulatif · 118 000 FCFA</x-import>
-    <p class="text-12" style="margin: -6px 0 0 0; text-align: center; color: var(--text-muted-strong)">3 nuits, ménage et taxe de nuitée compris</p>
+    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Connexion.dc.html" variant="accent" size="lg" block="{{yes}}">Envoyer une demande · 105 000 FCFA</x-import>
+    <p class="text-12" style="margin: -6px 0 0 0; text-align: center; color: var(--text-muted-strong)">3 nuits, ménage et taxe de nuitée compris. Aucun débit avant l’accord du propriétaire.</p>
+    <div data-proto="true" style="box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; border: 1px dashed var(--border-control); border-radius: var(--radius-15)">
+      <a class="ks-link text-12" href="DatesInstant.dc.html">Prototype : voir ces mêmes dates sur une annonce en réservation instantanée</a>
+      <a class="ks-link text-12" href="PaiementSejourLong.dc.html">Prototype : voir un séjour long (30 nuits), paiement intégral</a>
+    </div>
   </div>
 </div>
 </x-dc>

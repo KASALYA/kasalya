@@ -118,7 +118,7 @@ class Component extends DCLogic {
       ref: 'KS-2412-018', guest: 'Awa Koné', logement: 'Studio meublé moderne, Cocody', sejour: '18 – 22 déc. 2026, 4 nuits',
       status: 'attente-annulation', statusLabel: 'Annulation en attente',
       note: 'Le propriétaire a demandé l’annulation de cette réservation déjà payée. Une décision est à prendre.',
-      amountLabel: 'Montant payé', amount: 154000, tax: 4000, hasAmount: true,
+      amountLabel: 'Montant payé', amount: 140000, cleaning: 10000, tax: 4000, hasAmount: true,
       com: 11200, hasCom: true, partNote: '',
       links: { paiement: 'PaiementDetail018.dc.html', versement: 'VersementDetail.dc.html', annulation: 'ReservationAnnulation.dc.html' },
       hist: [
@@ -127,8 +127,11 @@ class Component extends DCLogic {
         { label: 'Demande d’annulation envoyée par le propriétaire', date: '10 déc. 2026' }
       ]
     };
-    const amountValue = D.hasAmount ? (fmt(D.amount) + ' FCFA' + (D.tax ? (', dont taxe de nuitée ' + fmt(D.tax) + ' FCFA') : '')) : '—';
-    const partValue = D.hasCom ? (fmt(D.amount - D.tax - D.com) + ' FCFA, après commission KASALYA (' + fmt(D.com) + ' FCFA)') : (D.partNote || '—');
+    const amountExtras = [];
+    if (D.cleaning) amountExtras.push('ménage ' + fmt(D.cleaning) + ' FCFA');
+    if (D.tax) amountExtras.push('taxe de nuitée ' + fmt(D.tax) + ' FCFA');
+    const amountValue = D.hasAmount ? (fmt(D.amount) + ' FCFA' + (amountExtras.length ? (' (hors ' + amountExtras.join(' et ') + ', réglés séparément)') : '')) : '—';
+    const partValue = D.hasCom ? (fmt(D.amount - D.com) + ' FCFA, après commission KASALYA (' + fmt(D.com) + ' FCFA)') : (D.partNote || '—');
     const hist = D.hist.map((h, i) => Object.assign({}, h, { cls: i === D.hist.length - 1 ? 'is-new' : '' }));
     const links = D.links || {};
     return {

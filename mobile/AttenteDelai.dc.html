@@ -4,7 +4,7 @@
 <head>
 <script src="guard.js"></script>
 <meta charset="utf-8">
-<title>Paiement : délai dépassé</title>
+<title>Paiement : vérification en cours</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
@@ -31,11 +31,11 @@ body{margin:0}
     <span class="text-14">Studio meublé moderne, proche du Plateau</span>
     <span class="text-12" style="color: var(--text-muted-strong)">15 – 18 déc. · 3 nuits · 2 voyageurs</span>
   </div>
-  <x-import component-from-global-scope="KASALYA.PaymentStatus" status="expired" amount="118000" method="orange" phone="07 07 00 00 00" title="Délai dépassé" message="Le blocage de 15 minutes posé au moment du paiement a expiré. Si aucune transaction n’a été détectée, les dates sont de nouveau disponibles. Si vous avez déjà validé sur votre téléphone, ne relancez pas de second paiement : le blocage reste protégé et vérifiez Mes séjours pendant que nous confirmons le résultat auprès de CinetPay.">
-    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Sejours.dc.html" variant="accent" size="lg" block="{{yes}}">Vérifier mes séjours</x-import>
-    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Fiche.dc.html" variant="outline" size="lg" block="{{yes}}">Refaire une demande</x-import>
+  <x-import component-from-global-scope="KASALYA.PaymentStatus" status="verifying" amount="105000" method="orange" phone="07 07 00 00 00" reference="KS-2412-019" title="Vérification en cours" message="Le blocage de 15 minutes a expiré sans confirmation certaine de CinetPay. Nous vérifions encore le résultat : ne lancez aucun nouveau paiement. Si un débit a eu lieu, vos dates restent protégées le temps de la vérification.">
+    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Sejours.dc.html" variant="accent" size="lg" block="{{yes}}">Vérifier le statut</x-import>
+    <x-import component-from-global-scope="KASALYA.Button" as="a" href="https://wa.me/2250700000000" variant="outline" size="lg" block="{{yes}}">Contacter l’assistance</x-import>
   </x-import>
-  <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Sans paiement avant la fin de votre jour d’arrivée, la demande expire. Un paiement lancé puis non abouti dans les 15 minutes libère le blocage, sans faire expirer la demande si elle reste valide. [DÉLAI DE PAIEMENT DE 15 MIN : AJUSTABLE APRÈS TESTS CINETPAY]</p>
+  <p class="text-12" style="margin: 0; text-align: center; color: var(--text-muted-strong)">Référence KS-2412-019. Aucun nouveau débit n’est possible tant que ce résultat reste incertain. [DÉLAI DE PAIEMENT DE 15 MIN : AJUSTABLE APRÈS TESTS CINETPAY]</p>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>

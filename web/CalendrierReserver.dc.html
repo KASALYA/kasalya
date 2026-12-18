@@ -4,7 +4,7 @@
 <head>
 <script src="guard.js"></script>
 <meta charset="utf-8">
-<title>Calendrier</title>
+<title>Calendrier — prototype isolé (réservation pour un voyageur)</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
@@ -99,11 +99,12 @@ button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-s
 <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px">
   <div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
     
-    <h1 class="heading-28" style="margin: 0">Calendrier</h1>
+    <h1 class="heading-28" style="margin: 0">Calendrier — prototype isolé</h1>
     <p class="body-16" style="margin: 0; color: var(--text-muted-strong)">Bloquez des dates pour un séjour personnel ou des travaux, ou réservez-les pour un voyageur. Les demandes des voyageurs se traitent dans Réservations.</p>
   </div>
   <div style="display: flex; align-items: center; gap: 10px"></div>
 </header>
+<x-import component-from-global-scope="KASALYA.Banner" icon="information-circle" tone="page">Page isolée, non reliée au parcours public de Calendrier.dc.html : la création d’une réservation pour un voyageur par le propriétaire reste à arbitrer avec KASALYA. Pour une occupation externe déjà décidée, utiliser « Bloquer les dates ».</x-import>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
   <sc-for list="{{ props }}" as="p" hint-placeholder-count="3">
     <x-import component-from-global-scope="KASALYA.Chip" selected="{{ p.on }}" on-click="{{ p.pick }}">{{ p.label }}</x-import>

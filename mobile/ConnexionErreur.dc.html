@@ -30,13 +30,13 @@ body{margin:0}
 <div style="position: relative; width: 430px; height: 932px; box-sizing: border-box; padding: 44px 20px 30px 20px; display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-default); font-family: var(--font-sans); overflow: hidden">
   <div aria-hidden="true" style="position:absolute;top:0;left:0;width:430px;height:44px;box-sizing:border-box;padding:0 24px 0 30px;display:flex;align-items:center;justify-content:space-between;z-index:10;pointer-events:none;color:var(--text-default);font-family:var(--font-sans)"><span style="font-size:15px;font-weight:600">9:41</span><span style="display:flex;align-items:center;gap:6px"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"></path><path d="M4 7a6 6 0 0 1 8 0"></path><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"></circle></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" stroke="currentColor" opacity="0.5"></rect><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"></rect><path d="M24 4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"></path></svg></span></div>
   <div style="display: flex; align-items: center; justify-content: space-between; height: 72px">
-    <a class="ks-iconbtn ks-iconbtn--round is-plain" href="Onboarding3.dc.html" aria-label="Retour"><x-import component-from-global-scope="KASALYA.Icon" name="arrow-left-01" size="24"></x-import></a>
+    <a class="ks-iconbtn ks-iconbtn--round is-plain" href="Dates.dc.html" aria-label="Retour"><x-import component-from-global-scope="KASALYA.Icon" name="arrow-left-01" size="24"></x-import></a>
     <x-import component-from-global-scope="KASALYA.Logo" variant="icon" height="44"></x-import>
   </div>
   <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
-    
+
     <h1 class="heading-28" style="margin: 10px 0 0 0; color: var(--text-default)">{{ title }}</h1>
-    <p class="body-16" style="margin: 0; color: var(--text-muted-strong)">Par e-mail ou par WhatsApp.</p>
+    <p class="body-16" style="margin: 0; color: var(--text-muted-strong)">Vos dates sont notées, il ne reste que cette étape.</p>
   </div>
   <div style="display: flex; gap: 14px; margin-top: 20px"><sc-for list="{{ methods }}" as="m" hint-placeholder-count="2"><x-import component-from-global-scope="KASALYA.Chip" selected="{{ m.on }}" on-click="{{ m.pick }}">{{ m.label }}</x-import></sc-for></div>
 
@@ -59,9 +59,10 @@ body{margin:0}
   <sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">
     <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 20px">
       <label for="tel" class="text-14">Numéro WhatsApp</label>
-      <x-import component-from-global-scope="KASALYA.Input" id="tel" icon="smart-phone-01" type="tel" inputmode="tel" value="+225 07 07 00" invalid="{{ telInvalid }}" aria-describedby="tel-err" aria-label="Numéro WhatsApp"></x-import>
+      <x-import component-from-global-scope="KASALYA.Input" id="tel" icon="smart-phone-01" type="tel" inputmode="tel" value="{{ telValue }}" invalid="{{ telInvalid }}" aria-describedby="tel-err" aria-label="Numéro WhatsApp"></x-import>
     <sc-if value="{{ telInvalid }}" hint-placeholder-val="{{ true }}"><p id="tel-err" role="alert" class="text-12" style="margin: 0; display: flex; align-items: center; gap: 5px; color: var(--danger-text)"><x-import component-from-global-scope="KASALYA.Icon" name="alert-circle" size="16"></x-import>Ce numéro est incomplet. Saisissez les 10 chiffres après +225.</p></sc-if>
       <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Ce numéro doit être actif sur WhatsApp. Nous y envoyons un code, sans mot de passe à retenir.</p>
+      <div data-proto="true" style="border: 1px dashed var(--border-control); border-radius: var(--radius-15); padding: 10px 15px"><a class="ks-link text-12" href="#" onClick="{{ fixTel }}">Prototype : {{ fixTelLabel }}</a></div>
     </div>
     <div style="margin-top: 20px"><x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ consent }}" on-change="{{ toggleConsent }}">J’accepte les <a class="ks-link" href="Confidentialite.dc.html">conditions d’utilisation</a> et la <a class="ks-link" href="Confidentialite.dc.html">politique de confidentialité</a> de KASALYA.</x-import></div>
   </sc-if>
@@ -95,6 +96,7 @@ class Component extends DCLogic {
     const isMail = method === 'mail', isWa = method === 'wa';
     const isLogin = mode === 'login', isSignup = !isLogin;
     const needConsent = isWa || (isMail && isSignup);
+    const fixed = !!s.fixed;
     return {
       yes: true, isMail, isWa, isLogin, isSignup, consent,
       title: isLogin ? 'Connectez-vous à votre compte' : 'Créez votre compte',
@@ -109,7 +111,10 @@ class Component extends DCLogic {
       switchLabel: isLogin ? 'Créer un compte' : 'Se connecter',
       goOther: () => this.setState({ signup: isLogin }),
       toggleConsent: () => this.setState({ consent: !consent }),
-      telInvalid: isWa
+      telValue: fixed ? '+225 07 07 00 00 00' : '+225 07 07 00',
+      telInvalid: isWa && !fixed,
+      fixTelLabel: fixed ? 'remettre le numéro incomplet' : 'corriger le numéro',
+      fixTel: () => this.setState({ fixed: !fixed })
     };
   }
 }

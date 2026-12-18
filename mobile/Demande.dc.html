@@ -58,7 +58,8 @@ body{margin:0}
     </div>
   </div>
   <div style="padding: 24px 20px 0 20px">
-    <x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="3" price-per-night="35000" cleaning-fee="10000" tourist-tax-per-night="1000" total="118000" note="Montants en francs CFA, taxe de nuitée comprise. Caution de 50 000 FCFA à payer séparément, à l’arrivée, directement au propriétaire."></x-import>
+    <x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="3" price-per-night="35000" total="105000" note="Montant des seules nuitées, payé en ligne."></x-import>
+    <div style="margin-top: 10px; padding: 12px 14px; border-radius: var(--radius-15); background: var(--bg-page)"><p class="text-12" style="margin: 0; font-weight: 600; color: var(--text-muted-strong)">Non inclus dans le paiement en ligne</p><p class="text-12" style="margin: 4px 0 0 0; color: var(--text-muted-strong)">Ménage 10 000 FCFA et taxe de nuitée 3 000 FCFA, réglés séparément (modalités à confirmer avec KASALYA). Caution de 50 000 FCFA à payer à l’arrivée, directement au propriétaire.</p></div>
   </div>
   <section style="padding: 15px 20px 0 20px">
     <div style="padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30); display: flex; flex-direction: column; gap: 10px">
@@ -76,7 +77,7 @@ body{margin:0}
     <x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ rules }}" on-change="{{ toggleRules }}">J’accepte les <a class="ks-link" href="Fiche.dc.html">règles de la maison</a> : arrivée dès 14 h, départ avant 12 h, 2 voyageurs maximum.</x-import>
     <div style="display: flex; align-items: baseline; justify-content: space-between">
       <span class="heading-18">Total à payer si acceptée</span>
-      <span class="heading-18">118 000 FCFA</span>
+      <span class="heading-18">105 000 FCFA</span>
     </div>
     <sc-if value="{{ rules }}" hint-placeholder-val="{{ false }}">
       <x-import component-from-global-scope="KASALYA.Button" as="a" href="DemandeEnvoyee.dc.html" variant="accent" size="lg" block="{{yes}}">Envoyer la demande</x-import>

@@ -95,22 +95,32 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
       <div style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start">
         <h2 class="heading-18" style="margin: 0">Studio meublé moderne, proche du Plateau</h2>
         <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Cocody</p>
-        <x-import component-from-global-scope="KASALYA.StatusBadge" status="en-cours">En cours</x-import>
+        <sc-if value="{{ notDeparted }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="KASALYA.StatusBadge" status="en-cours">En cours</x-import></sc-if>
+        <sc-if value="{{ departed }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.StatusBadge" status="terminee">Départ anticipé signalé</x-import></sc-if>
       </div>
     </section>
+    <sc-if value="{{ departed }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.Banner" icon="door-01" tone="page">Départ anticipé signalé le 7 déc. 2026, 10 h, au lieu du 9 déc. Nuit du 8 libérée sous réserve des autres contrôles ; net en cours d’actualisation. Voir <a class="ks-link" href="Notifications.dc.html">Notifications</a> et <a class="ks-link" href="Calendrier.dc.html">Calendrier</a>.</x-import></sc-if>
+<!-- Raccordement de la réponse du propriétaire à une demande de prolongation, réf. V1.6 §§ ProlongationRecap p.7 -->
+<sc-if value="{{ prolAsked }}" hint-placeholder-val="{{ false }}"><section class="ks-card ks-card--page" style="display: flex; flex-direction: column; gap: 15px; padding: 20px"><h2 class="heading-16" style="margin: 0">Demande de prolongation</h2><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px"><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Dates initiales</span><span class="text-14">5 – 9 déc. 2026</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Nouvelles nuits</span><span class="text-14">9 – 11 déc. 2026</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Supplément</span><span class="text-14">2 nuits × 35 000 FCFA = 70 000 FCFA</span></div></div><p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Le voyageur ne paie le supplément qu’après votre accord. En cas de refus ou de conflit de dates, sa date de départ initiale reste inchangée.</p><div style="display: flex; gap: 10px"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" on-click="{{ acceptProl }}">Accepter</x-import><x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" on-click="{{ refuseProl }}">Refuser</x-import></div></section></sc-if>
+<sc-if value="{{ prolAccepted }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.Banner" icon="checkmark-circle-02" tone="page">Prolongation acceptée. Le voyageur a été invité à payer le supplément de 70 000 FCFA avant le 11 déc. 2026 ; la date de départ ne change qu’après succès vérifié du paiement.</x-import></sc-if>
+<sc-if value="{{ prolRefused }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.Banner" icon="close-circle" tone="page">Prolongation refusée. Le voyageur a été informé : « Votre date de départ initiale reste inchangée » (9 déc. 2026, avant 12 h).</x-import></sc-if>
     <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
       <div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Voyageur</span><span class="text-14">Jean-Marc A.</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Arrivée</span><span class="text-14">5 déc. 2026</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Départ</span><span class="text-14">9 déc. 2026, avant 12 h</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Voyageurs</span><span class="text-14">1 voyageur</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Nuits</span><span class="text-14">4 nuits</span></div><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-12" style="color: var(--text-muted-strong)">Contact</span><span class="text-14">WhatsApp, après paiement</span></div>
     </section>
-    <x-import component-from-global-scope="KASALYA.Banner" icon="information-circle" tone="page">Les coordonnées du voyageur sont partagées après le paiement.<span style="display: block; margin-top: 6px; padding-left: 8px; border-left: 3px solid var(--border-default); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted-strong)">[PIÈCE D’IDENTITÉ À LA RÉSERVATION : À CONFIRMER AVEC KASALYA]</span></x-import>
+    <!-- PIÈCE D’IDENTITÉ À LA RÉSERVATION : À CONFIRMER AVEC KASALYA -->
+    <x-import component-from-global-scope="KASALYA.Banner" icon="information-circle" tone="page">Les coordonnées du voyageur sont partagées après le paiement.</x-import>
   </div>
   <aside class="ks-card ks-card--outline" style="width: 360px; flex: none; display: flex; flex-direction: column; gap: 15px; padding: 25px">
     <h2 class="heading-18" style="margin: 0">Paiement</h2>
     <div style="display: flex; justify-content: space-between" class="text-14"><span>4 nuits × 35 000 FCFA</span><span>140 000 FCFA</span></div>
-    <div style="display: flex; justify-content: space-between" class="text-14"><span>Ménage</span><span>10 000 FCFA</span></div>
-    <div style="display: flex; justify-content: space-between" class="text-14"><span>Taxe de nuitée (4 × 1 000 FCFA)</span><span>4 000 FCFA</span></div>
-    <div style="display: flex; justify-content: space-between; padding-top: 15px; border-top: 1px solid var(--border-subtle)" class="heading-16"><span>Total payé</span><span>154 000 FCFA</span></div>
+    <div style="display: flex; justify-content: space-between; padding-top: 15px; border-top: 1px solid var(--border-subtle)" class="heading-16"><span>Total payé</span><span>140 000 FCFA</span></div>
+    <div style="padding: 12px 14px; border-radius: var(--radius-15); background: var(--bg-page)"><p class="text-12" style="margin: 0; font-weight: 600; color: var(--text-muted-strong)">Non inclus dans le paiement en ligne</p><p class="text-12" style="margin: 4px 0 0 0; color: var(--text-muted-strong)">Ménage 10 000 FCFA et taxe de nuitée (4 × 1 000 FCFA) 4 000 FCFA, réglés séparément (modalités à confirmer avec KASALYA).</p></div>
     <div style="display: flex; justify-content: space-between; align-items: center" class="text-14"><span>Orange Money · 2 déc. 2026</span><x-import component-from-global-scope="KASALYA.StatusBadge" status="paye">Payé</x-import></div>
-    <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Votre part : 138 800 FCFA, après la commission KASALYA de 8 % (11 200 FCFA) sur le prix des nuits, offre Premium, séjour de 3 à 7 nuits. Ménage et taxe de nuitée hors commission. Versement 5 jours ouvrés après la fin du séjour. [TAUX ET ASSIETTE DE COMMISSION : PARAMÈTRES DE RÉFÉRENCE, À FORMALISER DANS LE CONTRAT PROPRIÉTAIRE] [ÉCHÉANCE DE VERSEMENT : OBJECTIF OPÉRATIONNEL, CONDITIONNÉ À LA CONFIRMATION ÉCRITE DE CINETPAY ET À LA CONFORMITÉ BCEAO]</p>
+    <!-- TAUX ET ASSIETTE DE COMMISSION : PARAMÈTRES DE RÉFÉRENCE, À FORMALISER DANS LE CONTRAT PROPRIÉTAIRE -->
+    <!-- ÉCHÉANCE DE VERSEMENT : OBJECTIF OPÉRATIONNEL, CONDITIONNÉ À LA CONFIRMATION ÉCRITE DE CINETPAY ET À LA CONFORMITÉ BCEAO -->
+    <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Votre part : 128 800 FCFA, après la commission KASALYA de 8 % (11 200 FCFA) sur le prix des nuits, offre Premium, séjour de 3 à 7 nuits. Ménage et taxe de nuitée hors commission. KASALYA vise un versement sous 5 jours ouvrés après la fin du séjour, sous réserve de disponibilité des fonds et de vérification du dossier.</p>
+    <div data-proto="true" style="border: 1px dashed var(--border-control); border-radius: var(--radius-15); padding: 10px 15px"><a class="ks-link text-12" href="#" onClick="{{ toggleDeparted }}">Prototype : {{ departedToggleLabel }}</a></div>
+    <div data-proto="true" style="border: 1px dashed var(--border-control); border-radius: var(--radius-15); padding: 10px 15px"><a class="ks-link text-12" href="#" onClick="{{ toggleProl }}">Prototype : {{ prolToggleLabel }}</a></div>
   </aside>
 </div>
     </main>
@@ -120,7 +130,21 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { yes: true, no: false };
+    const departed = !!(this.state && this.state.departed);
+    const prol = (this.state && this.state.prol) || 'none';
+    const prolLabels = { none: 'simuler une demande de prolongation', asked: 'simuler l’acceptation', accepted: 'simuler le refus', refused: 'revenir à l’état normal' };
+    const nextProl = { none: 'asked', asked: 'accepted', accepted: 'refused', refused: 'none' };
+    return {
+      yes: true, no: false,
+      departed, notDeparted: !departed,
+      departedToggleLabel: departed ? 'revenir à l’état normal' : 'simuler un départ anticipé signalé',
+      toggleDeparted: () => this.setState({ departed: !departed }),
+      prolAsked: prol === 'asked', prolAccepted: prol === 'accepted', prolRefused: prol === 'refused',
+      prolToggleLabel: prolLabels[prol],
+      toggleProl: () => this.setState({ prol: nextProl[prol] }),
+      acceptProl: () => this.setState({ prol: 'accepted' }),
+      refuseProl: () => this.setState({ prol: 'refused' })
+    };
   }
 }
 </script>

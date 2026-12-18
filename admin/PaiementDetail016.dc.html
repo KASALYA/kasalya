@@ -139,7 +139,7 @@ body:has(.ks-sbtoggle-in:checked) .bo-me{justify-content:center;padding:8px}
 class Component extends DCLogic {
   renderVals() {
     const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    const D = { ref: 'KS-2412-016', status: 'attente-paiement', guest: 'Mariame Diallo', logement: 'Villa 3 chambres avec piscine, Riviera', sejour: '28 déc. 2026 – 2 janv. 2027, 5 nuits', moyen: 'MTN MoMo', amount: 615000, tax: 5000, com: 0, eventDate: '7 déc. 2026', confirmedDate: '7 déc. 2026' };
+    const D = { ref: 'KS-2412-016', status: 'attente-paiement', guest: 'Mariame Diallo', logement: 'Villa 3 chambres avec piscine, Riviera', sejour: '28 déc. 2026 – 2 janv. 2027, 5 nuits', moyen: 'MTN MoMo', amount: 600000, cleaning: 10000, tax: 5000, com: 0, eventDate: '7 déc. 2026', confirmedDate: '7 déc. 2026' };
     const isPaye = D.status === 'paye', isAttente = D.status === 'attente-paiement', isImpaye = D.status === 'impaye', isRembourse = D.status === 'rembourse';
     const statusLabel = { paye: 'Payé', 'attente-paiement': 'En attente', impaye: 'Échoué', rembourse: 'Remboursé' }[D.status];
     const sub = isPaye ? ('Payée le ' + D.eventDate + ' · ' + D.moyen)
@@ -147,7 +147,10 @@ class Component extends DCLogic {
       : isImpaye ? ('Paiement échoué le ' + D.eventDate + ' · ' + D.moyen)
       : ('Remboursée le ' + D.eventDate + ' · ' + D.moyen);
     const amountLabel = isPaye ? 'Montant payé' : isAttente ? 'Montant à payer' : isImpaye ? 'Montant de la tentative' : 'Montant remboursé';
-    const taxPart = D.tax ? (', dont taxe de nuitée ' + fmt(D.tax) + ' FCFA') : '';
+    const extras = [];
+    if (D.cleaning) extras.push('ménage ' + fmt(D.cleaning) + ' FCFA');
+    if (D.tax) extras.push('taxe de nuitée ' + fmt(D.tax) + ' FCFA');
+    const taxPart = extras.length ? (' (hors ' + extras.join(' et ') + ', réglés séparément)') : '';
     const amountValue = isImpaye ? (fmt(D.amount) + ' FCFA, non débité') : (fmt(D.amount) + ' FCFA' + taxPart);
     const comValue = isPaye ? (fmt(D.com) + ' FCFA, sur le prix des nuits')
       : isAttente ? '—, prélevée à la réception du paiement'

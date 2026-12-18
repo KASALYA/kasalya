@@ -106,10 +106,20 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
       <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="5">
         <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><div style="position: relative; height: 150px; border-radius: var(--radius-30); overflow: hidden; background: var(--pattens-50)"><img src="{{ t.src }}" alt="{{ t.alt }}" style="width: 100%; height: 100%; object-fit: cover"><sc-if value="{{ t.isMain }}" hint-placeholder-val="{{ true }}"><span class="text-12" style="position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--radius-full); background: var(--primary); color: var(--on-primary)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" style="flex: none"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>Photo principale</span></sc-if><sc-if value="{{ t.notMain }}" hint-placeholder-val="{{ false }}"><button type="button" class="photobtn text-12" onClick="{{ t.makeMain }}" style="position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" style="flex: none"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>Définir comme principale</button></sc-if><sc-if value="{{ t.normal }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; right: 10px; top: 10px"><x-import component-from-global-scope="KASALYA.IconButton" icon="delete-01" label="Supprimer cette photo" shape="round" on-click="{{ t.ask }}"></x-import></span></sc-if><sc-if value="{{ t.asking }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: var(--primary); color: var(--on-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px"><span class="text-14">Supprimer cette photo ?</span><div style="display: flex; gap: 10px"><x-import component-from-global-scope="KASALYA.Button" variant="danger" size="sm" on-click="{{ t.remove }}">Supprimer la photo</x-import><x-import component-from-global-scope="KASALYA.Button" variant="secondary" size="sm" on-click="{{ t.cancel }}">Garder la photo</x-import></div></div></sc-if></div><div style="display: flex; flex-direction: column; gap: 6px"><select class="roomin text-14" aria-label="{{ t.selLabel }}" value="{{ t.room }}" onChange="{{ t.setRoom }}"><option value="">Choisir la pièce</option><option value="Salon">Salon</option><option value="Chambre">Chambre</option><option value="Cuisine">Cuisine</option><option value="Salle de bain">Salle de bain</option><option value="Extérieur">Extérieur</option><option value="Autre">Autre (saisir un nom)</option></select><sc-if value="{{ t.isOther }}" hint-placeholder-val="{{ false }}"><input class="roomin text-14" type="text" maxlength="30" placeholder="Nom de la pièce (ex. Terrasse)" aria-label="{{ t.inLabel }}" value="{{ t.custom }}" onInput="{{ t.setCustom }}"></sc-if></div></div>
       </sc-for>
-      <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ canAddOk }}" hint-placeholder-val="{{ true }}">
         <x-import component-from-global-scope="KASALYA.PhotoUpload" label="Ajouter une photo" class-name="ph-slot" aria-label="Ajouter une photo" on-change="{{ addPhoto }}"></x-import>
       </sc-if>
+      <sc-if value="{{ canAddFailed }}" hint-placeholder-val="{{ false }}">
+        <div class="ph-slot" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius-30); padding: 10px; text-align: center">
+          <x-import component-from-global-scope="KASALYA.Icon" name="alert-02" size="20"></x-import>
+          <span class="text-12" style="color: var(--danger-text)">Échec du transfert. Fichier trop volumineux ou format non pris en charge.</span>
+          <x-import component-from-global-scope="KASALYA.Button" variant="outline" size="sm" on-click="{{ retryUpload }}">Réessayer</x-import>
+        </div>
+      </sc-if>
     </div>
+    <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}">
+      <div data-proto="true" style="padding: 10px 12px; border: 1px dashed var(--border-default); border-radius: 10px"><a class="ks-link text-12" href="#" onClick="{{ toggleUploadFail }}">Prototype : {{ uploadFailToggleLabel }}</a></div>
+    </sc-if>
     <p class="text-12" style="margin: 0; color: var(--text-muted-strong)">{{ countLabel }}, 5 minimum. JPG ou PNG, 5 Mo maximum par photo. Indiquez la pièce sous chaque photo : choisissez-la dans la liste, ou saisissez un nom avec « Autre ».</p>
     <x-import component-from-global-scope="KASALYA.Banner" icon="information-circle" tone="page">Les photos doivent montrer le vrai logement. KASALYA peut refuser une annonce dont les photos ne correspondent pas.</x-import>
   </div>
@@ -141,6 +151,7 @@ class Component extends DCLogic {
       { src: './assets/f1cf68e4aff2e02e9312fb02414e4b57.jpg', room: 'Extérieur', custom: '' }
     ];
     const ask = st.ask === undefined ? -1 : st.ask;
+    const uploadFail = !!st.uploadFail;
     const set = p => this.setState({ items: p, ask: -1 });
     const patch = (i, o) => this.setState({ items: items.map((it, j) => j === i ? Object.assign({}, it, o) : it) });
     const missing = Math.max(0, 5 - items.length);
@@ -158,7 +169,11 @@ class Component extends DCLogic {
         remove: () => set(items.filter((_, j) => j !== i))
       })),
       canAdd: items.length < 9,
+      canAddOk: items.length < 9 && !uploadFail, canAddFailed: items.length < 9 && uploadFail,
       addPhoto: () => set(items.concat([{ src: POOL[items.length % POOL.length], room: '', custom: '' }])),
+      toggleUploadFail: () => this.setState({ uploadFail: !uploadFail }),
+      retryUpload: () => this.setState({ uploadFail: false }),
+      uploadFailToggleLabel: uploadFail ? 'revenir à l’ajout normal' : 'simuler un échec de transfert',
       enough: missing === 0, notEnough: missing > 0,
       missingLabel: 'Ajoutez encore ' + missing + (missing > 1 ? ' photos' : ' photo') + ' pour continuer.'
     };

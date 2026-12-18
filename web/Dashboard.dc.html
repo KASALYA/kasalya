@@ -116,7 +116,7 @@ button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-s
   </div>
   <div class="ks-card ks-card--page kpi" style="position:relative">
     <div style="display:flex;align-items:center;gap:10px"><span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-10);background:var(--warning-soft);color:var(--warning);flex:none"><x-import component-from-global-scope="KASALYA.Icon" name="clock-01" size="18"></x-import></span><span class="text-14" style="color: var(--text-muted-strong)">En attente de paiement</span></div>
-    <p class="kpi__num"><span class="heading-28">615 000</span><span class="text-14">FCFA</span></p>
+    <p class="kpi__num"><span class="heading-28">600 000</span><span class="text-14">FCFA</span></p>
     <span class="text-12" style="color: var(--text-muted-strong)">1 réservation, confirmée dès réception du paiement.</span>
     <a class="ks-tip ks-tip--c" href="ReservationDetail016.dc.html" aria-label="Voir la réservation" data-tip="Voir la réservation" style="position:absolute;top:10px;right:10px"><x-import component-from-global-scope="KASALYA.Icon" name="arrow-right-01" size="20"></x-import></a>
   </div>
@@ -131,7 +131,7 @@ button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-s
       <thead><tr><th scope="col">Logement</th><th scope="col" style="width: 230px">Occupation en décembre</th><th scope="col" class="is-right" style="width: 150px">Nuits réservées</th><th scope="col" class="is-right" style="width: 170px">Payé</th><th scope="col" class="is-right" style="width: 160px">Prix par nuit</th></tr></thead>
       <tbody>
         <tr><td><a class="rowlink" href="LogementDetail.dc.html" style="font-weight: 600">Studio meublé moderne, Cocody</a></td><td><span style="display: flex; align-items: center; gap: 10px"><span class="bar"><span style="width: 26%"></span></span>26 %</span></td><td class="is-right">8</td><td class="is-right">308 000 FCFA</td><td class="is-right">35 000 FCFA</td></tr>
-        <tr><td><a class="rowlink" href="LogementDetail.dc.html" style="font-weight: 600">Appartement 2 pièces, Marcory</a></td><td><span style="display: flex; align-items: center; gap: 10px"><span class="bar"><span style="width: 6%"></span></span>6 %</span></td><td class="is-right">2</td><td class="is-right">102 000 FCFA</td><td class="is-right">45 000 FCFA</td></tr>
+        <tr><td><a class="rowlink" href="LogementDetail.dc.html" style="font-weight: 600">Appartement 2 pièces, Marcory</a></td><td><span style="display: flex; align-items: center; gap: 10px"><span class="bar"><span style="width: 6%"></span></span>6 %</span></td><td class="is-right">2</td><td class="is-right">90 000 FCFA</td><td class="is-right">45 000 FCFA</td></tr>
         <tr><td><a class="rowlink" href="LogementDetail.dc.html" style="font-weight: 600">Villa 3 chambres, Riviera</a></td><td><span style="display: flex; align-items: center; gap: 10px"><span class="bar"><span style="width: 0%"></span></span>0 %</span></td><td class="is-right">0 (4 en attente)</td><td class="is-right">0 FCFA</td><td class="is-right">120 000 FCFA</td></tr>
       </tbody>
     </table>
@@ -150,7 +150,7 @@ class Component extends DCLogic {
     const PAY = {
       '7j': { label: 'Payé par les voyageurs (7 derniers jours)', value: '370 000', caption: '2 – 8 déc. 2026. 7 jours précédents : 255 000 FCFA.' },
       '30j': { label: 'Payé par les voyageurs (30 derniers jours)', value: '470 000', caption: '9 nov. – 8 déc. 2026. 30 jours précédents : 96 000 FCFA.' },
-      'mois': { label: 'Payé par les voyageurs en décembre', value: '410 000', caption: 'Taxe comprise, avant commission. Novembre : 82 000 FCFA.' },
+      'mois': { label: 'Payé par les voyageurs en décembre', value: '410 000', caption: 'Taxe comprise, avant commission. Novembre : 70 000 FCFA.' },
       'perso': { label: 'Payé par les voyageurs', value: '—', caption: 'Choisissez une période pour afficher ce chiffre.' }
     };
     const OCC = {

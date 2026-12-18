@@ -38,8 +38,8 @@ a.sumbtn{text-decoration:none;color:inherit}
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><x-import component-from-global-scope="KASALYA.StatusBadge" status="confirme"></x-import><span class="text-12" style="color: var(--text-muted-strong)">Réf. KS-2412-019</span></div>
     <sc-if value="{{ notArrivalConfirmed }}" hint-placeholder-val="{{ true }}">
     <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border: 1px solid var(--border-control); border-radius: var(--radius-30)">
-      <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--pattens-50); color: var(--primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="KASALYA.Icon" name="door-01" size="18"></x-import></span><span class="heading-16">Vous arrivez aujourd’hui</span></div>
-      <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Dites-nous si tout s’est bien passé, prolongez votre séjour ou signalez un souci.</p>
+      <div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--pattens-50); color: var(--primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="KASALYA.Icon" name="door-01" size="18"></x-import></span><span class="heading-16">Votre arrivée est prévue le 15 déc.</span></div>
+      <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Confirmez votre arrivée une fois sur place, prolongez votre séjour ou signalez un souci.</p>
       <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{yes}}" icon="tick-02" on-click="{{ confirmArrival }}">Je suis arrivé</x-import>
       <div style="display: flex; gap: 10px">
         <x-import component-from-global-scope="KASALYA.Button" as="a" href="ProlongationDates.dc.html" variant="outline" size="md" icon="calendar-01">Prolonger</x-import>
@@ -54,6 +54,42 @@ a.sumbtn{text-decoration:none;color:inherit}
         <div style="flex: 1; min-width: 0"><x-import component-from-global-scope="KASALYA.Button" as="a" href="ProlongationDates.dc.html" variant="outline" size="md" icon="calendar-01" block="{{yes}}">Prolonger le séjour</x-import></div>
         <div style="flex: 1; min-width: 0"><x-import component-from-global-scope="KASALYA.Button" as="a" href="Signalement.dc.html" variant="outline" size="md" icon="alert-circle" block="{{yes}}">Signaler un problème</x-import></div>
       </div>
+      <x-import component-from-global-scope="KASALYA.Button" as="a" href="DepartAnticipe.dc.html" variant="subtle" size="md" icon="door-01" block="{{yes}}">Partir plus tôt</x-import>
+    </section>
+    </sc-if>
+    <sc-if value="{{ noShowReported }}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 10px; padding: 15px; background: var(--bg-surface); border: 1px solid var(--danger); border-radius: var(--radius-30)">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span class="heading-16">Votre hôte a signalé votre absence</span><span class="lp-pill" style="background: var(--danger-soft); color: var(--danger-text); padding: 4px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600">Signalement à examiner</span></div>
+      <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Vous pouvez donner votre version à KASALYA avant toute décision. Aucune décision n’est prise sur le seul signalement de l’hôte.</p>
+      <x-import component-from-global-scope="KASALYA.Button" as="a" href="Signalement.dc.html" variant="danger" size="md" block="{{yes}}">Contester le signalement</x-import>
+    </section>
+    </sc-if>
+    <sc-if value="{{ prolongationPending }}" hint-placeholder-val="{{ true }}">
+    <section style="display: flex; flex-direction: column; gap: 10px; padding: 15px; background: var(--bg-surface); border: 1px solid var(--warning); border-radius: var(--radius-30)">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span class="heading-16">Demande de prolongation envoyée</span><span class="lp-pill" style="background: var(--warning-soft); color: var(--warning); padding: 4px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600">En attente</span></div>
+      <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">2 nuits supplémentaires jusqu’au 20 déc., à 60 000 FCFA/nuit (120 000 FCFA). En attente de l’accord du propriétaire ; vous ne payez rien tant qu’il n’a pas répondu.</p>
+      <x-import component-from-global-scope="KASALYA.Button" as="a" href="ProlongationDates.dc.html" variant="outline" size="md" block="{{yes}}">Voir ou modifier la demande</x-import>
+    </section>
+    </sc-if>
+    <sc-if value="{{ prolAccepted }}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 10px; padding: 15px; background: var(--bg-surface); border: 1px solid var(--success); border-radius: var(--radius-30)">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span class="heading-16">Prolongation acceptée</span><span class="lp-pill" style="background: var(--success-soft); color: var(--success); padding: 4px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600">Accord reçu</span></div>
+      <sc-if value="{{ suppNone }}" hint-placeholder-val="{{ true }}"><p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">2 nuits supplémentaires jusqu’au 20 déc., à 60 000 FCFA/nuit (120 000 FCFA), avec une référence et un verrou distincts de votre paiement initial.</p><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" block="{{yes}}" icon="credit-card" on-click="{{ paySupplement }}">Payer le supplément</x-import></sc-if>
+      <sc-if value="{{ suppVerifying }}" hint-placeholder-val="{{ false }}"><p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Paiement du supplément en cours de vérification. Votre date de départ ne sera mise à jour qu’après confirmation de KASALYA.</p><div data-proto="true" style="border: 1px dashed var(--border-control); border-radius: var(--radius-15); padding: 10px 15px; display: flex; flex-direction: column; gap: 5px"><a class="ks-link text-12" href="#" onClick="{{ simulateSuppSuccess }}">Prototype : simuler le succès vérifié</a><a class="ks-link text-12" href="#" onClick="{{ simulateSuppFailed }}">Prototype : simuler l’échec, sans débit</a></div></sc-if>
+      <sc-if value="{{ suppSuccess }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.Banner" icon="checkmark-circle-02" tone="page">Supplément payé et vérifié par KASALYA. Votre nouveau départ est le 20 déc. 2026, avant 12 h.</x-import></sc-if>
+      <sc-if value="{{ suppFailed }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.Banner" icon="alert-02" tone="page">Le paiement du supplément a échoué. Aucun montant ne vous a été débité ; votre départ reste au 18 déc. en attendant un nouveau paiement.</x-import><x-import component-from-global-scope="KASALYA.Button" variant="outline" size="md" block="{{yes}}" on-click="{{ retrySupplement }}">Réessayer</x-import></sc-if>
+    </section>
+    </sc-if>
+    <sc-if value="{{ prolConflict }}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 10px; padding: 15px; background: var(--bg-surface); border: 1px solid var(--danger); border-radius: var(--radius-30)">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span class="heading-16">Nuits devenues indisponibles</span><span class="lp-pill" style="background: var(--danger-soft); color: var(--danger-text); padding: 4px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600">Conflit de dates</span></div>
+      <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Ces nuits ne sont plus disponibles. Votre date de départ initiale reste inchangée (18 déc. 2026, avant 12 h).</p>
+    </section>
+    </sc-if>
+    <sc-if value="{{ prolRefused }}" hint-placeholder-val="{{ false }}">
+    <section style="display: flex; flex-direction: column; gap: 10px; padding: 15px; background: var(--bg-surface); border: 1px solid var(--danger); border-radius: var(--radius-30)">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span class="heading-16">Prolongation refusée</span><span class="lp-pill" style="background: var(--danger-soft); color: var(--danger-text); padding: 4px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600">Refusée</span></div>
+      <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Votre date de départ initiale reste inchangée (18 déc. 2026, avant 12 h).</p>
     </section>
     </sc-if>
     <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)">
@@ -65,11 +101,15 @@ a.sumbtn{text-decoration:none;color:inherit}
     <span class="text-12" style="color: var(--text-muted-strong)">3 nuits · 2 voyageurs</span></section>
     <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)"><h2 class="heading-18" style="margin: 0">Votre hôte</h2><div style="display: flex; align-items: center; gap: 15px"><x-import component-from-global-scope="KASALYA.Avatar" name="Awa Traoré"></x-import><div style="display: flex; flex-direction: column; gap: 5px"><span class="text-14">Awa Traoré</span><span class="text-12" style="color: var(--text-muted-strong)">+225 07 01 02 03 04</span></div></div><x-import component-from-global-scope="KASALYA.Button" as="a" href="https://wa.me/2250701020304" variant="outline" size="lg" block="{{yes}}" icon="message-01">Écrire à l’hôte sur WhatsApp</x-import><p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Les échanges avec l’hôte se font sur WhatsApp, en dehors de l’application.</p></section>
     <section style="display: flex; flex-direction: column; gap: 10px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)"><h2 class="heading-18" style="margin: 0">Adresse</h2><span class="text-14">Rue des Jardins, Cocody, Abidjan</span><span class="text-12" style="color: var(--text-muted-strong)">Résidence sécurisée, 3<sup>e</sup> étage, porte 12</span></section>
-    <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)"><h2 class="heading-18" style="margin: 0">Paiement</h2><x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="3" price-per-night="35000" cleaning-fee="10000" tourist-tax-per-night="1000" total="118000" title="{{no}}" note="Caution de 50 000 FCFA réglée séparément, à l’arrivée, directement au propriétaire."></x-import><span class="text-12" style="color: var(--text-muted-strong)">Payé avec Orange Money · 07 07 00 00 00</span></section>
+    <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)"><h2 class="heading-18" style="margin: 0">Paiement</h2><x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="3" price-per-night="35000" total="105000" title="{{no}}" note="Montant des seules nuitées, payé en ligne."></x-import><p class="text-12" style="margin: 0; color: var(--text-muted-strong)">Non inclus dans le paiement en ligne : ménage 10 000 FCFA et taxe de nuitée 3 000 FCFA, réglés séparément (modalités à confirmer avec KASALYA) ; caution de 50 000 FCFA réglée à l’arrivée, directement au propriétaire.</p><span class="text-12" style="color: var(--text-muted-strong)">Payé avec Orange Money · 07 07 00 00 00</span></section>
   </div>
   <div style="display: flex; flex-direction: column; gap: 10px; padding: 15px 20px 25px 20px; background: var(--bg-page)">
-    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Annulation.dc.html" variant="outline" size="lg" block="{{yes}}">Annuler la réservation</x-import>
-
+    <div style="display: flex; gap: 10px">
+      <div style="flex: 1; min-width: 0"><x-import component-from-global-scope="KASALYA.Button" as="a" href="Annulation.dc.html" variant="outline" size="lg" block="{{yes}}">Annuler</x-import></div>
+      <div style="flex: 1; min-width: 0"><x-import component-from-global-scope="KASALYA.Button" as="a" href="AnnulationReduction.dc.html" variant="outline" size="lg" block="{{yes}}">Réduire mon séjour</x-import></div>
+    </div>
+    <div data-proto="true" style="border: 1px dashed var(--border-control); border-radius: var(--radius-15); padding: 10px 15px"><a class="ks-link text-12" href="#" onClick="{{ toggleNoShow }}">Prototype : {{ noShowToggleLabel }}</a></div>
+    <div data-proto="true" style="border: 1px dashed var(--border-control); border-radius: var(--radius-15); padding: 10px 15px"><a class="ks-link text-12" href="#" onClick="{{ toggleProl }}">Prototype : {{ prolToggleLabel }}</a></div>
   </div>
 </div>
 </x-dc>
@@ -77,11 +117,33 @@ a.sumbtn{text-decoration:none;color:inherit}
 class Component extends DCLogic {
   renderVals() {
     const confirmed = !!(this.state && this.state.arrivalConfirmed);
+    const noShowReported = !!(this.state && this.state.noShowReported);
+    const prol = (this.state && this.state.prol) || 'pending';
+    const supp = (this.state && this.state.supp) || 'none';
+    const prolLabels = { pending: 'simuler un conflit de dates', conflict: 'simuler le refus de la prolongation', refused: 'simuler l’acceptation de la prolongation', accepted: 'revenir à la demande en attente' };
+    const nextProl = { pending: 'conflict', conflict: 'refused', refused: 'accepted', accepted: 'pending' };
     return {
       yes: true,
       no: false,
       arrivalConfirmed: confirmed,
       notArrivalConfirmed: !confirmed,
+      prolongationPending: prol === 'pending',
+      prolAccepted: prol === 'accepted',
+      prolConflict: prol === 'conflict',
+      prolRefused: prol === 'refused',
+      suppNone: supp === 'none',
+      suppVerifying: supp === 'verifying',
+      suppSuccess: supp === 'success',
+      suppFailed: supp === 'failed',
+      paySupplement: () => this.setState({ supp: 'verifying' }),
+      simulateSuppSuccess: () => this.setState({ supp: 'success' }),
+      simulateSuppFailed: () => this.setState({ supp: 'failed' }),
+      retrySupplement: () => this.setState({ supp: 'none' }),
+      prolToggleLabel: prolLabels[prol],
+      toggleProl: () => this.setState({ prol: nextProl[prol], supp: 'none' }),
+      noShowReported,
+      noShowToggleLabel: noShowReported ? 'revenir à l’état normal' : 'simuler un signalement d’absence par l’hôte',
+      toggleNoShow: () => this.setState({ noShowReported: !noShowReported }),
       confirmArrival: () => this.setState({ arrivalConfirmed: true })
     };
   }

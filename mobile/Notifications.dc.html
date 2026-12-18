@@ -47,8 +47,26 @@ body{margin:0}
         <span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--pattens-50); color: var(--primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="KASALYA.Icon" name="clock-01" size="22"></x-import></span>
         <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
           <span class="heading-16">Demande acceptée, payez maintenant</span>
-          <span class="text-14-regular" style="color: var(--text-default)">Villa avec piscine face à la lagune. Payez dans les 8 min, sinon les dates sont libérées. [DÉLAI : PROPOSITION, À CONFIRMER AVEC KASALYA]</span>
+          <span class="text-14-regular" style="color: var(--text-default)">Villa avec piscine face à la lagune. Vous pouvez payer jusqu’à la fin du jour d’arrivée, sous réserve de disponibilité.</span>
           <span class="text-12" style="color: var(--text-muted-strong)">Il y a 2 min</span>
+        </span>
+        <span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-strong)"></span>
+      </a>
+      <a href="PaiementIndisponible.dc.html" style="display: flex; align-items: flex-start; gap: 15px; padding: 15px; text-decoration: none; color: inherit; background: var(--bg-surface); border-radius: var(--radius-20)">
+        <span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--pattens-50); color: var(--primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="KASALYA.Icon" name="alert-02" size="22"></x-import></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+          <span class="heading-16">Paiement temporairement indisponible</span>
+          <span class="text-14-regular" style="color: var(--text-default)">Un autre voyageur paie actuellement pour ces dates. Aucun montant ne vous a été débité.</span>
+          <span class="text-12" style="color: var(--text-muted-strong)">Il y a 3 min</span>
+        </span>
+        <span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-strong)"></span>
+      </a>
+      <a href="DatesIndisponibles.dc.html" style="display: flex; align-items: flex-start; gap: 15px; padding: 15px; text-decoration: none; color: inherit; background: var(--bg-surface); border-radius: var(--radius-20)">
+        <span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--pattens-50); color: var(--primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="KASALYA.Icon" name="calendar-01" size="22"></x-import></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+          <span class="heading-16">Dates devenues indisponibles</span>
+          <span class="text-14-regular" style="color: var(--text-default)">Un autre voyageur a payé avant vous pour ces dates. Aucun montant ne vous a été débité.</span>
+          <span class="text-12" style="color: var(--text-muted-strong)">Il y a 5 min</span>
         </span>
         <span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-strong)"></span>
       </a>
@@ -73,7 +91,7 @@ body{margin:0}
         <span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--pattens-50); color: var(--primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="KASALYA.Icon" name="mail-01" size="22"></x-import></span>
         <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
           <span class="heading-16">Votre reçu est disponible</span>
-          <span class="text-14-regular" style="color: var(--text-default)">Réservation KS-2412-019 · 118 000 FCFA payés avec Orange Money</span>
+          <span class="text-14-regular" style="color: var(--text-default)">Réservation KS-2412-019 · 105 000 FCFA payés avec Orange Money</span>
           <span class="text-12" style="color: var(--text-muted-strong)">Il y a 2 h</span>
         </span>
         <span aria-hidden="true" style="flex: none; width: 10px; height: 10px"></span>
@@ -82,11 +100,20 @@ body{margin:0}
         <span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--pattens-50); color: var(--primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="KASALYA.Icon" name="alert-02" size="22"></x-import></span>
         <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
           <span class="heading-16">Réservation annulée par l’hôte</span>
-          <span class="text-14-regular" style="color: var(--text-default)">Appartement 2 pièces climatisé · 12 – 14 déc. 2026. Vous êtes remboursé à 100 % : 102 000 FCFA, taxe de nuitée comprise, sur Orange Money.</span>
-          <span class="text-14-regular" style="color: var(--text-muted-strong); font-size: 12px; line-height: 16px; font-weight: 600; padding-left: 8px; border-left: 3px solid var(--border-default)">[REMBOURSEMENT 100 % SI L’HÔTE ANNULE : PROPOSITION, À CONFIRMER AVEC KASALYA]</span>
+          <span class="text-14-regular" style="color: var(--text-default)">Appartement 2 pièces climatisé · 12 – 14 déc. 2026. Vous êtes remboursé à 100 % : 90 000 FCFA, le montant payé en ligne, sur Orange Money.</span>
+          <!-- REMBOURSEMENT 100 % SI L’HÔTE ANNULE : PROPOSITION, À CONFIRMER AVEC KASALYA -->
           <span class="text-12" style="color: var(--text-muted-strong)">Hier</span>
         </span>
         <span aria-hidden="true" style="flex: none; width: 10px; height: 10px"></span>
+      </a>
+      <a href="Reservation.dc.html" style="display: flex; align-items: flex-start; gap: 15px; padding: 15px; text-decoration: none; color: inherit; background: var(--bg-surface); border-radius: var(--radius-20)">
+        <span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--danger-soft); color: var(--danger-text); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="KASALYA.Icon" name="alert-circle" size="22"></x-import></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+          <span class="heading-16">Votre hôte a signalé votre absence</span>
+          <span class="text-14-regular" style="color: var(--text-default)">Studio meublé moderne, proche du Plateau · 15 – 18 déc. 2026. Vous pouvez donner votre version à KASALYA avant toute décision.</span>
+          <span class="text-12" style="color: var(--text-muted-strong)">Il y a 10 min</span>
+        </span>
+        <span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-strong)"></span>
       </a>
     </div>
   </div>

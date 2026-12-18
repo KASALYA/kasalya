@@ -101,8 +101,9 @@ body:has(.ks-sbtoggle-in:checked) .ow-brand{justify-content:center;padding-left:
     <div class="ks-formgrid" style="--ks-cols: 3">
       <x-import component-from-global-scope="KASALYA.Field" label="Chambres" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="ch" value="{{ rooms }}" options="{{ roomOpts }}" on-change="{{ setRooms }}"></x-import></x-import>
       <x-import component-from-global-scope="KASALYA.Field" label="Salles de bain" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="sdb" value="{{ baths }}" options="{{ bathOpts }}" on-change="{{ setBaths }}"></x-import></x-import>
-      <x-import component-from-global-scope="KASALYA.Field" label="Voyageurs maximum" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="vo" value="{{ guests }}" options="{{ guestOpts }}" on-change="{{ setGuests }}"></x-import></x-import>
+      <x-import component-from-global-scope="KASALYA.Field" label="Voyageurs maximum" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Select" id="vo" value="{{ guests }}" options="{{ guestOpts }}" on-change="{{ setGuests }}"></x-import><sc-if value="{{ capacityIssue }}" hint-placeholder-val="{{ false }}"><span class="ks-field__msg text-12" style="color: var(--text-danger)">Incohérent avec {{ rooms }} chambre(s) : {{ maxGuests }} voyageurs maximum conseillés. Réduisez les voyageurs ou ajoutez des chambres.</span></sc-if></x-import>
     </div>
+    <div data-proto="true" style="margin: 4px 0 0; padding: 10px 12px; border: 1px dashed var(--border-default); border-radius: 10px"><a class="ks-link text-12" href="#" onClick="{{ toggleCapacityIssue }}">Prototype : {{ capacityToggleLabel }}</a></div>
     <x-import component-from-global-scope="KASALYA.Field" label="Description" hint="Décrivez le logement, l’ambiance et ce qui se trouve à proximité." required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Textarea" id="desc" rows="4" aria-label="Description">Studio lumineux, entièrement meublé, au calme. Climatisation, cuisine équipée et connexion Wi-Fi. À dix minutes à pied des commerces.</x-import></x-import>
     
   </div>
@@ -124,13 +125,20 @@ class Component extends DCLogic {
     const st = this.state || {};
     const pick = k => v => this.setState({ [k]: v });
     const n = (a, b, unit) => { const o = []; for (let i = a; i <= b; i++) o.push({ value: i, label: String(i) + (unit ? ' ' + unit + (i > 1 ? 's' : '') : '') }); return o; };
+    const rooms = st.rooms || 1;
+    const guests = st.guests || 2;
+    const maxGuests = rooms * 4;
+    const capacityIssue = guests > maxGuests;
     return {
       yes: true, no: false,
-      type: st.type || 'studio', quartier: st.quartier || 'marcory', rooms: st.rooms || 1, baths: st.baths || 1, guests: st.guests || 2,
+      type: st.type || 'studio', quartier: st.quartier || 'marcory', rooms, baths: st.baths || 1, guests,
       setType: pick('type'), setQuartier: pick('quartier'), setRooms: pick('rooms'), setBaths: pick('baths'), setGuests: pick('guests'),
       types: [{ value: 'studio', label: 'Studio' }, { value: 'appart', label: 'Appartement' }, { value: 'villa', label: 'Villa' }, { value: 'maison', label: 'Maison' }],
       quartiers: ['Cocody', 'Marcory', 'Plateau', 'Riviera', 'Bingerville', 'Yopougon', 'Koumassi', 'Treichville'].map(q => ({ value: q.toLowerCase(), label: q })),
-      roomOpts: n(1, 6), bathOpts: n(1, 5), guestOpts: n(1, 12)
+      roomOpts: n(1, 6), bathOpts: n(1, 5), guestOpts: n(1, 12),
+      maxGuests, capacityIssue,
+      capacityToggleLabel: capacityIssue ? 'revenir à une capacité cohérente' : 'simuler une capacité incohérente',
+      toggleCapacityIssue: () => this.setState(capacityIssue ? { rooms: 1, guests: 2 } : { rooms: 1, guests: 12 })
     };
   }
 }

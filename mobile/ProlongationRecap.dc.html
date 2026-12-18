@@ -39,17 +39,22 @@ body{margin:0}
       <span class="text-12" style="color: var(--text-muted-strong)">5 nuits · 2 voyageurs · 2 nuits ajoutées</span>
     </section>
     <section style="display: flex; flex-direction: column; gap: 15px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30)">
-      <h2 class="heading-18" style="margin: 0">Nouveau prix</h2>
-      <x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="5" price-per-night="35000" cleaning-fee="10000" tourist-tax-per-night="1000" total="190000" title="{{no}}"></x-import>
-      <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 15px; border-top: 1px solid var(--border-default)">
-        <div style="display: flex; justify-content: space-between; gap: 10px" class="text-14"><span>Déjà réglé</span><span>– 118 000 FCFA</span></div>
-        <div style="display: flex; justify-content: space-between; gap: 10px" class="heading-16"><span>Supplément à régler</span><span>72 000 FCFA</span></div>
+      <h2 class="heading-18" style="margin: 0">Nuitées</h2>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; gap: 10px" class="text-14"><span>3 nuits déjà payées · 35 000 FCFA/nuit</span><span>105 000 FCFA</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px" class="text-14"><span>2 nuits ajoutées · 60 000 FCFA/nuit</span><span>120 000 FCFA</span></div>
       </div>
-      <span class="text-12" style="color: var(--text-muted-strong)">Prélevé sur Orange Money, 07 07 00 00 00, à la confirmation.</span>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 15px; border-top: 1px solid var(--border-default)">
+        <div style="display: flex; justify-content: space-between; gap: 10px" class="text-14"><span>Déjà payé</span><span>– 105 000 FCFA</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px" class="heading-16"><span>Supplément à régler</span><span>120 000 FCFA</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px; color: var(--text-muted-strong)" class="text-12"><span>Cumul des nuitées</span><span>225 000 FCFA</span></div>
+      </div>
+      <span class="text-12" style="color: var(--text-muted-strong)">Le ménage et la taxe de séjour déjà réglés ne sont pas repris ici. Aucun débit tant que le propriétaire n’a pas accepté.</span>
     </section>
   </div>
   <div style="display: flex; flex-direction: column; gap: 10px; padding: 15px 20px 25px 20px; background: var(--bg-page)">
-    <x-import component-from-global-scope="KASALYA.Button" as="a" href="ProlongationConfirmee.dc.html" variant="accent" size="lg" block="{{yes}}">Confirmer la prolongation · 72 000 FCFA</x-import>
+    <x-import component-from-global-scope="KASALYA.Button" as="a" href="Reservation.dc.html" variant="accent" size="lg" block="{{yes}}">Demander la prolongation</x-import>
+    <span class="text-12" style="text-align: center; color: var(--text-muted-strong)">En attente de l’accord du propriétaire. Vous pourrez payer 120 000 FCFA une fois la demande acceptée.</span>
     <x-import component-from-global-scope="KASALYA.Button" as="a" href="ProlongationDates.dc.html" variant="subtle" size="lg" block="{{yes}}">Modifier les dates</x-import>
   </div>
 </div>

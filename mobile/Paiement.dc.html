@@ -39,7 +39,8 @@ body{margin:0}
     <a class="ks-iconbtn ks-iconbtn--round is-plain" href="DemandeEnvoyee.dc.html" aria-label="Retour"><x-import component-from-global-scope="KASALYA.Icon" name="arrow-left-01" size="24"></x-import></a>
     <h1 class="heading-22" style="margin: 0; color: var(--text-default)">Payer mon séjour</h1>
   </div>
-  <div style="margin: 15px 20px 0 20px"><x-import component-from-global-scope="KASALYA.Banner" icon="clock-01" tone="accent">Awa Traoré a accepté votre demande. Les dates ne vous sont pas encore garanties : vous pouvez payer jusqu’à la fin de votre jour d’arrivée, sous réserve de disponibilité. Dès que vous lancez le paiement, elles vous sont bloquées pendant 15 minutes. [DÉLAI DE PAIEMENT DE 15 MIN : AJUSTABLE APRÈS TESTS CINETPAY]</x-import></div>
+  <!-- DÉLAI DE PAIEMENT DE 15 MIN : AJUSTABLE APRÈS TESTS CINETPAY -->
+  <div style="margin: 15px 20px 0 20px"><x-import component-from-global-scope="KASALYA.Banner" icon="clock-01" tone="accent">Awa Traoré a accepté votre demande. Les dates ne vous sont pas encore garanties : vous pouvez payer jusqu’à la fin de votre jour d’arrivée, sous réserve de disponibilité. Dès que vous lancez le paiement, elles vous sont bloquées pendant 15 minutes.</x-import></div>
   <div style="margin: 15px 20px 0 20px; padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30); display: flex; flex-direction: column; gap: 15px">
     <div style="display: flex; gap: 15px; align-items: center">
       <img src="./assets/b84ba21aaa510e05cd2a7d517cf4aa32.jpg" alt="Salon du studio" style="flex: none; width: 72px; height: 72px; border-radius: var(--radius-18); object-fit: cover; display: block">
@@ -57,7 +58,8 @@ body{margin:0}
     </div>
   </div>
   <div style="padding: 24px 20px 0 20px">
-    <x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="3" price-per-night="35000" cleaning-fee="10000" tourist-tax-per-night="1000" total="118000" note="Montants en francs CFA, taxe de nuitée comprise. Caution de 50 000 FCFA à payer séparément, à l’arrivée, directement au propriétaire."></x-import>
+    <x-import component-from-global-scope="KASALYA.PriceBreakdown" nights="3" price-per-night="35000" total="105000" note="Montant des seules nuitées, payé en ligne."></x-import>
+    <div style="margin-top: 10px; padding: 12px 14px; border-radius: var(--radius-15); background: var(--bg-page)"><p class="text-12" style="margin: 0; font-weight: 600; color: var(--text-muted-strong)">Non inclus dans le paiement en ligne</p><p class="text-12" style="margin: 4px 0 0 0; color: var(--text-muted-strong)">Ménage 10 000 FCFA et taxe de nuitée 3 000 FCFA, réglés séparément (modalités à confirmer avec KASALYA). Caution de 50 000 FCFA à payer à l’arrivée, directement au propriétaire.</p></div>
   </div>
   <section style="padding: 15px 20px 0 20px">
     <div style="padding: 15px; background: var(--bg-surface); border-radius: var(--radius-30); display: flex; flex-direction: column; gap: 10px">
@@ -89,13 +91,13 @@ body{margin:0}
     <x-import component-from-global-scope="KASALYA.Checkbox" checked="{{ rules }}" on-change="{{ toggleRules }}">J’accepte les <a class="ks-link" href="Fiche.dc.html">règles de la maison</a> : arrivée dès 14 h, départ avant 12 h, 2 voyageurs maximum.</x-import>
     <div style="display: flex; align-items: baseline; justify-content: space-between">
       <span class="heading-18">Total</span>
-      <span class="heading-18">118 000 FCFA</span>
+      <span class="heading-18">105 000 FCFA</span>
     </div>
     <sc-if value="{{ rules }}" hint-placeholder-val="{{ false }}">
-      <x-import component-from-global-scope="KASALYA.Button" as="a" href="Attente.dc.html" variant="accent" size="lg" block="{{yes}}">Payer 118 000 FCFA</x-import>
+      <x-import component-from-global-scope="KASALYA.Button" as="a" href="Attente.dc.html" variant="accent" size="lg" block="{{yes}}">Payer 105 000 FCFA</x-import>
     </sc-if>
     <sc-if value="{{ noRules }}" hint-placeholder-val="{{ true }}">
-      <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{yes}}" disabled="{{yes}}">Payer 118 000 FCFA</x-import>
+      <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" block="{{yes}}" disabled="{{yes}}">Payer 105 000 FCFA</x-import>
     </sc-if>
   </div>
 </div>

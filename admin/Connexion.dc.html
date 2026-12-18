@@ -70,6 +70,7 @@ body:has(.ks-sbtoggle-in:checked) .ks-navitem > :not(:first-child){display:none}
 </div></div>
 <main class="ks-authpage__panel"><section class="ks-authcard" style="max-width: 520px"><div class="ks-authcard__body">
 <header class="ks-authcard__head"><h2 class="ks-authcard__title display-32" style="margin: 0">Connexion</h2><p class="ks-authcard__sub body-20" style="margin: 0">Accès réservé à l’équipe KASALYA.</p></header>
+<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.Banner" icon="alert-circle" tone="danger">{{ errorText }}</x-import></sc-if>
 <div class="ks-authcard__form">
 <x-import component-from-global-scope="KASALYA.Field" label="Adresse e-mail" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.Input" id="mail" type="email" icon="mail-01" value="admin@kasalya.ci" aria-label="Adresse e-mail"></x-import></x-import>
 <x-import component-from-global-scope="KASALYA.Field" label="Mot de passe" required="{{ yes }}"><x-import component-from-global-scope="KASALYA.PasswordInput" id="mdp" icon="lock-password" value="motdepasse1" aria-label="Mot de passe"></x-import></x-import>
@@ -77,13 +78,18 @@ body:has(.ks-sbtoggle-in:checked) .ks-navitem > :not(:first-child){display:none}
 </div>
 <x-import component-from-global-scope="KASALYA.Button" variant="accent" size="lg" as="a" href="Dashboard.dc.html" block="{{ yes }}">Se connecter</x-import>
 </div>
-<footer class="ks-authcard__foot"><p class="text-14-regular" style="margin: 0">Pas encore de compte ? Demandez une invitation à un super administrateur de KASALYA. Chaque compte a un rôle précis. [RÔLES : PROPOSITION, À CONFIRMER AVEC KASALYA]</p></footer></section></main>
+<!-- RÔLES : PROPOSITION, À CONFIRMER AVEC KASALYA -->
+<footer class="ks-authcard__foot"><p class="text-14-regular" style="margin: 0">Pas encore de compte ? Demandez une invitation à un super administrateur de KASALYA. Chaque compte a un rôle précis. Aucune inscription publique n’est proposée ici.</p></footer></section></main>
 </div></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { yes: true, no: false };
+    return {
+      yes: true, no: false,
+      hasError: false,
+      errorText: 'Adresse e-mail ou mot de passe incorrect, ou accès non autorisé pour ce compte.'
+    };
   }
 }
 </script>
