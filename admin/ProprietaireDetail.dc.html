@@ -149,15 +149,30 @@ class Component extends DCLogic {
     const ver = !!(this.state && this.state.ver);
     const st = (this.state && this.state.st) || { 1: 'wait', 2: 'wait' };
     const DEF = [{ id: 1, title: 'Pièce d’identité', file: 'cni-kouassi-brou.pdf', desc: 'Carte nationale d’identité, recto et verso.' }, { id: 2, title: 'Justificatif du logement', file: 'attestation-propriete.pdf', desc: 'Attestation de propriété, Bingerville.' }];
+    const EXTRA = (this.state && this.state.extraDocs) || [];
     const docId = (this.state && this.state.docOpen) || null;
-    const docInfo = DEF.find(d => d.id === docId) || null;
+    const docInfo = DEF.find(d => d.id === docId) || EXTRA.find(d => d.id === docId) || null;
     const mk = (d) => ({
-      id: d.id, title: d.title, file: d.file, desc: d.desc, wait: st[d.id] === 'wait', ok: st[d.id] === 'ok', ko: st[d.id] === 'ko', decided: st[d.id] !== 'wait',
+      id: d.id, title: d.title, file: d.file, desc: d.desc, hasFile: true, requested: false, wait: st[d.id] === 'wait', ok: st[d.id] === 'ok', ko: st[d.id] === 'ko', decided: st[d.id] !== 'wait',
       accept: () => this.setState({ st: Object.assign({}, st, { [d.id]: 'ok' }) }),
       refuse: () => this.setState({ st: Object.assign({}, st, { [d.id]: 'ko' }), ver: false }),
       reset: () => this.setState({ st: Object.assign({}, st, { [d.id]: 'wait' }), ver: false }),
       preview: () => this.setState({ docOpen: d.id })
     });
+    const updExtra = (id, patch, extraState) => this.setState(Object.assign({ extraDocs: EXTRA.map(x => x.id === id ? Object.assign({}, x, patch) : x) }, extraState || {}));
+    const mkCustom = (d) => ({
+      id: d.id, title: d.title, file: d.file || '', desc: d.desc || 'Pièce demandée par l’équipe KASALYA.',
+      hasFile: d.status !== 'requested', requested: d.status === 'requested', wait: d.status === 'wait', ok: d.status === 'ok', ko: d.status === 'ko', decided: d.status === 'ok' || d.status === 'ko',
+      accept: () => updExtra(d.id, { status: 'ok' }),
+      refuse: () => updExtra(d.id, { status: 'ko' }, { ver: false }),
+      reset: () => updExtra(d.id, { status: 'wait' }, { ver: false }),
+      simulate: () => updExtra(d.id, { status: 'wait', file: 'piece-' + d.id + '.pdf' }),
+      remove: () => this.setState({ extraDocs: EXTRA.filter(x => x.id !== d.id) }),
+      preview: () => this.setState({ docOpen: d.id })
+    });
+    const reqOpen = !!(this.state && this.state.reqOpen);
+    const reqTitle = (this.state && this.state.reqTitle) || '';
+    const reqDesc = (this.state && this.state.reqDesc) || '';
     const ANN = [
       { title: 'Maison 2 chambres, Bingerville', date: 'Soumise le 8 déc. 2026', status: 'attente', label: 'En attente de validation', img: './assets/3d03bbac85c0e2d98fe958c57d0c278d.jpg', href: 'AnnonceValidation.dc.html', action: 'Examiner' },
       { title: 'Studio meublé, Bingerville', date: 'Publiée le 2 déc. 2026', status: 'publiee', label: 'Publiée', img: './assets/424250ad2a23709994854335777ef0cc.jpg', href: 'AnnonceSuspension.dc.html', action: 'Voir' },
@@ -171,8 +186,8 @@ class Component extends DCLogic {
     const warnMsg = (this.state && this.state.warnMsg) || '';
     const warningDate = (this.state && this.state.warningDate) || '';
     const msgv = (this.state && this.state.msg) || '';
-    const msgd = msgv === 'ver' ? { title: 'Profil vérifié', text: 'Les pièces sont vérifiées. Le propriétaire voit le libellé « Profil vérifié » sur son profil.' } : msgv === 'abo' ? { title: 'Paiement Premium enregistré', text: 'Le propriétaire est prévenu par notification et e-mail. Il peut maintenant créer des annonces.' } : msgv === 'warn' ? { title: 'Avertissement envoyé', text: 'Le propriétaire a reçu la notification et l’e-mail.' } : null;
-    const allOk = st[1] === 'ok' && st[2] === 'ok';
+    const msgd = msgv === 'ver' ? { title: 'Profil vérifié', text: 'Les pièces sont vérifiées. Le propriétaire voit le libellé « Profil vérifié » sur son profil.' } : msgv === 'abo' ? { title: 'Paiement Premium enregistré', text: 'Le propriétaire est prévenu par notification et e-mail. Il peut maintenant créer des annonces.' } : msgv === 'warn' ? { title: 'Avertissement envoyé', text: 'Le propriétaire a reçu la notification et l’e-mail.' } : msgv === 'docreq' ? { title: 'Pièce demandée', text: 'Kouassi Brou est prévenu par notification et e-mail. La pièce apparaît dans « Mes pièces de vérification » de son espace.' } : null;
+    const allOk = st[1] === 'ok' && st[2] === 'ok' && EXTRA.every(d => d.status === 'ok');
     const fiabCount = 1, fiabConfirmed = 8;
     const fiabRate = Math.round((fiabCount / fiabConfirmed) * 1000) / 10;
     const FIAB_LEVELS = [
@@ -183,7 +198,17 @@ class Component extends DCLogic {
     ];
     const fiabLevel = FIAB_LEVELS.slice().reverse().find(l => fiabCount >= l[0]) || FIAB_LEVELS[0];
     return {
-      yes: true, no: false, msg: msgd, ...recProps, saveRec: () => this.setState({ recOpen: false, abo: true, msg: 'abo' }), closeMsg: () => this.setState({ msg: '' }), pieces: DEF.map(mk), annonces: ANN,
+      yes: true, no: false, msg: msgd, ...recProps, saveRec: () => this.setState({ recOpen: false, abo: true, msg: 'abo' }), closeMsg: () => this.setState({ msg: '' }), pieces: DEF.map(mk).concat(EXTRA.map(mkCustom)), annonces: ANN,
+      reqOpen, reqTitle, reqDesc,
+      openReq: () => this.setState({ reqOpen: true, reqTitle: '', reqDesc: '' }),
+      closeReq: () => this.setState({ reqOpen: false }),
+      setReqTitle: (e) => this.setState({ reqTitle: e && e.target ? e.target.value : e }),
+      setReqDesc: (e) => this.setState({ reqDesc: e && e.target ? e.target.value : e }),
+      cantReq: reqTitle.trim().length === 0,
+      submitReq: () => this.setState({
+        extraDocs: EXTRA.concat([{ id: 100 + EXTRA.length + 1, title: reqTitle.trim(), desc: reqDesc.trim(), status: 'requested' }]),
+        reqOpen: false, reqTitle: '', reqDesc: '', msg: 'docreq'
+      }),
       verified: ver, notVerified: !ver, canVerify: allOk && !ver, cannotVerify: !allOk && !ver,
       subOn: abo, subOff: !abo,
       verify: () => this.setState({ ver: true, msg: 'ver' }),
