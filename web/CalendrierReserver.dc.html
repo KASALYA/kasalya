@@ -244,7 +244,7 @@ class Component extends DCLogic {
       yes: true, no: false,
       mReserve: st.modal === 'reserve', mDone: st.modal === 'done', doneText: st.doneText || '',
       openReserve: () => this.setState({ modal: 'reserve' }), closeReserve: () => this.setState({ modal: null }), closeDone: () => this.setState({ modal: null }),
-      propLabel: P.label, nightsCount: nN, priceText: fmt(PRICE[cur]), stayText: fmt(stay), taxText: fmt(tax), totalText: fmt(sub + tax), commText: fmt(comm), rateText: rate + ' %, offre Premium', shareText: fmt(sub - comm),
+      propLabel: P.label, nightsCount: nN, priceText: fmt(PRICE[cur]), stayText: fmt(stay), taxText: fmt(tax), totalText: fmt(sub + tax), commText: fmt(comm), rateText: rate + ' %, offre Premium', shareText: fmt(sub + tax - comm),
       guestName: gName, guestPhone: gPhone, guestCount: gCount,
       setGuestName: e => this.setState({ guestName: val(e) }), setGuestPhone: e => this.setState({ guestPhone: val(e) }), setGuestCount: e => this.setState({ guestCount: val(e).replace(/\D/g, '') }),
       cantSave: !(gName.trim() && gPhone.replace(/\D/g, '').length >= 8 && has),

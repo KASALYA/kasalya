@@ -145,7 +145,7 @@ button.ks-tip--line{border:1px solid var(--border-control);background:var(--bg-s
         <p class="text-14-regular" style="margin: 0; color: var(--text-muted-strong)">Choisissez une première nuit puis le jour de fin dans le calendrier. Vous pourrez ensuite bloquer ces dates ou les réserver pour un voyageur.</p>
       </sc-if>
       <div style="display: flex; gap: 10px; flex-wrap: wrap">
-        <!-- « Réserver pour un voyageur » retiré du parcours public : ARBITRAGE EN ATTENTE (création d'une réservation pour autrui non cadrée, réf. V1.6). Pour une occupation externe, utiliser Bloquer les dates. Démonstration isolée : CalendrierReserver.dc.html, non reliée ici. -->
+        <!-- « Réserver pour un voyageur » retiré du parcours public : ARBITRAGE EN ATTENTE (création d'une réservation pour autrui non cadrée, réf. V1.7). Pour une occupation externe, utiliser Bloquer les dates. Démonstration isolée : CalendrierReserver.dc.html, non reliée ici. -->
         <sc-if value="{{ hasRange }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" on-click="{{ openBlockModal }}">Bloquer ces dates</x-import><x-import component-from-global-scope="KASALYA.Button" variant="subtle" size="md" on-click="{{ clearRange }}">Annuler</x-import></sc-if>
         <sc-if value="{{ noRange }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="KASALYA.Button" variant="accent" size="md" disabled="{{ yes }}">Bloquer ces dates</x-import></sc-if>
       </div>
