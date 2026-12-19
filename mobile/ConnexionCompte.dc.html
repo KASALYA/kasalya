@@ -148,7 +148,7 @@ class Component extends DCLogic {
       yes: true, isMail, isWa, isLogin, isSignup, consent, inContact, inCode, inDetails,
       title: isLogin ? 'Connectez-vous à votre compte' : 'Créez votre compte',
       pwdHint: isSignup ? '8 caractères minimum.' : '',
-      methods: [['mail', 'E-mail'], ['wa', 'WhatsApp']].map(d => ({ label: d[1], on: method === d[0], pick: () => this.setState({ method: d[0], stage: 'contact' }) })),
+      methods: [['mail', 'E-mail'], ['wa', 'Numéro de téléphone']].map(d => ({ label: d[1], on: method === d[0], pick: () => this.setState({ method: d[0], stage: 'contact' }) })),
       showLoginGo: isLogin,
       showSignupSend: isSignup && inContact,
       showSignupCode: isSignup && inCode,
